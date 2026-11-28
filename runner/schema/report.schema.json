@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/shape-federated-queries/fedbench/report.schema.json",
+  "title": "fedbench report",
+  "description": "The answers of every engine checked against the expected answers, and the measures and the source selection of the runs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "experiments", "summary", "askReach"],
+  "definitions": {
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableInteger": { "type": ["integer", "null"] },
+    "nullableBoolean": { "type": ["boolean", "null"] },
+    "counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "pruningStage": {
+      "type": "object",
+      "required": ["stage", "pairsIn", "pairsOut", "removedPairs", "causes", "removed", "removedTotal"],
+      "properties": {
+        "stage": { "type": "string" },
+        "pairsIn": { "type": "integer", "minimum": 0 },
+        "pairsOut": { "type": "integer", "minimum": 0 },
+        "removedPairs": { "type": "array", "items": { "type": "string" } },
+        "causes": { "$ref": "#/definitions/counts" },
+        "removed": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "required": ["assignment", "cause"],
+            "properties": {
+              "assignment": { "type": "array", "items": { "type": ["string", "null"] } },
+              "cause": { "type": "string" }
+            }
+          }
+        },
+        "removedTotal": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "pruning": {
+      "description": "What each stage of the source selection pruned, from the exhaustive assignment.",
+      "type": ["object", "null"],
+      "required": ["patterns", "exhaustivePairs", "stages"],
+      "properties": {
+        "patterns": { "type": "array", "items": { "type": "string" } },
+        "exhaustivePairs": { "type": "integer", "minimum": 0 },
+        "stages": { "type": "array", "items": { "$ref": "#/definitions/pruningStage" } }
+      }
+    },
+    "queryRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "query", "status", "error", "results", "expected", "reference", "correct", "missing", "extra",
+        "sameBagAsStock", "soundSelection", "missingSources", "milliseconds", "firstMilliseconds", "requests",
+        "requestsPerEndpoint", "planningMilliseconds", "engineMilliseconds", "summaryLoadMilliseconds",
+        "assignments", "patternSources",
+        "askQueries", "stages", "pruning"
+      ],
+      "properties": {
+        "query": { "type": "string" },
+        "status": { "enum": ["ok", "timeout", "error", "not run"] },
+        "error": { "type": ["string", "null"] },
+        "results": { "$ref": "#/definitions/nullableInteger" },
+        "expected": {
+          "description": "The number of expected answers, or of stock answers for a stock reference.",
+          "$ref": "#/definitions/nullableInteger"
+        },
+        "reference": {
+          "description": "How the answers were checked: the official result, a ground truth, the multiset of stock answers, or the number of stock answers for a query with a LIMIT.",
+          "enum": ["official", "ground-truth", "stock", "stock-count", null]
+        },
+        "correct": { "$ref": "#/definitions/nullableBoolean" },
+        "missing": { "$ref": "#/definitions/nullableInteger" },
+        "extra": { "$ref": "#/definitions/nullableInteger" },
+        "sameBagAsStock": { "$ref": "#/definitions/nullableBoolean" },
+        "soundSelection": {
+          "description": "Whether every source contributing to an answer through a pattern is selected for it (ground truth only).",
+          "$ref": "#/definitions/nullableBoolean"
+        },
+        "missingSources": { "type": "array", "items": { "type": "string" } },
+        "milliseconds": { "$ref": "#/definitions/nullableNumber" },
+        "firstMilliseconds": { "$ref": "#/definitions/nullableNumber" },
+        "requests": { "$ref": "#/definitions/nullableNumber" },
+        "requestsPerEndpoint": { "oneOf": [{ "$ref": "#/definitions/counts" }, { "type": "null" }] },
+        "planningMilliseconds": { "$ref": "#/definitions/nullableNumber" },
+        "engineMilliseconds": { "$ref": "#/definitions/nullableNumber" },
+        "summaryLoadMilliseconds": {
+          "description": "The time of loading the summary in the warmup; for a shape index, building the LCGs.",
+          "$ref": "#/definitions/nullableNumber"
+        },
+        "assignments": { "$ref": "#/definitions/nullableInteger" },
+        "patternSources": { "$ref": "#/definitions/nullableInteger" },
+        "askQueries": { "$ref": "#/definitions/nullableInteger" },
+        "stages": { "type": "object" },
+        "pruning": { "$ref": "#/definitions/pruning" }
+      }
+    },
+    "engineSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "experiment", "engine", "queries", "ok", "timeouts", "errors", "correct", "incorrect", "unchecked",
+        "sameBagAsStock", "differentBagFromStock", "unsoundSelections", "commonQueries", "requestsTotal",
+        "timeGeometricMeanMs", "planningGeometricMeanMs", "summaryLoadMedianMs", "patternSourcesTotal", "pruning"
+      ],
+      "properties": {
+        "experiment": { "type": "string" },
+        "engine": { "type": "string" },
+        "queries": { "type": "integer", "minimum": 0 },
+        "ok": { "type": "integer", "minimum": 0 },
+        "timeouts": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "correct": { "type": "integer", "minimum": 0 },
+        "incorrect": { "type": "integer", "minimum": 0 },
+        "unchecked": { "type": "integer", "minimum": 0 },
+        "sameBagAsStock": { "type": "integer", "minimum": 0 },
+        "differentBagFromStock": { "type": "integer", "minimum": 0 },
+        "unsoundSelections": { "type": "integer", "minimum": 0 },
+        "commonQueries": { "type": "integer", "minimum": 0 },
+        "requestsTotal": { "type": "number", "minimum": 0 },
+        "timeGeometricMeanMs": { "$ref": "#/definitions/nullableNumber" },
+        "planningGeometricMeanMs": { "$ref": "#/definitions/nullableNumber" },
+        "summaryLoadMedianMs": { "$ref": "#/definitions/nullableNumber" },
+        "patternSourcesTotal": { "type": "integer", "minimum": 0 },
+        "pruning": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["removedPairs", "causes"],
+            "properties": {
+              "removedPairs": { "type": "integer", "minimum": 0 },
+              "causes": { "$ref": "#/definitions/counts" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated", "results", "queries", "expected", "runs"],
+      "properties": {
+        "generated": { "type": "string", "format": "date-time" },
+        "results": { "type": "string" },
+        "queries": { "type": "string" },
+        "expected": { "type": "string" },
+        "runs": {
+          "description": "The run.json of every experiment: commits, versions, settings, engines and digests of their summaries.",
+          "type": "object",
+          "additionalProperties": { "type": "object", "required": ["engines"] }
+        }
+      }
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["experiment", "engine", "queries"],
+        "properties": {
+          "experiment": { "type": "string" },
+          "engine": { "type": "string" },
+          "queries": { "type": "array", "items": { "$ref": "#/definitions/queryRow" } }
+        }
+      }
+    },
+    "summary": { "type": "array", "items": { "$ref": "#/definitions/engineSummary" } },
+    "askReach": {
+      "description": "The (pattern, source) pairs that the ASK reach pruned in the first stage: those of SASS without it minus those of SASS with it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["experiment", "queries", "prunedPairsTotal"],
+        "properties": {
+          "experiment": { "type": "string" },
+          "queries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["query", "prunedPairs"],
+              "properties": { "query": { "type": "string" }, "prunedPairs": { "type": "integer" } }
+            }
+          },
+          "prunedPairsTotal": { "type": "integer" }
+        }
+      }
+    }
+  }
+}

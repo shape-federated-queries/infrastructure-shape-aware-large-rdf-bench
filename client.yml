@@ -1,0 +1,70 @@
+# Provision the benchmark client (inventory group `client`, the spare 14th node): Node.js and Bun,
+# Comunica with the result-aware source selection actor at comunica_commit and its shex-to-summary
+# submodule, built, and fedbench (runner/). Run once per swap-in with `make client`.
+- name: Provision the benchmark client
+  hosts: client
+  gather_facts: true
+  tasks:
+    - name: Enable outbound IPv4 internet (NAT)
+      ansible.builtin.include_tasks: tasks/enable_internet.yml
+      when: enable_nat | bool
+
+    - name: Install Node.js and Bun
+      ansible.builtin.include_tasks: tasks/install_js.yml
+
+    - name: Clone Comunica at its commit
+      ansible.builtin.git:
+        repo: "{{ comunica_repo }}"
+        dest: "{{ client_dir }}/comunica"
+        version: "{{ comunica_commit }}"
+      register: comunica
+
+    # The submodule URL is SSH (git@github.com:); the client has no GitHub key, and the repository is
+    # public, so it is fetched over HTTPS.
+    - name: Fetch the shex-to-summary submodule
+      ansible.builtin.command:
+        cmd: git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init
+        chdir: "{{ client_dir }}/comunica"
+      changed_when: comunica.changed
+
+    - name: Read the commit of the submodule
+      ansible.builtin.command:
+        cmd: git rev-parse HEAD
+        chdir: "{{ client_dir }}/comunica/external/shex-to-summary"
+      register: submodule
+      changed_when: false
+
+    - name: Check it is the expected commit
+      ansible.builtin.assert:
+        that: submodule.stdout == shex_to_summary_commit
+        fail_msg: "shex-to-summary is at {{ submodule.stdout }}, expected {{ shex_to_summary_commit }}"
+        quiet: true
+
+    # Comunica depends on the built submodule (a file: dependency), so it is built first.
+    - name: Build shex-to-summary
+      ansible.builtin.shell:
+        cmd: bun install --frozen-lockfile && bun run build
+        chdir: "{{ client_dir }}/comunica/external/shex-to-summary"
+      when: comunica.changed
+
+    # Its postinstall builds the TypeScript, the components and the engines.
+    - name: Install and build Comunica
+      ansible.builtin.shell:
+        cmd: corepack enable --install-directory /tmp/corepack && /tmp/corepack/yarn install --frozen-lockfile
+        chdir: "{{ client_dir }}/comunica"
+      environment:
+        COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      when: comunica.changed
+
+    - name: Copy fedbench
+      ansible.posix.synchronize:
+        src: "{{ playbook_dir }}/runner/"
+        dest: "{{ client_dir }}/runner/"
+        delete: true
+        rsync_opts: ["--exclude=node_modules", "--exclude=coverage"]
+
+    - name: Install its dependencies
+      ansible.builtin.command:
+        cmd: bun install --frozen-lockfile --production
+        chdir: "{{ client_dir }}/runner"
+      changed_when: false

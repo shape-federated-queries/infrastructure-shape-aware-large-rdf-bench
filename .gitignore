@@ -1,14 +1,25 @@
 inventory.yml
 inventory.ini
 
-# Pulled experiment results
-results/
+# Pulled experiment results, except the benchmark inputs that are versioned: the official shapes, the
+# shape indexes built from them, and the FedUP summary (results/* and not results/, so that the
+# exceptions can apply). Run logs and archives are never versioned.
+results/*
+!results/shapes-official/
+!results/shape-index-official/
+!results/summaries/
+results/**/*.log
+results/**/*.tar.gz
 
 # Ansible artifacts
 *.retry
 
 # uv environment of the Ansible tooling
 .venv/
+
+# fedbench
+runner/node_modules/
+runner/coverage/
 
 # Never commit private keys
 *.pem

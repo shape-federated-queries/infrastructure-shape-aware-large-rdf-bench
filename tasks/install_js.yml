@@ -1,0 +1,47 @@
+# Install Node.js and Bun at the versions of group_vars, from their official Linux x64 builds (the
+# Ubuntu 20.04 packages are too old), plus git, screen and rsync for the detached runs.
+- name: Install git, screen, rsync and the archive tools
+  ansible.builtin.apt:
+    name: [git, screen, rsync, curl, unzip, xz-utils]
+    state: present
+    update_cache: true
+  become: true
+
+- name: Download and unpack Node.js {{ node_version }}
+  ansible.builtin.unarchive:
+    src: "https://nodejs.org/dist/v{{ node_version }}/node-v{{ node_version }}-linux-x64.tar.xz"
+    dest: /opt
+    remote_src: true
+    creates: "/opt/node-v{{ node_version }}-linux-x64/bin/node"
+  become: true
+
+- name: Put node, npm and corepack on the PATH
+  ansible.builtin.file:
+    src: "/opt/node-v{{ node_version }}-linux-x64/bin/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+    state: link
+    force: true
+  loop: [node, npm, npx, corepack]
+  become: true
+
+- name: Check the installed Bun
+  ansible.builtin.command: /usr/local/bin/bun --version
+  register: bun_installed
+  changed_when: false
+  failed_when: false
+
+- name: Download and unpack Bun {{ bun_version }}
+  ansible.builtin.unarchive:
+    src: "https://github.com/oven-sh/bun/releases/download/bun-v{{ bun_version }}/bun-linux-x64.zip"
+    dest: /tmp
+    remote_src: true
+  when: bun_installed.stdout | default('') != bun_version
+
+- name: Put bun on the PATH
+  ansible.builtin.copy:
+    src: /tmp/bun-linux-x64/bun
+    dest: /usr/local/bin/bun
+    remote_src: true
+    mode: "0755"
+  become: true
+  when: bun_installed.stdout | default('') != bun_version

@@ -1,0 +1,23 @@
+# Report the benchmark run of the client, and the steps done so far. Read-only; run with
+# `make bench-progress`.
+- name: Report the benchmark run
+  hosts: client
+  gather_facts: true
+  gather_subset: [min]
+  vars:
+    run_screen: bench
+    run_marker_dir: "{{ client_marker_dir }}"
+    run_log: "{{ client_log }}"
+  tasks:
+    - name: Report the run
+      ansible.builtin.include_tasks: tasks/run_progress.yml
+
+    - name: Read the steps done, with their time and exit code
+      ansible.builtin.shell: cat "{{ client_results_dir }}/$(cat {{ client_results_dir }}/latest)/timings.jsonl"
+      register: timings
+      changed_when: false
+      failed_when: false
+
+    - name: Show them
+      ansible.builtin.debug:
+        msg: "{{ timings.stdout_lines }}"

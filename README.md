@@ -20,7 +20,11 @@ http://<wall address>:3002/sparql
 - `serve.yml` — restart the endpoints in another cache mode, without provisioning.
 - `shapes.yml`, `shapes-progress.yml`, `shapes-results.yml` — start, follow and collect the shape
   generation on the nodes (with `tasks/install_shape_gen.yml` and `files/run_shapes.sh`).
-- `requirements.yml` — Ansible collections needed (`community.docker`).
+- `bench-check.yml`, `fedup-summary.yml`, `fedup-progress.yml`, `fedup-results.yml`, `client.yml`,
+  `bench.yml`, `bench-progress.yml`, `bench-results.yml` — the benchmark (see [Benchmark](#6-benchmark)),
+  with `tasks/install_js.yml`, `tasks/run_progress.yml`, `files/run_fedup.sh` and `files/run_bench.sh`.
+- `runner/` — fedbench, the runner and report of the benchmark (TypeScript, Node.js 24).
+- `requirements.yml` — Ansible collections needed (`community.docker`, `ansible.posix`).
 - `pyproject.toml`, `uv.lock` — the Ansible tooling, pinned with uv (see Prerequisites).
 - `script/` — shape generation and verification, a separate uv project run on the nodes (see
   [Shapes](#5-shapes)).
@@ -160,7 +164,7 @@ for both, so a mistake of either generator can only make a run not exact.
 cd script
 uv run --frozen python src/cli.py --dataset SWDFood --endpoint http://localhost:3002/sparql \
   --config shapes.json --out <out> [--targets <targets.json> ...] [--generator shexer|shexer_lite] \
-  [--per-predicate]
+  [--per-predicate] [--verify-only <dir>] [--families <family> ...]
 ```
 
 `shapes.json` is the same for every node: the shapes namespace (`{dataset}` is substituted), the
@@ -172,7 +176,11 @@ threshold 0) are fixed. `--targets` reuses a `targets.json` from an earlier run 
 discovering the targets, once per family. `--per-predicate` makes shexer-lite run its grouped
 queries once per predicate of the dataset (`?s <p> ?o` instead of `?s ?p ?o`): QLever ran out of
 memory on the latter for LinkedTCGA-E's 57 M focus nodes, even with `VALUES ?p`. The shapes are
-the same; on smaller datasets it is 7–45× slower.
+the same; on smaller datasets it is 7–45× slower. `--verify-only <dir>` verifies the schemas and
+targets an earlier run wrote in `<dir>/<family>/` (an `<out>/<Dataset>` folder) instead of
+generating them, recording `verified_from` in the manifest; the merge groups, which those files do
+not list, are recovered from the merged targets' `UNION` selectors. `--families` runs only some
+families of `shapes.json`; the manifest then lists only their runs.
 
 Output:
 
@@ -202,9 +210,15 @@ endpoint:
   processes, in chunks of at most 200 subjects (rudof's time per subject grows with the chunk; 200 was
   the fastest on every shape measured), at most 500,000 subjects × triple constraints of the shape
   and at most 100,000 triples per chunk, and at most 600,000 triples validated at once (rudof needs
-  about 8 KB per triple; a subject is never split, so a larger one is validated alone), in strict mode, with
+  about 8 KB per triple), in strict mode, with
   shape references replaced by "any object". With all of a node's triples at hand, `CLOSED` means
-  every one of them is matched by the shape. A subject whose triples are not contiguous in the
+  every one of them is matched by the shape. A subject with more triples than a chunk is split over
+  several chunks only when its shape holds triple by triple: a `Shape` (possibly `AND` node
+  constraints) whose triple constraints are all outgoing and `*`, where each triple either matches
+  a constraint or the node fails, in any part as in the whole (LinkedTCGA-M's TCGA-FG-5965, 1,183,349
+  triples, would need ~9.5 GB at once); it still counts as one focus node, and as one nonconformant
+  node however many parts fail. Any other shape keeps a subject whole, validated alone. A subject
+  whose triples are not contiguous in the
   stream fails the run, since it would be validated in parts (detected by comparing the runs of one
   subject in the stream with the target's `COUNT(DISTINCT ?s)`, in constant memory);
 - every shape reference holds: for each `p @S1 OR … OR <node kinds>` of a shape, no object of `p`
@@ -273,6 +287,9 @@ the others stay in shapes mode and are collected by a later call. Running `make 
 a finished node starts a new run that overwrites its output, so fetch first.
 `shexer_lite_per_predicate: true` on a host in `inventory.yml` (default `false` in
 `group_vars/all.yml`) runs it with `--per-predicate`; it is set on LinkedTCGA-E and LinkedTCGA-M.
+`shapes_verify_only: <folder on the node>` and `shapes_families: "<family> ..."` pass
+`--verify-only` and `--families` (both empty by default). `run_shapes.sh` moves the previous output
+aside to `~/shapes/<Dataset>.<timestamp>`, so `shapes_verify_only` names such a folder.
 
 The run happens in a Docker image built on each node from `script/Dockerfile` (uv, Python 3.11
 and the dependencies locked in `script/uv.lock`): pyrudof's Linux wheels need glibc 2.34, newer
@@ -282,3 +299,69 @@ endpoint and writes its output as your user.
 On each node: the copy of `script/` the image is built from in `~/shape-gen/`, the output in `~/shapes/<Dataset>/`, the log in
 `~/shapes.log` and the `DONE` / `FAILED` marker in `~/shapes-status/`. `results/shapes/<Dataset>/`
 holds the output tree above plus `run.log`.
+
+## 6. Benchmark
+
+Runs the 32 LargeRDFBench queries, unchanged, with stock Comunica, FedUP and SASS (with its stages)
+over the 13 endpoints, and checks the answers against the official results. Every heavy step runs on
+the wall, detached in `screen` with `DONE` / `FAILED` markers, so the laptop can be closed between
+starting a run and fetching it.
+
+The experiments are every shape family × profile of `results/shapes-official` (`bench_families`,
+`bench_profiles` in `group_vars/all.yml`): 2 × 4 = 8. `EXPERIMENTS=<family>/<profile>[,...]`
+restricts `bench-check` and `bench`. The engines that do not depend on the shapes (stock, FedUP) run
+once; the SASS engines (`sass-s1`, `sass-s12`, `sass`, `sass-noask`) run per experiment.
+
+| Step | Where | Command |
+|------|-------|---------|
+| Preflight: every experiment has the official shapes and targets of every dataset, none NOT exact (a run *not verified yet* is reported, not blocking) | laptop, seconds | `make bench-check` |
+| FedUP summary of the data each node serves, in parallel | the 13 endpoint nodes, detached | `make fedup-summary`, `make fedup-progress` |
+| Fetch and merge it into `results/summaries/fedup-h0.nq` (+ `.sha256`, `fedup-h0.timings.json`) | laptop | `make fedup-results` |
+| Provision the client: Node.js, Bun, Comunica at `comunica_commit` with its shex-to-summary submodule (checked against `shex_to_summary_commit`), built, and fedbench | the client node | `make client` |
+| Run: the shape index of every experiment (the official shapes, closed), its ASK reach against the endpoints, the engines, and the report | the client, detached | `make bench`, `make bench-progress` |
+| Fetch the report, the `run.json` files, the timings, the log and the shape indexes | laptop | `make bench-results` |
+
+The client is the 14th node of the slice (`n084-11`), the `client` group of `inventory.yml`. `make
+ping LIMIT=bench-client` checks it is reachable. `make bench` first checks that every endpoint
+serves in experiment mode (`make serve MODE=experiment`).
+
+The summaries name each endpoint by the placeholder `urn:dataset:<Dataset>`, so the versioned files
+do not depend on a swap-in. On the client, `bench.yml` writes `bind.sed` and `unbind.sed` from the
+inventory, which rewrite the placeholders to `http://<ansible_host>:<endpoint_port>/sparql` and back.
+
+On the client:
+- `~/bench/comunica/`, `~/bench/runner/` (fedbench), `~/bench/inputs/` (official shapes, queries,
+  official results, the FedUP summary, the endpoints and the bindings), `~/bench/bench.env` (the
+  settings of the run);
+- `~/bench-results/<stamp>/`:
+  - `reference/` (stock, FedUP);
+  - `<family>/<profile>/` (the SASS engines, and `shape-index/` with `shape-index.ttl`, `shapes/`,
+    `targets/` and `shape-index-reach.ttl`, with the placeholders);
+  - `report.json`;
+  - `timings.jsonl`: one JSON line per step, with its time and exit code (shape index, ASK reach,
+    each set of runs, the report);
+- `~/bench.log` and the `DONE` / `FAILED` marker (the number of failed steps) in `~/bench-status/`.
+
+`make bench-results` fetches the latest run into `results/bench/<stamp>/`, without the raw outputs
+(every answer of every run), which stay on the client unless `bench_fetch_raw: true`. It also copies
+the shape indexes to `results/shape-index-official/<family>/<profile>/`.
+
+`results/shapes-official/`, `results/shape-index-official/` and `results/summaries/` can be
+versioned; the other results, the logs and the archives are git-ignored.
+
+### Timings
+
+| What | Where |
+|------|-------|
+| Shape generation and verification | `results/shapes-official/<Dataset>/manifest.json` (`generation_seconds`, `verification_seconds`; generation is null for the runs that were only verified) |
+| FedUP summary, per dataset | `results/summaries/fedup-h0.timings.json` |
+| Shape index, ASK reach (and its failed queries, `si:errors`), runs, report | `results/bench/<stamp>/timings.jsonl` |
+| Engine creation, planning, execution, per query | `results/bench/<stamp>/report.json` |
+
+### Runner
+
+[`runner/`](runner/README.md) is fedbench, the runner and report, a TypeScript project run by
+Node.js 24: one Node process per (engine, query), its answers checked against the official results
+the way `result_analysis_large_rdf_bench` does, and a JSON report. The official results of C1, C4,
+C5 and C9 do not exist, and these queries have a LIMIT, so they are checked against the number of
+stock answers.

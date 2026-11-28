@@ -78,3 +78,60 @@ shexer_lite_per_predicate: false
 # cli.py --verify-only: a folder on the node holding an earlier run's <family>/ shapes and targets (e.g.
 # ~/shapes/<Dataset>.<stamp>, as run_shapes.sh keeps them) to verify instead of generating; empty to generate.
 shapes_verify_only: ""
+# cli.py --families: space-separated families of the run config to run (e.g. "class_authority"); empty for all.
+shapes_families: ""
+
+# --- Benchmark (make shape-index, fedup-summary, client, reach, bench) --------
+# The experiments: every shape family x profile of results/shapes-official. Restrict a run with
+# EXPERIMENTS=<family>/<profile>[,...], which the Makefile passes as `experiments`; an unknown
+# experiment fails the preflight check (bench-check.yml).
+bench_families: [authority, class_authority]
+bench_profiles: [baseline, iri_regex, or_classes, iri_regex_or_classes]
+bench_all_experiments: "{{ bench_families | product(bench_profiles) | map('join', '/') | list }}"
+bench_experiments: "{{ experiments.split(',') if (experiments | default('')) else bench_all_experiments }}"
+# A run counts as complete unless a file is missing or its verification found it NOT exact; a run
+# not verified yet is reported, not blocking.
+bench_accepted_status: ["verified exact", "not verified yet"]
+# The endpoint of a dataset in the committed summaries; bound to the wall address on the client.
+bench_endpoint_placeholder: "urn:dataset:"
+# Laptop folders, relative to this folder. Every heavy step runs on the wall, detached; the laptop
+# only ships inputs and fetches results.
+bench_shapes_dir: results/shapes-official
+bench_shape_index_dir: results/shape-index-official   # <family>/<profile>/: fetched by bench-results
+bench_summaries_dir: results/summaries                # fedup/<Dataset>.nq and fedup-h0.nq: fetched by fedup-results
+bench_results_dir: results/bench                      # <stamp>/: fetched by bench-results
+bench_queries_dir: ../../coding/benchmark/queries     # the 32 LargeRDFBench queries, unchanged
+bench_expected_dir: ../../coding/benchmark/results    # the official results (.srj)
+# bench-results fetches the report, the run.json files, the timings and the shape indexes; the raw
+# outputs (every answer of every run) stay on the client unless this is true.
+bench_fetch_raw: false
+
+# --- FedUP summary (make fedup-summary, on every endpoint node, detached) -----
+# Each node summarizes the data it serves (data_dir), with shex-to-summary at shex_to_summary_commit.
+shex_to_summary_repo: https://github.com/shape-federated-queries/shex-to-summary.git
+fedup_tool_dir: "{{ ansible_env.HOME }}/shex-to-summary"
+fedup_out_dir: "{{ ansible_env.HOME }}/fedup"          # <Dataset>.nq and <Dataset>.timing.json
+fedup_log: "{{ ansible_env.HOME }}/fedup.log"
+fedup_marker_dir: "{{ ansible_env.HOME }}/fedup-status"
+# The engine: Comunica with the result-aware source selection actor, cloned at this commit with
+# its shex-to-summary submodule (both repositories are public). client.yml checks that the
+# submodule is at shex_to_summary_commit.
+comunica_repo: https://github.com/constraintAutomaton/comunica.git
+comunica_commit: ef2349d301e17cbe293e7ba47ee458fb0f57dd43
+shex_to_summary_commit: c645335c99f0eae07803f60f747460dd75084ee3
+node_version: 24.17.0
+bun_version: 1.3.14
+# The client node (inventory group `client`).
+client_dir: "{{ ansible_env.HOME }}/bench"            # comunica/, runner/, inputs/
+client_results_dir: "{{ ansible_env.HOME }}/bench-results"  # <stamp>/{reference,<family>/<profile>}
+client_log: "{{ ansible_env.HOME }}/bench.log"
+client_marker_dir: "{{ ansible_env.HOME }}/bench-status"   # DONE or FAILED once the run ends
+# fedbench run: measured repetitions after the warmup, timeout per (engine, query) process, trace.
+bench_repetitions: 3
+bench_timeout_seconds: 600
+bench_trace: true
+# The engines that do not depend on the shapes run once (experiment `reference`); SASS per experiment.
+bench_reference_engines: [stock, fedup]
+bench_shape_engines: [sass-s1, sass-s12, sass, sass-noask]
+# ASK reach: timeout of each query in milliseconds (a query that fails keeps its regions).
+reach_timeout_ms: 600000

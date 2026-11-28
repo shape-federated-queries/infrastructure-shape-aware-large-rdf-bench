@@ -2,3 +2,5 @@
 collections:
   - name: community.docker
     version: ">=5.0.0"
+  - name: ansible.posix   # synchronize: copy fedbench and the benchmark inputs to the client
+    version: ">=1.5.0"

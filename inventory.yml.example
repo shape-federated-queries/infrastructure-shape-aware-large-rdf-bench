@@ -37,3 +37,7 @@ all:
         LMDB:           { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
         NYT:            { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
         SWDFood:        { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
+    # The benchmark client (make client, bench): a 14th node that runs Comunica against the endpoints.
+    client:
+      hosts:
+        bench-client: { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be }

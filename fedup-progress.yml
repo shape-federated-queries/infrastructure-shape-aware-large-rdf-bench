@@ -1,0 +1,12 @@
+# Report the FedUP summary of every endpoint node. Read-only; run with `make fedup-progress`.
+- name: Report the FedUP summaries
+  hosts: qlever
+  gather_facts: true
+  gather_subset: [min]
+  vars:
+    run_screen: fedup
+    run_marker_dir: "{{ fedup_marker_dir }}"
+    run_log: "{{ fedup_log }}"
+  tasks:
+    - name: Report the run
+      ansible.builtin.include_tasks: tasks/run_progress.yml

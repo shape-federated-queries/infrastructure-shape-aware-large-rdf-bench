@@ -1,0 +1,43 @@
+# Compute the FedUP summary on every endpoint node, detached: each node summarizes the data it
+# serves, so the 13 datasets are summarized in parallel and never leave the wall. Installs Bun and
+# shex-to-summary, then starts run_fedup.sh in screen and returns. Follow with `make fedup-progress`;
+# fetch and merge with `make fedup-results`.
+- name: Compute the FedUP summary, detached
+  hosts: qlever
+  gather_facts: true
+  tasks:
+    - name: Install Node.js and Bun
+      ansible.builtin.include_tasks: tasks/install_js.yml
+
+    - name: Clone shex-to-summary at its commit
+      ansible.builtin.git:
+        repo: "{{ shex_to_summary_repo }}"
+        dest: "{{ fedup_tool_dir }}"
+        version: "{{ shex_to_summary_commit }}"
+
+    - name: Install its dependencies
+      ansible.builtin.command:
+        cmd: bun install --frozen-lockfile
+        chdir: "{{ fedup_tool_dir }}"
+      changed_when: false
+
+    - name: Copy the run wrapper
+      ansible.builtin.copy:
+        src: files/run_fedup.sh
+        dest: "{{ fedup_tool_dir }}/run_fedup.sh"
+        mode: "0755"
+
+    - name: Check whether a fedup screen is already running
+      ansible.builtin.command: screen -ls
+      register: screen_ls
+      changed_when: false
+      failed_when: false
+
+    - name: Start the FedUP summary detached
+      ansible.builtin.shell:
+        cmd: >-
+          screen -dmS fedup bash -c '{{ fedup_tool_dir }}/run_fedup.sh
+          {{ inventory_hostname }} {{ data_dir }}/{{ inventory_hostname }}/{{ rdf_files[inventory_hostname] }}
+          {{ fedup_tool_dir }} {{ fedup_out_dir }} {{ fedup_marker_dir }} {{ bench_endpoint_placeholder }}
+          > {{ fedup_log }} 2>&1'
+      when: "'.fedup' not in screen_ls.stdout"

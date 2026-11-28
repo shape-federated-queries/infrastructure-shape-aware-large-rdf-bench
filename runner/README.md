@@ -1,0 +1,97 @@
+# fedbench
+
+Runs SPARQL queries with Comunica configurations over a federation of endpoints, and reports, in JSON, whether
+every engine returns the expected answers, with its time, its HTTP requests and its source selection. It is
+used by the LargeRDFBench runs on the Virtual Wall (`make bench` in the parent folder) and by the mini benchmark.
+
+It is TypeScript run directly by Node.js 24 (type stripping, no build step), and has one runtime dependency,
+[result-interface](https://github.com/constraintAutomaton/result-interface-ts).
+
+```sh
+bun install --frozen-lockfile   # or npm install
+npm run test:coverage           # 100% of lib/ is required
+npm run lint && npm run typecheck
+node lib/cli.ts                 # the usage
+```
+
+## Run
+
+```sh
+node lib/cli.ts run --comunica <comunica> --endpoints endpoints.json --queries <folder> --out <experiment> \
+  [--engines stock,fedup,sass-s1,sass-s12,sass,sass-noask] \
+  [--fedup-summary fedup-h0.nq] [--shape-index shape-index-reach.ttl] [--shape-index-noask shape-index.ttl] \
+  [--only S1,C2] [--repetitions 3] [--timeout 600] [--trace]
+```
+
+`endpoints.json` is the list of the endpoint URLs. Every (engine, query) runs in its own Node process
+(`lib/run-query.cjs`), which loads Comunica from `<comunica>/engines/query-sparql`. The process:
+- builds the engine (`engineMilliseconds`);
+- runs the query once to warm up, which loads the summary, and keeps the answers of that run;
+- runs it `--repetitions` more times, measuring the time, the time to the first answer and the HTTP requests per
+  endpoint, after clearing the HTTP cache;
+- fails when the source selection fell back to the exhaustive assignment while a summary was given, since such a
+  run would measure the stock engine.
+
+A process that exceeds `--timeout` seconds is killed.
+
+| Engine | Config of the actor | Summary |
+|--------|---------------------|---------|
+| `stock` | Comunica's default | none |
+| `fedup` | `config-fedup.json` | `--fedup-summary` |
+| `sass-s1`, `sass-s12`, `sass` | `config-sass-s1.json`, `config-sass-s12.json`, `config-sass.json` | `--shape-index`, the shape index with its ASK reach |
+| `sass-noask` | `config-sass.json` | `--shape-index-noask`, the shape index without ASK reach |
+
+`--trace` records what each stage of the source selection pruned (the `pruning` of the statistics, described in the
+README of the actor).
+
+The output folder is an experiment:
+- `run.json`:
+  - the commits of Comunica, its shex-to-summary submodule and fedbench (`+uncommitted changes` when dirty);
+  - the Node version, the endpoints and the settings;
+  - the engines with their config, summary and SHA-256 digests (for a shape index, also of its `shapes/` and
+    `targets/` documents);
+- `<engine>/<query>.json`: the output of the process, or `{ "error": … }`.
+
+## Report
+
+```sh
+node lib/cli.ts report --results <folder> --queries <folder> --expected <folder> --out report.json
+```
+
+Every folder under `--results` holding a `run.json` is an experiment, named by its relative path
+(`authority/iri_regex`). The engines that do not depend on the shapes run once, in the experiment `reference`. For
+every experiment, the stock answers come from its own `stock` engine, or else from `reference`.
+
+The answers of a query are checked against the first available of these:
+
+| Reference | When | Comparison |
+|-----------|------|------------|
+| `official` | `<expected>/<query>.srj` | as `result_analysis_large_rdf_bench`: multisets of rows over the variables bound in some row, whitespace flattened in literals, numeric literals by value at 6 significant digits whatever their numeric datatype |
+| `ground-truth` | `<expected>/<query>.json` (mini benchmark) | sets of answers, integer-derived literals by value; with a LIMIT, a subset of the complete answers of the expected size; the selection is also checked against the sources contributing to the answers |
+| `stock` | no expected answers, no LIMIT | the same multiset as the stock answers |
+| `stock-count` | no expected answers, a LIMIT | the same number of answers as stock, since a LIMIT may keep other answers |
+
+At the scale of LargeRDFBench there is no ground truth of the contributing sources, so a missing source shows as
+missing answers against the official result. The official results of C1, C4, C5 and C9 do not exist, and these
+queries have a LIMIT, so they are only checked by count.
+
+`report.json` (schema in [`schema/report.schema.json`](schema/report.schema.json), validated by the tests) holds:
+- `meta`: the time, the folders, and the `run.json` of every experiment;
+- `experiments`: one entry per (experiment, engine), with one row per query:
+  - the status and the check;
+  - the medians of the time, of the time to the first answer and of the requests, and the requests per endpoint;
+  - the planning time, the assignments, the (pattern, source) pairs, the ASK queries and the stage counters;
+  - the time of loading the summary in the warmup (`summaryLoadMilliseconds`; for a shape index, building the
+    LCGs), which every query process does once;
+  - the pruning trace;
+- `summary`: per (experiment, engine), the counts of each outcome, the totals and geometric means over the
+  queries every engine of the experiment completed, the median summary load time, and the pairs each stage
+  pruned, by cause;
+- `askReach`: per experiment, the first-stage pairs that SASS without the ASK reach keeps and SASS with it does not.
+
+## Tests
+
+The tests run the real `run-query.cjs` against a stand-in for Comunica (`test/fixtures/comunica`) that answers by
+the text of the query: answers of every term kind, a fallback, an engine error, no answers. A second stand-in
+process sleeps, crashes or prints garbage. The end-to-end test runs a matrix of a `reference` experiment and a SASS
+experiment, reports it, and validates the report against the schema.

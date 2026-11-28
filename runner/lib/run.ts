@@ -1,0 +1,162 @@
+/**
+ * Runs the queries with the Comunica configurations, one Node process per (engine, query), so that no state is
+ * shared between runs beyond what the process measures itself.
+ */
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Result } from 'result-interface';
+import { error, result } from 'result-interface';
+
+const ACTOR = 'packages/actor-optimize-query-operation-result-aware-source-selection';
+export const QUERY_PROCESS = join(dirname(fileURLToPath(import.meta.url)), 'run-query.cjs');
+
+/** The compared engines: stock Comunica, FedUP, SASS with its stages, and SASS without the ASK reach. */
+export const ENGINE_NAMES = [ 'stock', 'fedup', 'sass-s1', 'sass-s12', 'sass', 'sass-noask' ] as const;
+export type EngineName = typeof ENGINE_NAMES[number];
+
+export interface Engine {
+  readonly name: EngineName;
+  readonly config: string;
+  readonly summary?: string;
+}
+
+/** The summaries of an experiment. */
+export interface Summaries {
+  /** The FedUP summary (N-Quads). */
+  readonly fedup?: string;
+  /** The shape index with its ASK reach. */
+  readonly shapeIndex?: string;
+  /** The shape index without ASK reach. */
+  readonly shapeIndexNoAsk?: string;
+}
+
+const SUMMARY_OPTION: Record<keyof Summaries, string> = {
+  fedup: '--fedup-summary',
+  shapeIndex: '--shape-index',
+  shapeIndexNoAsk: '--shape-index-noask',
+};
+
+/** The engines of `names`, or an error naming the summary an engine lacks. */
+export function engines(comunica: string, summaries: Summaries, names: readonly EngineName[]): Result<Engine[]> {
+  const actor = join(comunica, ACTOR, 'config');
+  const all: { name: EngineName; config: string; summary?: keyof Summaries }[] = [
+    { name: 'stock', config: join(comunica, 'engines/config-query-sparql/config/config-default.json') },
+    { name: 'fedup', config: join(actor, 'config-fedup.json'), summary: 'fedup' },
+    { name: 'sass-s1', config: join(actor, 'config-sass-s1.json'), summary: 'shapeIndex' },
+    { name: 'sass-s12', config: join(actor, 'config-sass-s12.json'), summary: 'shapeIndex' },
+    { name: 'sass', config: join(actor, 'config-sass.json'), summary: 'shapeIndex' },
+    { name: 'sass-noask', config: join(actor, 'config-sass.json'), summary: 'shapeIndexNoAsk' },
+  ];
+  const selected: Engine[] = [];
+  for (const engine of all.filter(candidate => names.includes(candidate.name))) {
+    if (engine.summary === undefined) {
+      selected.push({ name: engine.name, config: engine.config });
+      continue;
+    }
+    const summary = summaries[engine.summary];
+    if (summary === undefined) {
+      return error(new Error(`the engine ${engine.name} needs ${SUMMARY_OPTION[engine.summary]}`));
+    }
+    selected.push({ name: engine.name, config: engine.config, summary });
+  }
+  return result(selected);
+}
+
+/** The settings of a query process. */
+export interface RunSettings {
+  readonly comunica: string;
+  readonly endpoints: string;
+  readonly repetitions: number;
+  readonly timeoutSeconds: number;
+  readonly trace: boolean;
+  /** The query process, `run-query.cjs` by default. */
+  readonly process?: string;
+}
+
+/** The output of a query process: its JSON, or the error or timeout of the process. */
+export type QueryOutput = Readonly<Record<string, unknown>>;
+
+/** Runs one query with one engine in its own Node process; it never rejects. */
+export function runQuery(engine: Engine, query: string, settings: RunSettings): Promise<QueryOutput> {
+  const command = [
+    settings.process ?? QUERY_PROCESS,
+    settings.comunica,
+    engine.config,
+    engine.summary ?? '-',
+    query,
+    settings.endpoints,
+    String(settings.repetitions),
+    ...settings.trace ? [ 'trace' ] : [],
+  ];
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, command, { stdio: [ 'ignore', 'pipe', 'pipe' ] });
+    const stdout: Buffer[] = [];
+    const stderr: Buffer[] = [];
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill('SIGKILL');
+    }, settings.timeoutSeconds * 1000);
+    child.stdout.on('data', (chunk: Buffer) => stdout.push(chunk));
+    child.stderr.on('data', (chunk: Buffer) => stderr.push(chunk));
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (timedOut) {
+        resolve({ error: `timeout after ${settings.timeoutSeconds} s` });
+        return;
+      }
+      const lines = Buffer.concat(stdout).toString('utf8').trim().split('\n').filter(line => line.length > 0);
+      if (lines.length === 0) {
+        resolve({ error: `no output (exit ${code}): ${Buffer.concat(stderr).toString('utf8').slice(-2000)}` });
+        return;
+      }
+      try {
+        resolve(JSON.parse(lines.at(-1)!) as QueryOutput);
+      } catch {
+        resolve({ error: `invalid output (exit ${code}): ${lines.at(-1)!.slice(0, 2000)}` });
+      }
+    });
+  });
+}
+
+/** The commit of a git folder, marked when it has uncommitted changes, or null outside git. */
+export function gitCommit(folder: string): string | null {
+  const head = spawnSync('git', [ '-C', folder, 'rev-parse', 'HEAD' ], { encoding: 'utf8' });
+  if (head.status !== 0) {
+    return null;
+  }
+  const status = spawnSync('git', [ '-C', folder, 'status', '--porcelain' ], { encoding: 'utf8' });
+  return `${head.stdout.trim()}${status.stdout.trim() === '' ? '' : '+uncommitted changes'}`;
+}
+
+/** The SHA-256 of a file, or of a folder: of its files' relative paths and digests, in order. */
+export function digest(path: string): string {
+  if (!statSync(path).isDirectory()) {
+    return createHash('sha256').update(readFileSync(path)).digest('hex');
+  }
+  const files = readdirSync(path, { recursive: true, encoding: 'utf8' })
+    .filter(file => !statSync(join(path, file)).isDirectory())
+    .sort();
+  const hash = createHash('sha256');
+  for (const file of files) {
+    hash.update(`${relative(path, join(path, file)).split('\\').join('/')}\0${digest(join(path, file))}\n`);
+  }
+  return hash.digest('hex');
+}
+
+/** The digests of a summary; for a shape index, also of the shape and target documents next to it. */
+export function summaryDigests(summary: string): Record<string, string> {
+  const digests: Record<string, string> = { summary: digest(summary) };
+  if (summary.endsWith('.ttl')) {
+    for (const folder of [ 'shapes', 'targets' ]) {
+      const documents = join(dirname(summary), folder);
+      if (existsSync(documents)) {
+        digests[folder] = digest(documents);
+      }
+    }
+  }
+  return digests;
+}

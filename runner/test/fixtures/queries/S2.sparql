@@ -1,0 +1,2 @@
+# FALLBACK
+SELECT * WHERE { ?x ?p ?n }

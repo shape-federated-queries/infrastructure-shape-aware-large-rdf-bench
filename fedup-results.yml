@@ -1,0 +1,59 @@
+# Fetch the FedUP summary of every endpoint node into results/summaries/fedup/, then merge them into
+# results/summaries/fedup-h0.nq (sorted, with its SHA-256) and fedup-h0.timings.json. The merge needs
+# the summary of every dataset: a node that is not DONE stops the run. Run with `make fedup-results`.
+- name: Fetch the FedUP summaries
+  hosts: qlever
+  gather_facts: true
+  gather_subset: [min]
+  tasks:
+    - name: Read the DONE marker
+      ansible.builtin.stat:
+        path: "{{ fedup_marker_dir }}/DONE"
+      register: done
+
+    - name: Stop unless the run is done
+      ansible.builtin.assert:
+        that: done.stat.exists
+        fail_msg: "no DONE marker: the run is still going or has failed, see {{ fedup_log }} (make fedup-progress)"
+        quiet: true
+
+    - name: Fetch the summary and its timing
+      ansible.builtin.fetch:
+        src: "{{ fedup_out_dir }}/{{ inventory_hostname }}{{ item }}"
+        dest: "{{ playbook_dir }}/{{ bench_summaries_dir }}/fedup/"
+        flat: true
+      loop: [.nq, .timing.json]
+
+- name: Merge the FedUP summaries
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    summaries: "{{ playbook_dir }}/{{ bench_summaries_dir }}"
+  tasks:
+    - name: Check that every dataset is summarized
+      ansible.builtin.stat:
+        path: "{{ summaries }}/fedup/{{ item }}.nq"
+      loop: "{{ rdf_files.keys() | list }}"
+      register: parts
+
+    - name: Stop unless every dataset is summarized
+      ansible.builtin.assert:
+        that: parts.results | rejectattr('stat.exists') | list | length == 0
+        fail_msg: "missing: {{ parts.results | rejectattr('stat.exists') | map(attribute='item') | join(', ') }}"
+        quiet: true
+
+    - name: Merge the summaries, sorted bytewise
+      ansible.builtin.shell:
+        cmd: >-
+          LC_ALL=C sort -u {{ rdf_files.keys() | map('regex_replace', '^(.*)$', 'fedup/\1.nq') | join(' ') }}
+          > fedup-h0.nq && sha256sum fedup-h0.nq > fedup-h0.nq.sha256
+        chdir: "{{ summaries }}"
+      changed_when: true
+
+    - name: Collect the timings of every dataset
+      ansible.builtin.copy:
+        dest: "{{ summaries }}/fedup-h0.timings.json"
+        content: >-
+          [{% for dataset in rdf_files %}{{ lookup('file', summaries + '/fedup/' + dataset + '.timing.json') }}{{ ',' if not loop.last }}{% endfor %}]
+        mode: "0644"

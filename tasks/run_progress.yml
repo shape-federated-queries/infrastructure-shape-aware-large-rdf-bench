@@ -1,0 +1,15 @@
+# Report a detached run: DONE, FAILED (with the exit code), running or not started, and the last
+# lines of its log. Read-only. Expects run_screen, run_marker_dir and run_log.
+- name: Read the run state and the end of the log
+  ansible.builtin.shell: |
+    if [ -f "{{ run_marker_dir }}/DONE" ]; then echo DONE
+    elif [ -f "{{ run_marker_dir }}/FAILED" ]; then echo "FAILED exit=$(cat "{{ run_marker_dir }}/FAILED")"
+    elif screen -ls | grep -q '\.{{ run_screen }}'; then echo running
+    else echo "not started"; fi
+    tail -n 5 "{{ run_log }}" 2>/dev/null || true
+  register: progress
+  changed_when: false
+
+- name: Show it
+  ansible.builtin.debug:
+    msg: "{{ progress.stdout_lines }}"

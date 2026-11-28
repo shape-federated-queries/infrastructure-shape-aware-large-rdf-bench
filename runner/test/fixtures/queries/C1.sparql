@@ -1,0 +1,2 @@
+# EMPTY
+SELECT * WHERE { ?x ?p ?n } LIMIT 2

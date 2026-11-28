@@ -1,0 +1,123 @@
+# Run the benchmark on the client, detached: check that every endpoint serves in experiment mode,
+# ship the inputs (official shapes, queries, official results, FedUP summary), bind the endpoint
+# placeholders to the wall addresses, then start run_bench.sh in screen and return; the laptop can
+# be closed. Follow with `make bench-progress`; fetch with `make bench-results`.
+# Needs `make bench-check`, `make client` and `make fedup-results` first.
+- name: Check the endpoints serve in experiment mode
+  hosts: qlever
+  gather_facts: false
+  tasks:
+    - name: Read the cache mode of the endpoint
+      ansible.builtin.shell: >-
+        docker inspect -f '{% raw %}{{ index .Config.Labels "qlever.mode" }} {{ .State.Status }}{% endraw %}'
+        $(docker ps -aq --filter name=^qlever-)
+      register: endpoint
+      changed_when: false
+
+    - name: Stop unless it runs in experiment mode
+      ansible.builtin.assert:
+        that: endpoint.stdout == 'experiment running'
+        fail_msg: "the endpoint is '{{ endpoint.stdout }}', expected 'experiment running' (make serve MODE=experiment)"
+        quiet: true
+
+- name: Start the benchmark, detached
+  hosts: client
+  gather_facts: true
+  vars:
+    inputs: "{{ client_dir }}/inputs"
+    stamp: "{{ ansible_date_time.iso8601_basic_short }}"
+    endpoints: >-
+      {{ rdf_files.keys() | map('extract', hostvars) | map(attribute='ansible_host')
+         | zip(rdf_files.keys() | map('extract', hostvars) | map(attribute='endpoint_port'))
+         | map('join', ':') | map('regex_replace', '^(.*)$', 'http://\1/sparql') | list }}
+  tasks:
+    - name: Check the FedUP summary is fetched and merged
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/{{ bench_summaries_dir }}/fedup-h0.nq"
+      delegate_to: localhost
+      register: fedup
+
+    - name: Stop without it
+      ansible.builtin.assert:
+        that: fedup.stat.exists
+        fail_msg: "no {{ bench_summaries_dir }}/fedup-h0.nq: run make fedup-summary, then make fedup-results"
+        quiet: true
+
+    - name: Create the input folders
+      ansible.builtin.file:
+        path: "{{ inputs }}/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: [summaries, queries, expected, shapes-official]
+
+    - name: Copy the inputs
+      ansible.posix.synchronize:
+        src: "{{ playbook_dir }}/{{ item.src }}"
+        dest: "{{ inputs }}/{{ item.dest }}"
+        delete: true
+        rsync_opts: ["--exclude=*.log"]
+      loop:
+        - { src: "{{ bench_shapes_dir }}/", dest: shapes-official/ }
+        - { src: "{{ bench_queries_dir }}/", dest: queries/ }
+        - { src: "{{ bench_expected_dir }}/", dest: expected/ }
+        - { src: "{{ bench_summaries_dir }}/fedup-h0.nq", dest: summaries/fedup-h0.nq }
+      loop_control:
+        label: "{{ item.dest }}"
+
+    - name: Write the endpoints, and the bindings of the placeholders to them and back
+      ansible.builtin.copy:
+        dest: "{{ inputs }}/{{ item.name }}"
+        content: "{{ item.content }}"
+        mode: "0644"
+      loop:
+        - name: endpoints.json
+          content: "{{ endpoints | to_nice_json }}\n"
+        - name: bind.sed
+          content: |
+            {% for dataset, url in rdf_files.keys() | zip(endpoints) %}
+            s|<{{ bench_endpoint_placeholder }}{{ dataset }}>|<{{ url }}>|g
+            {% endfor %}
+        - name: unbind.sed
+          content: |
+            {% for dataset, url in rdf_files.keys() | zip(endpoints) %}
+            s|<{{ url }}>|<{{ bench_endpoint_placeholder }}{{ dataset }}>|g
+            {% endfor %}
+      loop_control:
+        label: "{{ item.name }}"
+
+    - name: Write the settings of the run
+      ansible.builtin.copy:
+        dest: "{{ client_dir }}/bench.env"
+        content: |
+          DIR={{ client_dir | quote }}
+          RESULTS={{ client_results_dir | quote }}
+          MARKERS={{ client_marker_dir | quote }}
+          STAMP={{ stamp }}
+          EXPERIMENTS={{ bench_experiments | join(' ') | quote }}
+          DATASETS={{ rdf_files.keys() | join(' ') | quote }}
+          PLACEHOLDER={{ bench_endpoint_placeholder | quote }}
+          REPETITIONS={{ bench_repetitions }}
+          TIMEOUT={{ bench_timeout_seconds }}
+          TRACE={{ bench_trace | bool | lower }}
+          REFERENCE_ENGINES={{ bench_reference_engines | join(',') }}
+          SHAPE_ENGINES={{ bench_shape_engines | join(',') }}
+          REACH_TIMEOUT_MS={{ reach_timeout_ms }}
+        mode: "0644"
+
+    - name: Copy the run wrapper
+      ansible.builtin.copy:
+        src: files/run_bench.sh
+        dest: "{{ client_dir }}/run_bench.sh"
+        mode: "0755"
+
+    - name: Check whether a bench screen is already running
+      ansible.builtin.command: screen -ls
+      register: screen_ls
+      changed_when: false
+      failed_when: false
+
+    - name: Start the benchmark detached
+      ansible.builtin.shell:
+        cmd: >-
+          screen -dmS bench bash -c '{{ client_dir }}/run_bench.sh {{ client_dir }}/bench.env > {{ client_log }} 2>&1'
+      when: "'.bench' not in screen_ls.stdout"

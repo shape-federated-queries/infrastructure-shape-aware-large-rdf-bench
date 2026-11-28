@@ -1,0 +1,76 @@
+# Fetch the latest benchmark run of the client into results/bench/<stamp>/: the report, the run.json of
+# every experiment, the timings and the log, and the shape indexes, which are also copied to
+# results/shape-index-official/<family>/<profile>/ (with the endpoint placeholders). The raw outputs
+# stay on the client unless bench_fetch_raw. A run that is not DONE stops here. Run with
+# `make bench-results`.
+- name: Fetch the benchmark results
+  hosts: client
+  gather_facts: true
+  tasks:
+    - name: Read the DONE marker and the stamp of the latest run
+      ansible.builtin.shell: |
+        test -f "{{ client_marker_dir }}/DONE" && cat "{{ client_results_dir }}/latest"
+      register: latest
+      changed_when: false
+      failed_when: false
+
+    - name: Stop unless the run is done
+      ansible.builtin.assert:
+        that: latest.rc == 0
+        fail_msg: "no DONE marker: the run is still going or has failed, see {{ client_log }} (make bench-progress)"
+        quiet: true
+
+    - name: Keep the run log with the results
+      ansible.builtin.copy:
+        src: "{{ client_log }}"
+        dest: "{{ client_results_dir }}/{{ latest.stdout }}/run.log"
+        remote_src: true
+
+    - name: Pack the results
+      ansible.builtin.shell:
+        cmd: >-
+          {% if bench_fetch_raw | bool %}find . -type f -print0
+          {% else %}find . -type f \( -name report.json -o -name run.json -o -name timings.jsonl -o -name run.log
+          -o -path '*/shape-index/*' \) -print0{% endif %}
+          | tar czf {{ ansible_env.HOME }}/bench-{{ latest.stdout }}.tar.gz --null -T -
+        chdir: "{{ client_results_dir }}/{{ latest.stdout }}"
+      changed_when: true
+
+    - name: Fetch the archive
+      ansible.builtin.fetch:
+        src: "{{ ansible_env.HOME }}/bench-{{ latest.stdout }}.tar.gz"
+        dest: "{{ playbook_dir }}/{{ bench_results_dir }}/"
+        flat: true
+
+    - name: Create the folder of the run
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/{{ bench_results_dir }}/{{ latest.stdout }}"
+        state: directory
+        mode: "0755"
+      delegate_to: localhost
+
+    - name: Unpack it into results/bench/<stamp>/
+      ansible.builtin.unarchive:
+        src: "{{ playbook_dir }}/{{ bench_results_dir }}/bench-{{ latest.stdout }}.tar.gz"
+        dest: "{{ playbook_dir }}/{{ bench_results_dir }}/{{ latest.stdout }}"
+        remote_src: true
+      delegate_to: localhost
+
+    - name: Find the shape indexes of the run
+      ansible.builtin.find:
+        paths: "{{ playbook_dir }}/{{ bench_results_dir }}/{{ latest.stdout }}"
+        patterns: shape-index.ttl
+        recurse: true
+      delegate_to: localhost
+      register: indexes
+
+    - name: Copy them to results/shape-index-official/<family>/<profile>/
+      ansible.builtin.command:
+        cmd: rsync -a --delete {{ item.path | dirname | quote }}/ {{ (playbook_dir + '/' + bench_shape_index_dir + '/' + experiment) | quote }}/
+      vars:
+        experiment: "{{ item.path | dirname | dirname | relpath(playbook_dir + '/' + bench_results_dir + '/' + latest.stdout) }}"
+      delegate_to: localhost
+      loop: "{{ indexes.files }}"
+      loop_control:
+        label: "{{ item.path | dirname | dirname | relpath(playbook_dir + '/' + bench_results_dir + '/' + latest.stdout) }}"
+      changed_when: true

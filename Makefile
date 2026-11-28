@@ -7,19 +7,25 @@ MODE ?= experiment
 # Restrict the shapes targets to some datasets, e.g. LIMIT=SWDFood or LIMIT=SWDFood,GeoNames
 LIMIT ?=
 LIMIT_ARG := $(if $(LIMIT),--limit $(LIMIT))
-PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.yml
+# Restrict the benchmark to some experiments, e.g. EXPERIMENTS=authority/iri_regex,class_authority/baseline
+EXPERIMENTS ?=
+EXPERIMENTS_ARG := $(if $(EXPERIMENTS),-e experiments=$(EXPERIMENTS))
+PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.yml \
+	bench-check.yml fedup-summary.yml fedup-progress.yml fedup-results.yml \
+	client.yml bench.yml bench-progress.yml bench-results.yml
 
 # Ansible runs from this repo's uv project (pyproject.toml, uv.lock), pinned to the
 # ansible-core that still manages the wall's Python 3.8 nodes.
 UV_RUN := uv run --frozen
 
-.PHONY: deps ping check deploy serve health stop shapes shapes-progress shapes-results
+.PHONY: deps ping check deploy serve health stop shapes shapes-progress shapes-results \
+	bench-check fedup-summary fedup-progress fedup-results client bench bench-progress bench-results
 
 deps:        # Install the Ansible collections this repo needs
 	$(UV_RUN) ansible-galaxy collection install -r requirements.yml
 
-ping:        # Reachability of all machines
-	$(UV_RUN) ansible qlever -i $(INVENTORY) -m ping
+ping:        # Reachability of all machines (endpoints and benchmark client)
+	$(UV_RUN) ansible all -i $(INVENTORY) $(LIMIT_ARG) -m ping
 
 check:       # Syntax-check every playbook
 	@for pb in $(PLAYBOOKS); do $(UV_RUN) ansible-playbook -i $(INVENTORY) --syntax-check $$pb; done
@@ -44,3 +50,27 @@ shapes-progress: # Per node: DONE, FAILED (exit code), running or not started, a
 
 shapes-results:  # Fetch the shapes of every DONE node into results/shapes/ and serve it in experiment mode again
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(LIMIT_ARG) shapes-results.yml
+
+bench-check:     # Preflight on the laptop: every experiment has the official shapes of every dataset, none NOT exact
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) bench-check.yml
+
+fedup-summary:   # Compute the FedUP summary of every dataset on its own node, detached
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(LIMIT_ARG) fedup-summary.yml
+
+fedup-progress:  # Per node: DONE, FAILED (exit code), running or not started, and the last log lines
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(LIMIT_ARG) fedup-progress.yml
+
+fedup-results:   # Fetch the FedUP summaries into results/summaries/fedup/ and merge them into fedup-h0.nq
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) fedup-results.yml
+
+client:          # Provision the benchmark client: Node.js, Bun, Comunica at its commit (built) and fedbench
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) client.yml
+
+bench: bench-check # Start the benchmark on the client, detached: shape indexes, ASK reach, runs, report
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) bench.yml
+
+bench-progress:  # The client's run: DONE, FAILED, running or not started, the last log lines and the steps done
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-progress.yml
+
+bench-results:   # Fetch the latest run into results/bench/<stamp>/ and its shape indexes into results/shape-index-official/
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-results.yml

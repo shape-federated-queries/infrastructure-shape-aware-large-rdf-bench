@@ -1,0 +1,61 @@
+# Preflight of the benchmark, on the laptop: every experiment is a known family/profile, and has the
+# official shapes and targets of every dataset, none of them NOT exact (status.json of
+# results/shapes-official). A run not verified yet is reported, not blocking. Run with `make bench-check`.
+- name: Check the official shapes of the experiments
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    shapes: "{{ playbook_dir }}/{{ bench_shapes_dir }}"
+    status: "{{ lookup('file', shapes + '/status.json') | from_json }}"
+  tasks:
+    - name: Fail on an unknown experiment
+      ansible.builtin.assert:
+        that: bench_experiments | difference(bench_all_experiments) | length == 0
+        fail_msg: >-
+          unknown experiments {{ bench_experiments | difference(bench_all_experiments) | join(', ') }};
+          known: {{ bench_all_experiments | join(', ') }}
+        quiet: true
+
+    - name: Find the shapes and targets of every experiment and dataset
+      ansible.builtin.stat:
+        path: "{{ shapes }}/{{ item[1] }}/{{ item[0] }}{{ item[2] }}"
+      loop: "{{ bench_experiments | product(rdf_files.keys(), ['.shex', '.targets.json']) | list }}"
+      loop_control:
+        label: "{{ item[1] }}/{{ item[0] }}{{ item[2] }}"
+      register: files
+
+    - name: Report the verification status of every experiment
+      ansible.builtin.debug:
+        msg: >-
+          {{ experiment }}:
+          {% for state, runs in status | selectattr('family', 'eq', experiment.split('/')[0])
+             | selectattr('profile', 'eq', experiment.split('/')[1])
+             | selectattr('dataset', 'in', rdf_files.keys()) | groupby('status') %}{{ runs | length }} {{ state }}{{ ', ' if not loop.last }}{% endfor %}
+      loop: "{{ bench_experiments }}"
+      loop_control:
+        loop_var: experiment
+
+    - name: Fail on a missing file
+      ansible.builtin.assert:
+        that: missing | length == 0
+        fail_msg: "missing: {{ missing | join(', ') }}"
+        quiet: true
+      vars:
+        missing: >-
+          {{ files.results | rejectattr('stat.exists') | map(attribute='invocation.module_args.path')
+             | map('relpath', shapes) | list }}
+
+    - name: Fail on a run without status or NOT exact
+      ansible.builtin.assert:
+        that: run_status in bench_accepted_status
+        fail_msg: "{{ item[1] }} {{ item[0] }}: {{ run_status }}"
+        quiet: true
+      vars:
+        run_status: >-
+          {{ status | selectattr('dataset', 'eq', item[1])
+             | selectattr('family', 'eq', item[0].split('/')[0]) | selectattr('profile', 'eq', item[0].split('/')[1])
+             | map(attribute='status') | first | default('no status') }}
+      loop: "{{ bench_experiments | product(rdf_files.keys()) | list }}"
+      loop_control:
+        label: "{{ item[1] }} {{ item[0] }}"
