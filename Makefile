@@ -11,7 +11,7 @@ LIMIT_ARG := $(if $(LIMIT),--limit $(LIMIT))
 EXPERIMENTS ?=
 EXPERIMENTS_ARG := $(if $(EXPERIMENTS),-e experiments=$(EXPERIMENTS))
 PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.yml \
-	bench-check.yml fedup-summary.yml fedup-progress.yml fedup-results.yml \
+	bench-check.yml shape-index.yml fedup-summary.yml fedup-progress.yml fedup-results.yml \
 	client.yml bench.yml bench-progress.yml bench-results.yml
 
 # Ansible runs from this repo's uv project (pyproject.toml, uv.lock), pinned to the
@@ -19,7 +19,7 @@ PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.
 UV_RUN := uv run --frozen
 
 .PHONY: deps ping check deploy serve health stop shapes shapes-progress shapes-results \
-	bench-check fedup-summary fedup-progress fedup-results client bench bench-progress bench-results
+	bench-check shape-index fedup-summary fedup-progress fedup-results client bench bench-progress bench-results
 
 deps:        # Install the Ansible collections this repo needs
 	$(UV_RUN) ansible-galaxy collection install -r requirements.yml
@@ -54,6 +54,9 @@ shapes-results:  # Fetch the shapes of every DONE node into results/shapes/ and 
 bench-check:     # Preflight on the laptop: every experiment has the official shapes of every dataset, none NOT exact
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) bench-check.yml
 
+shape-index:     # Build the committed shape index of every experiment from the official shapes, on the laptop (once)
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) shape-index.yml
+
 fedup-summary:   # Compute the FedUP summary of every dataset on its own node, detached
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(LIMIT_ARG) fedup-summary.yml
 
@@ -66,11 +69,11 @@ fedup-results:   # Fetch the FedUP summaries into results/summaries/fedup/ and m
 client:          # Provision the benchmark client: Node.js, Bun, Comunica at its commit (built) and fedbench
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) client.yml
 
-bench: bench-check # Start the benchmark on the client, detached: shape indexes, ASK reach, runs, report
+bench: bench-check # Start the benchmark on the client, detached: ASK reach, runs, report
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) bench.yml
 
 bench-progress:  # The client's run: DONE, FAILED, running or not started, the last log lines and the steps done
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-progress.yml
 
-bench-results:   # Fetch the latest run into results/bench/<stamp>/ and its shape indexes into results/shape-index-official/
+bench-results:   # Fetch the latest run into results/bench/<stamp>/: report, run.json, timings, log, ASK reach
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-results.yml

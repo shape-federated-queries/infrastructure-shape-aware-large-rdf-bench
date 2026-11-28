@@ -1,0 +1,66 @@
+# Build, on the laptop, the shape index of every experiment from the official shapes, once: the shapes
+# closed and written as ShExJ, the targets, and shape-index.ttl naming the endpoints by placeholder,
+# in results/shape-index-official/<family>/<profile>/. The result is committed and shipped by bench.yml,
+# so a benchmark run never parses the ShExC again (the parser is quadratic in the file size:
+# DBPedia-Subset's class_authority shapes take minutes). Rerun only when the shapes change. Needs
+# shex-to-summary at shex_to_summary_commit in shape_index_tool_dir. Run with `make shape-index`.
+- name: Build the shape indexes of the experiments
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    shapes: "{{ playbook_dir }}/{{ bench_shapes_dir }}"
+    tool: "{{ playbook_dir }}/{{ shape_index_tool_dir }}"
+    # Not committed (results/* is ignored but for the official folders): the manifests hold laptop paths.
+    work: "{{ playbook_dir }}/results/shape-index-manifests"
+  tasks:
+    - name: Fail on an unknown experiment
+      ansible.builtin.assert:
+        that: bench_experiments | difference(bench_all_experiments) | length == 0
+        fail_msg: >-
+          unknown experiments {{ bench_experiments | difference(bench_all_experiments) | join(', ') }};
+          known: {{ bench_all_experiments | join(', ') }}
+        quiet: true
+
+    - name: Read the commit of shex-to-summary
+      ansible.builtin.command: git -C {{ tool | quote }} rev-parse HEAD
+      register: commit
+      changed_when: false
+
+    - name: Stop unless it is the pinned commit
+      ansible.builtin.assert:
+        that: commit.stdout == shex_to_summary_commit
+        fail_msg: "{{ tool }} is at {{ commit.stdout }}, expected shex_to_summary_commit {{ shex_to_summary_commit }}"
+        quiet: true
+
+    - name: Create the folder of the manifests
+      ansible.builtin.file:
+        path: "{{ work }}"
+        state: directory
+        mode: "0755"
+
+    - name: Write the manifest of every experiment
+      ansible.builtin.copy:
+        dest: "{{ work }}/{{ item | replace('/', '_') }}.json"
+        content: |
+          {"datasets": [
+          {% for dataset in rdf_files.keys() %}
+            {"name": "{{ dataset }}", "endpoint": "{{ bench_endpoint_placeholder }}{{ dataset }}",
+             "shex": "{{ shapes }}/{{ dataset }}/{{ item }}.shex",
+             "targets": "{{ shapes }}/{{ dataset }}/{{ item }}.targets.json"}{{ ',' if not loop.last }}
+          {% endfor %}
+          ]}
+        mode: "0644"
+      loop: "{{ bench_experiments }}"
+
+    - name: Build the shape index of every experiment
+      ansible.builtin.shell:
+        cmd: >-
+          rm -rf {{ out | quote }} &&
+          bun lib/cli.ts shape-index --manifest {{ (work + '/' + (item | replace('/', '_')) + '.json') | quote }}
+          --out {{ out | quote }} --iri {{ ('urn:sass:shape-index:' + item) | quote }}
+        chdir: "{{ tool }}"
+      vars:
+        out: "{{ playbook_dir }}/{{ bench_shape_index_dir }}/{{ item }}"
+      loop: "{{ bench_experiments }}"
+      changed_when: true

@@ -20,7 +20,7 @@ http://<wall address>:3002/sparql
 - `serve.yml` — restart the endpoints in another cache mode, without provisioning.
 - `shapes.yml`, `shapes-progress.yml`, `shapes-results.yml` — start, follow and collect the shape
   generation on the nodes (with `tasks/install_shape_gen.yml` and `files/run_shapes.sh`).
-- `bench-check.yml`, `fedup-summary.yml`, `fedup-progress.yml`, `fedup-results.yml`, `client.yml`,
+- `bench-check.yml`, `shape-index.yml`, `fedup-summary.yml`, `fedup-progress.yml`, `fedup-results.yml`, `client.yml`,
   `bench.yml`, `bench-progress.yml`, `bench-results.yml` — the benchmark (see [Benchmark](#6-benchmark)),
   with `tasks/install_js.yml`, `tasks/run_progress.yml`, `files/run_fedup.sh` and `files/run_bench.sh`.
 - `runner/` — fedbench, the runner and report of the benchmark (TypeScript, Node.js 24).
@@ -315,11 +315,17 @@ once; the SASS engines (`sass-s1`, `sass-s12`, `sass`, `sass-noask`) run per exp
 | Step | Where | Command |
 |------|-------|---------|
 | Preflight: every experiment has the official shapes and targets of every dataset, none NOT exact (a run *not verified yet* is reported, not blocking) | laptop, seconds | `make bench-check` |
+| Shape index of every experiment: the official shapes closed and written as ShExJ, the targets, and `shape-index.ttl`, in `results/shape-index-official/<family>/<profile>/`. Committed; rerun only when the shapes change | laptop, once (minutes) | `make shape-index` |
 | FedUP summary of the data each node serves, in parallel | the 13 endpoint nodes, detached | `make fedup-summary`, `make fedup-progress` |
 | Fetch and merge it into `results/summaries/fedup-h0.nq` (+ `.sha256`, `fedup-h0.timings.json`) | laptop | `make fedup-results` |
 | Provision the client: Node.js, Bun, Comunica at `comunica_commit` with its shex-to-summary submodule (checked against `shex_to_summary_commit`), built, and fedbench | the client node | `make client` |
-| Run: the shape index of every experiment (the official shapes, closed), its ASK reach against the endpoints, the engines, and the report | the client, detached | `make bench`, `make bench-progress` |
-| Fetch the report, the `run.json` files, the timings, the log and the shape indexes | laptop | `make bench-results` |
+| Run: the ASK reach of every experiment's shape index against the endpoints, the engines, and the report | the client, detached | `make bench`, `make bench-progress` |
+| Fetch the report, the `run.json` files, the timings, the log and the ASK reach | laptop | `make bench-results` |
+
+The shape index is built once and committed because reading the ShExC is slow: the parser of
+@shexjs is quadratic in the size of the file (its lexer copies the rest of the input after every
+token), and DBPedia-Subset's `class_authority` shapes are 1 MB. The engines read the ShExJ, which
+is fast. The ASK reach depends on the endpoints of a swap-in, so it is a result of each run.
 
 The client is the 14th node of the slice (`n084-11`), the `client` group of `inventory.yml`. `make
 ping LIMIT=bench-client` checks it is reachable. `make bench` first checks that every endpoint
@@ -330,21 +336,20 @@ do not depend on a swap-in. On the client, `bench.yml` writes `bind.sed` and `un
 inventory, which rewrite the placeholders to `http://<ansible_host>:<endpoint_port>/sparql` and back.
 
 On the client:
-- `~/bench/comunica/`, `~/bench/runner/` (fedbench), `~/bench/inputs/` (official shapes, queries,
-  official results, the FedUP summary, the endpoints and the bindings), `~/bench/bench.env` (the
-  settings of the run);
+- `~/bench/comunica/`, `~/bench/runner/` (fedbench), `~/bench/inputs/` (the committed shape
+  indexes, queries, official results, the FedUP summary, the endpoints and the bindings),
+  `~/bench/bench.env` (the settings of the run);
 - `~/bench-results/<stamp>/`:
   - `reference/` (stock, FedUP);
-  - `<family>/<profile>/` (the SASS engines, and `shape-index/` with `shape-index.ttl`, `shapes/`,
-    `targets/` and `shape-index-reach.ttl`, with the placeholders);
+  - `<family>/<profile>/` (the SASS engines, and `shape-index/shape-index-reach.ttl`, the shape
+    index with its ASK reach, with the placeholders);
   - `report.json`;
-  - `timings.jsonl`: one JSON line per step, with its time and exit code (shape index, ASK reach,
-    each set of runs, the report);
+  - `timings.jsonl`: one JSON line per step, with its time and exit code (ASK reach, each set of
+    runs, the report);
 - `~/bench.log` and the `DONE` / `FAILED` marker (the number of failed steps) in `~/bench-status/`.
 
 `make bench-results` fetches the latest run into `results/bench/<stamp>/`, without the raw outputs
-(every answer of every run), which stay on the client unless `bench_fetch_raw: true`. It also copies
-the shape indexes to `results/shape-index-official/<family>/<profile>/`.
+(every answer of every run), which stay on the client unless `bench_fetch_raw: true`.
 
 `results/shapes-official/`, `results/shape-index-official/` and `results/summaries/` can be
 versioned; the other results, the logs and the archives are git-ignored.
@@ -355,7 +360,7 @@ versioned; the other results, the logs and the archives are git-ignored.
 |------|-------|
 | Shape generation and verification | `results/shapes-official/<Dataset>/manifest.json` (`generation_seconds`, `verification_seconds`; generation is null for the runs that were only verified) |
 | FedUP summary, per dataset | `results/summaries/fedup-h0.timings.json` |
-| Shape index, ASK reach (and its failed queries, `si:errors`), runs, report | `results/bench/<stamp>/timings.jsonl` |
+| ASK reach (and its failed queries, `si:errors`), runs, report | `results/bench/<stamp>/timings.jsonl` |
 | Engine creation, planning, execution, per query | `results/bench/<stamp>/report.json` |
 
 ### Runner

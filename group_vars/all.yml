@@ -81,7 +81,7 @@ shapes_verify_only: ""
 # cli.py --families: space-separated families of the run config to run (e.g. "class_authority"); empty for all.
 shapes_families: ""
 
-# --- Benchmark (make shape-index, fedup-summary, client, reach, bench) --------
+# --- Benchmark (make shape-index, fedup-summary, client, bench) ---------------
 # The experiments: every shape family x profile of results/shapes-official. Restrict a run with
 # EXPERIMENTS=<family>/<profile>[,...], which the Makefile passes as `experiments`; an unknown
 # experiment fails the preflight check (bench-check.yml).
@@ -97,7 +97,9 @@ bench_endpoint_placeholder: "urn:dataset:"
 # Laptop folders, relative to this folder. Every heavy step runs on the wall, detached; the laptop
 # only ships inputs and fetches results.
 bench_shapes_dir: results/shapes-official
-bench_shape_index_dir: results/shape-index-official   # <family>/<profile>/: fetched by bench-results
+bench_shape_index_dir: results/shape-index-official   # <family>/<profile>/: built once by make shape-index, committed
+# The shex-to-summary checkout that make shape-index runs, on the laptop (at shex_to_summary_commit).
+shape_index_tool_dir: ../../coding/comunica/external/shex-to-summary
 bench_summaries_dir: results/summaries                # fedup/<Dataset>.nq and fedup-h0.nq: fetched by fedup-results
 bench_results_dir: results/bench                      # <stamp>/: fetched by bench-results
 bench_queries_dir: ../../coding/benchmark/queries     # the 32 LargeRDFBench queries, unchanged

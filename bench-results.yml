@@ -1,7 +1,8 @@
 # Fetch the latest benchmark run of the client into results/bench/<stamp>/: the report, the run.json of
-# every experiment, the timings and the log, and the shape indexes, which are also copied to
-# results/shape-index-official/<family>/<profile>/ (with the endpoint placeholders). The raw outputs
-# stay on the client unless bench_fetch_raw. A run that is not DONE stops here. Run with
+# every experiment, the timings and the log, and the ASK reach of every experiment
+# (<family>/<profile>/shape-index/shape-index-reach.ttl, with the endpoint placeholders): a result of
+# the run against these endpoints, while results/shape-index-official/ stays the committed input. The
+# raw outputs stay on the client unless bench_fetch_raw. A run that is not DONE stops here. Run with
 # `make bench-results`.
 - name: Fetch the benchmark results
   hosts: client
@@ -55,22 +56,3 @@
         dest: "{{ playbook_dir }}/{{ bench_results_dir }}/{{ latest.stdout }}"
         remote_src: true
       delegate_to: localhost
-
-    - name: Find the shape indexes of the run
-      ansible.builtin.find:
-        paths: "{{ playbook_dir }}/{{ bench_results_dir }}/{{ latest.stdout }}"
-        patterns: shape-index.ttl
-        recurse: true
-      delegate_to: localhost
-      register: indexes
-
-    - name: Copy them to results/shape-index-official/<family>/<profile>/
-      ansible.builtin.command:
-        cmd: rsync -a --delete {{ item.path | dirname | quote }}/ {{ (playbook_dir + '/' + bench_shape_index_dir + '/' + experiment) | quote }}/
-      vars:
-        experiment: "{{ item.path | dirname | dirname | relpath(playbook_dir + '/' + bench_results_dir + '/' + latest.stdout) }}"
-      delegate_to: localhost
-      loop: "{{ indexes.files }}"
-      loop_control:
-        label: "{{ item.path | dirname | dirname | relpath(playbook_dir + '/' + bench_results_dir + '/' + latest.stdout) }}"
-      changed_when: true

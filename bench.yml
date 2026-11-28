@@ -1,8 +1,8 @@
 # Run the benchmark on the client, detached: check that every endpoint serves in experiment mode,
-# ship the inputs (official shapes, queries, official results, FedUP summary), bind the endpoint
-# placeholders to the wall addresses, then start run_bench.sh in screen and return; the laptop can
-# be closed. Follow with `make bench-progress`; fetch with `make bench-results`.
-# Needs `make bench-check`, `make client` and `make fedup-results` first.
+# ship the inputs (committed shape indexes, queries, official results, FedUP summary), bind the
+# endpoint placeholders to the wall addresses, then start run_bench.sh in screen and return; the
+# laptop can be closed. Follow with `make bench-progress`; fetch with `make bench-results`.
+# Needs `make bench-check`, `make shape-index`, `make client` and `make fedup-results` first.
 - name: Check the endpoints serve in experiment mode
   hosts: qlever
   gather_facts: false
@@ -43,12 +43,27 @@
         fail_msg: "no {{ bench_summaries_dir }}/fedup-h0.nq: run make fedup-summary, then make fedup-results"
         quiet: true
 
+    - name: Check the shape index of every experiment is built
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/{{ bench_shape_index_dir }}/{{ item }}/shape-index.ttl"
+      delegate_to: localhost
+      register: shape_indexes
+      loop: "{{ bench_experiments }}"
+
+    - name: Stop without them
+      ansible.builtin.assert:
+        that: missing | length == 0
+        fail_msg: "no shape index for {{ missing | join(', ') }} in {{ bench_shape_index_dir }}: run make shape-index"
+        quiet: true
+      vars:
+        missing: "{{ shape_indexes.results | rejectattr('stat.exists') | map(attribute='item') | list }}"
+
     - name: Create the input folders
       ansible.builtin.file:
         path: "{{ inputs }}/{{ item }}"
         state: directory
         mode: "0755"
-      loop: [summaries, queries, expected, shapes-official]
+      loop: [summaries, queries, expected, shape-index-official]
 
     - name: Copy the inputs
       ansible.posix.synchronize:
@@ -57,7 +72,7 @@
         delete: true
         rsync_opts: ["--exclude=*.log"]
       loop:
-        - { src: "{{ bench_shapes_dir }}/", dest: shapes-official/ }
+        - { src: "{{ bench_shape_index_dir }}/", dest: shape-index-official/ }
         - { src: "{{ bench_queries_dir }}/", dest: queries/ }
         - { src: "{{ bench_expected_dir }}/", dest: expected/ }
         - { src: "{{ bench_summaries_dir }}/fedup-h0.nq", dest: summaries/fedup-h0.nq }
@@ -94,8 +109,6 @@
           MARKERS={{ client_marker_dir | quote }}
           STAMP={{ stamp }}
           EXPERIMENTS={{ bench_experiments | join(' ') | quote }}
-          DATASETS={{ rdf_files.keys() | join(' ') | quote }}
-          PLACEHOLDER={{ bench_endpoint_placeholder | quote }}
           REPETITIONS={{ bench_repetitions }}
           TIMEOUT={{ bench_timeout_seconds }}
           TRACE={{ bench_trace | bool | lower }}
