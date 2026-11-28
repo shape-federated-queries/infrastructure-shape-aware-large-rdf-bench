@@ -33,5 +33,6 @@
           {{ shapes_image }} {{ shapes_out_dir }} {{ shapes_marker_dir }}
           {{ 'true' if shexer_lite_per_predicate | bool else 'false' }}
           {{ shapes_verify_only | quote }}
+          {{ shapes_families | quote }}
           > {{ shapes_log }} 2>&1'
       when: "'.shapes' not in screen_ls.stdout"

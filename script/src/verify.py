@@ -26,7 +26,8 @@ CHUNK_CONSTRAINT_BUDGET: Final = 1_500_000
 VALIDATION_WORKERS: Final = 3
 # rudof needs about 8 KB per triple (one LinkedTCGA-E patient, 586,354 triples, took 4.7 GB): a chunk is cut once it
 # holds this many triples, and chunks are validated at once only while their triples stay within the second bound.
-# A subject's triples are never split, so a subject with more triples is validated alone.
+# A subject's triples are split over chunks only when its shape conforms triple by triple (`_splittable`); otherwise
+# a subject with more triples is validated alone (LinkedTCGA-M's TCGA-FG-5965, 1,183,349 triples, needs ~9.5 GB).
 CHUNK_TRIPLES: Final = 100_000
 VALIDATION_TRIPLES: Final = 600_000
 XSD_DECIMAL_SUFFIX: Final = "^^<http://www.w3.org/2001/XMLSchema#decimal>"
@@ -88,32 +89,41 @@ def _validate(local: str, endpoint: str, target: Target, constraints: int) -> tu
     chunk_subjects = max(1, min(CHUNK_SUBJECTS, CHUNK_CONSTRAINT_BUDGET // VALIDATION_WORKERS // max(1, constraints)))
     focus_nodes = nonconformant = runs = 0
     sample: list[str] = []
+    partial_nonconformant: set[str] = set()
+    split = _splittable(shape_declarations(local, target.label))
     query = f"SELECT ?s ?p ?o WHERE {{ {{ {target.selector} }} ?s ?p ?o }}"
     rows = (
         [subject, predicate, _rudof_decimal(object_)]
         for subject, predicate, object_ in select_rows(endpoint, query, ("s", "p", "o"))
     )
     with ProcessPoolExecutor(VALIDATION_WORKERS) as pool:
-        running: dict[Future[tuple[int, list[str]]], int] = {}
-        chunks = _subject_chunks(_spooled(rows), chunk_subjects, CHUNK_TRIPLES)
+        running: dict[Future[tuple[int, list[str]]], Chunk] = {}
+        chunks = _subject_chunks(_spooled(rows), chunk_subjects, CHUNK_TRIPLES, split)
         pending = next(chunks, None)
         while pending is not None or running:
             while (
                 pending is not None
                 and len(running) < VALIDATION_WORKERS
-                and (not running or sum(running.values()) + pending[2] <= VALIDATION_TRIPLES)
+                and (
+                    not running or sum(chunk.count for chunk in running.values()) + pending.count <= VALIDATION_TRIPLES
+                )
             ):
-                subjects, triples, count = pending
-                runs += len(subjects)
-                running[pool.submit(_validate_chunk, local, target.label, subjects, triples)] = count
+                runs += pending.starts
+                running[pool.submit(_validate_chunk, local, target.label, pending.subjects, pending.triples)] = pending
                 pending = next(chunks, None)
             done, _ = wait(running, return_when=FIRST_COMPLETED)
             for future in done:
-                del running[future]
+                chunk = running.pop(future)
                 count, violations = future.result()
-                focus_nodes += count
-                nonconformant += len(violations)
-                sample = heapq.nsmallest(NONCONFORMANT_SAMPLE_SIZE, sample + violations)
+                if count != len(chunk.subjects):
+                    raise ValueError(f"{target.label}: rudof validated {count} of {len(chunk.subjects)} focus nodes")
+                focus_nodes += chunk.starts
+                # rudof names an IRI node without the angle brackets the chunk's subjects have
+                partial = [node for node in violations if node in chunk.partial or f"<{node}>" in chunk.partial]
+                nonconformant += len(violations) - len(partial)
+                partial_nonconformant.update(partial)
+                sample = heapq.nsmallest(NONCONFORMANT_SAMPLE_SIZE, set(sample + violations))
+    nonconformant += len(partial_nonconformant)
     distinct = int(
         select_column(endpoint, f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {{ {target.selector} }} ?s ?p ?o }}", "n")[
             0
@@ -338,22 +348,83 @@ def _spooled(rows: Iterable[list[str]]) -> Iterator[list[str]]:
             yield json.loads(line)
 
 
-def _subject_chunks(rows: Iterable[list[str]], size: int, max_triples: int) -> Iterator[tuple[list[str], str, int]]:
+@dataclass(frozen=True)
+class Chunk:
+    """Subjects validated together: their triples as Turtle and how many, how many of the subjects start a run of
+    one subject here (the first may continue the previous chunk's last), and the subjects only partly here."""
+
+    subjects: list[str]
+    triples: str
+    count: int
+    starts: int
+    partial: frozenset[str]
+
+
+def _subject_chunks(rows: Iterable[list[str]], size: int, max_triples: int, split: bool) -> Iterator[Chunk]:
     """Cuts a stream of (subject, predicate, object) rows into chunks of at most `size` runs of one subject, cut
-    earlier once a chunk holds `max_triples` triples: the subjects, their triples as Turtle, and the number of
-    triples. A subject whose triples are not contiguous appears in several runs; `_validate`
-    detects it by counting them (a set of finished subjects took 8 GB on LinkedTCGA-M)."""
+    earlier once a chunk holds `max_triples` triples; with `split`, also inside a subject's triples. A subject whose
+    triples are not contiguous appears in several runs; `_validate` detects it by counting them (a set of finished
+    subjects took 8 GB on LinkedTCGA-M)."""
     subjects: list[str] = []
     triples: list[str] = []
+    continued = False
     for subject, predicate, object_ in rows:
-        if not subjects or subject != subjects[-1]:
-            if len(subjects) == size or len(triples) >= max_triples:
-                yield subjects, "".join(triples), len(triples)
-                subjects, triples = [], []
+        new_run = not subjects or subject != subjects[-1]
+        if (new_run and (len(subjects) == size or len(triples) >= max_triples)) or (
+            split and not new_run and len(triples) >= max_triples
+        ):
+            yield _chunk(subjects, triples, continued, cut=not new_run)
+            continued = not new_run
+            subjects, triples = ([] if new_run else [subject]), []
+        if new_run:
             subjects.append(subject)
         triples.append(f"{subject} {predicate} {object_} .\n")
     if subjects:
-        yield subjects, "".join(triples), len(triples)
+        yield _chunk(subjects, triples, continued, cut=False)
+
+
+def _chunk(subjects: list[str], triples: list[str], continued: bool, cut: bool) -> Chunk:
+    """A chunk whose first subject continues the previous chunk if `continued`, and whose last subject continues
+    in the next one if `cut`."""
+    partial = frozenset(([subjects[0]] if continued else []) + ([subjects[-1]] if cut else []))
+    return Chunk(subjects, "".join(triples), len(triples), len(subjects) - continued, partial)
+
+
+def _splittable(declarations: list[dict[str, object]]) -> bool:
+    """Whether nodes conform to these shapes triple by triple, so a node's triples can be validated in parts with
+    the same verdict: each shape is a Shape whose expression is a triple constraint or an EachOf of them, all
+    outgoing with cardinality `*`, possibly ANDed with node constraints. A closed such shape holds exactly when each
+    triple of the node matches one of its constraints (or is allowed by EXTRA), which holds for all triples exactly
+    when it holds for every part; a node constraint tests the node alone, the same in every part."""
+    return all(_splittable_expression(declaration.get("shapeExpr")) for declaration in declarations)
+
+
+def _splittable_expression(expression: object) -> bool:
+    if not isinstance(expression, dict):
+        return False
+    if expression.get("type") == "NodeConstraint":
+        return True
+    if expression.get("type") == "ShapeAnd":
+        members = expression.get("shapeExprs")
+        return isinstance(members, list) and all(_splittable_expression(member) for member in members)
+    if expression.get("type") != "Shape":
+        return False
+    body = expression.get("expression")
+    if body is None:
+        parts: list[object] = []
+    elif isinstance(body, dict) and body.get("type") == "EachOf":
+        members = body.get("expressions")
+        parts = members if isinstance(members, list) else [None]
+    else:
+        parts = [body]
+    return all(
+        isinstance(part, dict)
+        and part.get("type") == "TripleConstraint"
+        and part.get("min") == 0
+        and part.get("max") == -1
+        and not part.get("inverse")
+        for part in parts
+    )
 
 
 def _close(node: object) -> None:

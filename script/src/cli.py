@@ -59,6 +59,7 @@ class Arguments:
     generator: str | None
     per_predicate: bool
     verify_only: Path | None
+    families: tuple[TargetFamily, ...] | None
 
 
 def _arguments(argv: Sequence[str]) -> Arguments:
@@ -92,6 +93,12 @@ def _arguments(argv: Sequence[str]) -> Arguments:
         help="verify the schemas and targets an earlier run wrote in DIR/<family>/ (a <out>/<dataset> folder) "
         "instead of generating them",
     )
+    parser.add_argument(
+        "--families",
+        nargs="+",
+        choices=[family.value for family in TargetFamily],
+        help="run only these families of the run config (default: all of them)",
+    )
     parsed = parser.parse_args(argv)
     return Arguments(
         dataset=str(parsed.dataset),
@@ -102,6 +109,7 @@ def _arguments(argv: Sequence[str]) -> Arguments:
         generator=None if parsed.generator is None else str(parsed.generator),
         per_predicate=bool(parsed.per_predicate),
         verify_only=None if parsed.verify_only is None else Path(parsed.verify_only),
+        families=None if parsed.families is None else tuple(TargetFamily(name) for name in parsed.families),
     )
 
 
@@ -271,9 +279,14 @@ def main(argv: Sequence[str]) -> None:
     arguments = _arguments(argv)
     config = load_config(arguments.config)
     given = _given_targets(arguments.targets, config)
+    if arguments.families is not None:
+        unknown = [family.value for family in arguments.families if family not in config.families]
+        if unknown:
+            raise ValueError(f"--families {unknown} are not in the run config")
+    families = [family for family in config.families if arguments.families is None or family in arguments.families]
     generated = [
         one
-        for family in config.families
+        for family in families
         for one in (
             _generate_family(arguments, config, family, given)
             if arguments.verify_only is None

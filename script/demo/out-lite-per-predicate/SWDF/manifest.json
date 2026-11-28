@@ -1,7 +1,7 @@
 {
   "dataset": "SWDF",
   "endpoint": "http://localhost:7021/sparql",
-  "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49",
+  "source_sha256": "b2abd77df2a11e9068bd5671e0c355b6bf5d71696b667f843c8a0fd01b96fbd7",
   "verified_from": null,
   "shexer": "2.7.3.1",
   "pyrudof": "0.3.39",
@@ -13,8 +13,8 @@
       "per_predicate": true,
       "targets": 1,
       "exact": true,
-      "generation_seconds": 0.109,
-      "verification_seconds": 0.094
+      "generation_seconds": 0.252,
+      "verification_seconds": 0.223
     },
     {
       "family": "authority",
@@ -23,8 +23,8 @@
       "per_predicate": true,
       "targets": 1,
       "exact": true,
-      "generation_seconds": 0.006,
-      "verification_seconds": 0.089
+      "generation_seconds": 0.014,
+      "verification_seconds": 0.218
     },
     {
       "family": "authority",
@@ -33,8 +33,8 @@
       "per_predicate": true,
       "targets": 1,
       "exact": true,
-      "generation_seconds": 0.004,
-      "verification_seconds": 0.044
+      "generation_seconds": 0.012,
+      "verification_seconds": 0.095
     },
     {
       "family": "authority",
@@ -43,8 +43,8 @@
       "per_predicate": true,
       "targets": 1,
       "exact": true,
-      "generation_seconds": 0.004,
-      "verification_seconds": 0.039
+      "generation_seconds": 0.012,
+      "verification_seconds": 0.091
     },
     {
       "family": "class_authority",
@@ -53,8 +53,8 @@
       "per_predicate": true,
       "targets": 3,
       "exact": true,
-      "generation_seconds": 0.277,
-      "verification_seconds": 0.189
+      "generation_seconds": 0.606,
+      "verification_seconds": 0.462
     },
     {
       "family": "class_authority",
@@ -63,8 +63,8 @@
       "per_predicate": true,
       "targets": 3,
       "exact": true,
-      "generation_seconds": 0.005,
-      "verification_seconds": 0.192
+      "generation_seconds": 0.014,
+      "verification_seconds": 0.42
     },
     {
       "family": "class_authority",
@@ -73,8 +73,8 @@
       "per_predicate": true,
       "targets": 3,
       "exact": true,
-      "generation_seconds": 0.005,
-      "verification_seconds": 0.035
+      "generation_seconds": 0.013,
+      "verification_seconds": 0.089
     },
     {
       "family": "class_authority",
@@ -83,8 +83,8 @@
       "per_predicate": true,
       "targets": 3,
       "exact": true,
-      "generation_seconds": 0.006,
-      "verification_seconds": 0.033
+      "generation_seconds": 0.014,
+      "verification_seconds": 0.083
     }
   ]
 }
