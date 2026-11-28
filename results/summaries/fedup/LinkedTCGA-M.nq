@@ -1,0 +1,6 @@
+<http://tcga.deri.ie> <http://tcga.deri.ie/schema/bcr_patient_barcode> <http://tcga.deri.ie> <urn:dataset:LinkedTCGA-M> .
+<http://tcga.deri.ie> <http://tcga.deri.ie/schema/beta_value> "any" <urn:dataset:LinkedTCGA-M> .
+<http://tcga.deri.ie> <http://tcga.deri.ie/schema/chromosome> "any" <urn:dataset:LinkedTCGA-M> .
+<http://tcga.deri.ie> <http://tcga.deri.ie/schema/position> "any" <urn:dataset:LinkedTCGA-M> .
+<http://tcga.deri.ie> <http://tcga.deri.ie/schema/result> <http://tcga.deri.ie> <urn:dataset:LinkedTCGA-M> .
+<http://tcga.deri.ie> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://tcga.deri.ie> <urn:dataset:LinkedTCGA-M> .
