@@ -1,0 +1,25 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/DBpedia/Class_City",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/City> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBpedia/Class_Country",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Country> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBpedia/Class_dbpedia.org_Person",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Person> FILTER(isIRI(?s)) } } UNION { SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Person> FILTER(isIRI(?s)) } } }"
+    },
+    {
+      "label": "http://example.org/shapes/DBpedia/Class_Place",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Place> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBpedia/Authority_dbpedia.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) MINUS { ?s a ?c FILTER(isIRI(?c)) } } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dbpedia.org\") }"
+    }
+  ]
+}

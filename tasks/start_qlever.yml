@@ -26,6 +26,8 @@
       - "{{ rdf_files[inventory_hostname] }}"
       - -m
       - "{{ qlever_index_memory }}"
+      - -p
+      - "{{ 'true' if qlever_parallel_parsing | bool else 'false' }}"
     volumes:
       - "{{ data_dir }}/{{ inventory_hostname }}:/data"
     working_dir: /data
@@ -52,7 +54,7 @@
       - -k
       - "{{ qlever_modes[qlever_mode].cache_entries }}"
       - -s
-      - "{{ qlever_query_timeout }}"
+      - "{{ qlever_modes[qlever_mode].query_timeout }}"
     labels:
       qlever.mode: "{{ qlever_mode }}"
     volumes:

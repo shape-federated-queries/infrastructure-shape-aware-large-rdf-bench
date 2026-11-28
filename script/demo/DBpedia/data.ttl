@@ -1,0 +1,12 @@
+@prefix dbr: <http://dbpedia.org/resource/> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+dbr:Ghent a dbo:City , dbo:Place ; rdfs:label "Ghent"@en , "Gent"@nl ; dbo:country dbr:Belgium ; owl:sameAs <http://sws.geonames.org/2797656/> .
+dbr:Brussels a dbo:City , dbo:Place ; rdfs:label "Brussels"@en ; dbo:country dbr:Belgium .
+dbr:Belgium a dbo:Country , dbo:Place ; rdfs:label "Belgium"@en ; dbo:capital dbr:Brussels .
+dbr:Alice_Smith a dbo:Person , foaf:Person ; foaf:name "Alice Smith"@en ; dbo:birthPlace dbr:Ghent .
+dbr:Category:Cities_in_Belgium skos:prefLabel "Cities in Belgium"@en ; skos:broader dbr:Category:Belgium .
+dbr:Category:Belgium skos:prefLabel "Belgium"@en .

@@ -1,0 +1,85 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/DBpedia/Class_City",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://dbpedia.org/ontology/country @http://example.org/shapes/DBpedia/Class_Country": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/DBpedia/Class_Country",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://dbpedia.org/ontology/capital @http://example.org/shapes/DBpedia/Class_City": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/DBpedia/Class_dbpedia.org_Person",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://dbpedia.org/ontology/birthPlace @http://example.org/shapes/DBpedia/Class_City": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/DBpedia/Class_Place",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://dbpedia.org/ontology/capital @http://example.org/shapes/DBpedia/Class_City": 0,
+        "http://dbpedia.org/ontology/country @http://example.org/shapes/DBpedia/Class_Country": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/DBpedia/Authority_dbpedia.org",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/2004/02/skos/core#broader @http://example.org/shapes/DBpedia/Authority_dbpedia.org": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [
+    {
+      "kept": "http://example.org/shapes/DBpedia/Class_dbpedia.org_Person",
+      "merged": [
+        "http://example.org/shapes/DBpedia/Class_xmlns.com_Person"
+      ]
+    }
+  ],
+  "overlapping_entities": 3,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/DBpedia/Class_City",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/DBpedia/Class_Place",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    }
+  ]
+}

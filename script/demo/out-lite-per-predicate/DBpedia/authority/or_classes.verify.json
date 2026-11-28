@@ -1,0 +1,32 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/DBpedia/Authority_dbpedia.org",
+      "focus_nodes": 6,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://dbpedia.org/ontology/birthPlace @http://example.org/shapes/DBpedia/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/capital @http://example.org/shapes/DBpedia/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/country @http://example.org/shapes/DBpedia/Authority_dbpedia.org": 0,
+        "http://www.w3.org/2004/02/skos/core#broader @http://example.org/shapes/DBpedia/Authority_dbpedia.org": 0
+      },
+      "endpoint_requests": 4,
+      "reused_validation": true
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/DBpedia/Authority_dbpedia.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    }
+  ]
+}

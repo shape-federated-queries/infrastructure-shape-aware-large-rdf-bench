@@ -31,9 +31,9 @@ all:
         GeoNames:       { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
         Jamendo:        { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
         KEGG:           { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
-        LinkedTCGA-A:   { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
-        LinkedTCGA-E:   { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
-        LinkedTCGA-M:   { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
+        LinkedTCGA-A:   { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002, qlever_parallel_parsing: false }
+        LinkedTCGA-E:   { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002, shexer_lite_per_predicate: true }
+        LinkedTCGA-M:   { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002, shexer_lite_per_predicate: true }
         LMDB:           { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
         NYT:            { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }
         SWDFood:        { ansible_host: nXXX-XXa.wall2.ilabt.iminds.be, endpoint_port: 3002 }

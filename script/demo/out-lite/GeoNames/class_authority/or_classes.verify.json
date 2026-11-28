@@ -1,0 +1,65 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/GeoNames/Class_Feature",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.geonames.org/ontology#locationMap @http://example.org/shapes/GeoNames/Blank_Class_Feature_locationMap OR IRI": 0,
+        "http://www.geonames.org/ontology#parentCountry @http://example.org/shapes/GeoNames/Class_Feature": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": true
+    },
+    {
+      "label": "http://example.org/shapes/GeoNames/Class_Document",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/GeoNames/Class_Feature": 0
+      },
+      "endpoint_requests": 1,
+      "reused_validation": true
+    },
+    {
+      "label": "http://example.org/shapes/GeoNames/Authority_sws.geonames.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/GeoNames/Class_Feature": 0
+      },
+      "endpoint_requests": 1,
+      "reused_validation": true
+    },
+    {
+      "label": "http://example.org/shapes/GeoNames/Blank_Class_Feature_locationMap",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 0,
+      "reused_validation": true
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#featureCode"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#locationMap"
+    }
+  ]
+}

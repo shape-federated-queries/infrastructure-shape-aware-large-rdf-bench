@@ -1,0 +1,39 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/SWDF/Authority_data.semanticweb.org",
+      "focus_nodes": 6,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#isPartOf @http://example.org/shapes/SWDF/Authority_data.semanticweb.org": 0,
+        "http://swrc.ontoware.org/ontology#editor @http://example.org/shapes/SWDF/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/SWDF/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/maker @http://example.org/shapes/SWDF/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/member @http://example.org/shapes/SWDF/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 5,
+      "reused_validation": true
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [
+    {
+      "shape": "http://example.org/shapes/SWDF/Authority_data.semanticweb.org",
+      "stem": "http://data.semanticweb.org/",
+      "broad": true
+    }
+  ],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/SWDF/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/mbox"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+PREFIX : <http://example.org/shapes/SWDF/>
+
+:Authority_data.semanticweb.org  [<http://data.semanticweb.org/>~]  AND
+{
+   <http://xmlns.com/foaf/0.1/name>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://data.semanticweb.org/ns/swc/ontology#isPartOf>  @:Authority_data.semanticweb.org  *;
+   <http://purl.org/dc/elements/1.1/title>  <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>  *;
+   <http://swrc.ontoware.org/ontology#year>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://swrc.ontoware.org/ontology#InProceedings>]  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://xmlns.com/foaf/0.1/Person>]  *;
+   <http://xmlns.com/foaf/0.1/maker>  @:Authority_data.semanticweb.org  *;
+   <http://xmlns.com/foaf/0.1/made>  @:Authority_data.semanticweb.org  *;
+   <http://purl.org/dc/elements/1.1/title>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://swrc.ontoware.org/ontology#editor>  @:Authority_data.semanticweb.org  *;
+   <http://xmlns.com/foaf/0.1/member>  @:Authority_data.semanticweb.org  *;
+   <http://xmlns.com/foaf/0.1/mbox>  IRI  *
+}  
+
+

@@ -1,0 +1,21 @@
+{
+  "total_triples": 20,
+  "total_subjects": 20,
+  "total_predicates": 1,
+  "total_objects": 4,
+  "generation_time": "1ms",
+  "shape_counts": {
+    "http://example.org/shapes/Jamendo/Authority_artlibre.org": 5,
+    "http://example.org/shapes/Jamendo/Authority_dbtune.org": 5,
+    "http://example.org/shapes/Jamendo/Authority_creativecommons.org": 5,
+    "http://example.org/shapes/Jamendo/Authority_www.jamendo.com": 5
+  },
+  "conformance_metrics": {
+    "total_generated_triples": 20,
+    "valid_triples": 20,
+    "triple_validity_percentage": 100.0,
+    "original_schema_constraints": 0,
+    "represented_constraints_in_unified": 0,
+    "shape_translation_loss_percentage": 0.0
+  }
+}

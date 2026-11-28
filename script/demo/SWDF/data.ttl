@@ -1,0 +1,14 @@
+@prefix person: <http://data.semanticweb.org/person/> .
+@prefix paper: <http://data.semanticweb.org/conference/eswc/2010/paper/> .
+@prefix conf: <http://data.semanticweb.org/conference/eswc/2010/> .
+@prefix org: <http://data.semanticweb.org/organization/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix swrc: <http://swrc.ontoware.org/ontology#> .
+@prefix swc: <http://data.semanticweb.org/ns/swc/ontology#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+person:alice a foaf:Person ; foaf:name "Alice" ; foaf:made paper:1 .
+person:bob a foaf:Person ; foaf:name "Bob" ; foaf:mbox <mailto:bob@ex.org> ; foaf:made paper:1 , paper:2 .
+paper:1 a swrc:InProceedings ; dc:title "Shapes for federation"@en ; swrc:year "2010" ; foaf:maker person:alice , person:bob ; swc:isPartOf conf:proceedings .
+paper:2 a swrc:InProceedings ; dc:title "Source selection"@en ; swrc:year "2010" ; foaf:maker person:bob ; swc:isPartOf conf:proceedings .
+conf:proceedings swrc:editor person:alice ; dc:title "ESWC 2010 Proceedings" .
+org:ugent foaf:name "Ghent University" ; foaf:member person:alice .

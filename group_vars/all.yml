@@ -44,15 +44,37 @@ rdf_files:
 
 # --- QLever (defaults; override per host in inventory.yml) -------------------
 qlever_image: adfreiburg/qlever
-qlever_memory_max: 16G       # qlever-server -m
-# Query-result cache per mode; pick one with `qlever_mode` (make serve MODE=...).
+# The wall nodes have 16 GB of RAM; leave room for the OS and the shape generation
+# (sheXer + rudof) that runs next to QLever.
+qlever_memory_max: 10G       # qlever-server -m
+# Query-result cache and timeout per mode; pick one with `qlever_mode` (make serve MODE=...).
 #   experiment  cache disabled: every run and every query is evaluated cold
-#   shapes      cache enabled: speeds up sheXer extraction + verification
+#   shapes      cache enabled: speeds up sheXer extraction + verification. Long timeout: the
+#               verifier reads each target's triples as one stream at validation speed, and
+#               QLever aborts a stream that outlives the timeout (LMDB failed at 1800s)
 # cache_max -> qlever-server -c (a unit is required; bare 0 is rejected)
 # cache_entries -> qlever-server -k
+# query_timeout -> qlever-server -s
 qlever_mode: experiment
 qlever_modes:
-  experiment: { cache_max: 0B, cache_entries: 0 }
-  shapes:     { cache_max: 4G, cache_entries: 1000 }
-qlever_query_timeout: 1800s  # qlever-server -s
-qlever_index_memory: 12G     # qlever-index -m
+  experiment: { cache_max: 0B, cache_entries: 0, query_timeout: 1800s }
+  shapes:     { cache_max: 4G, cache_entries: 1000, query_timeout: 604800s }
+qlever_index_memory: 10G     # qlever-index -m
+# qlever-index -p. The parallel parser only knows the prefixes declared at the start of
+# the file; set it to false for a dataset that declares prefixes further down.
+qlever_parallel_parsing: true
+
+# --- Shape generation (make shapes) ------------------------------------------
+# Docker image of the shape generator (script/Dockerfile), built on each node; uv, Python 3.11
+# and the locked dependencies of script/ (uv.lock, the sheXer fork included) live in it.
+shapes_image: shape-gen
+shapes_project_dir: "{{ ansible_env.HOME }}/shape-gen"  # copy of script/ on the node
+shapes_out_dir: "{{ ansible_env.HOME }}/shapes"         # cli.py --out: <out>/<Dataset>/<family>/
+shapes_log: "{{ ansible_env.HOME }}/shapes.log"         # output of the detached run
+shapes_marker_dir: "{{ ansible_env.HOME }}/shapes-status"  # holds DONE or FAILED once the run ends
+# cli.py --per-predicate: shexer-lite runs its grouped queries once per predicate. Set it to true on
+# an endpoint whose QLever runs out of memory otherwise (LinkedTCGA-E/-M); slower on the others.
+shexer_lite_per_predicate: false
+# cli.py --verify-only: a folder on the node holding an earlier run's <family>/ shapes and targets (e.g.
+# ~/shapes/<Dataset>.<stamp>, as run_shapes.sh keeps them) to verify instead of generating; empty to generate.
+shapes_verify_only: ""

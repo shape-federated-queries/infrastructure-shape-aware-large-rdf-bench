@@ -1,0 +1,25 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/GeoNames/Class_Feature",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.geonames.org/ontology#Feature> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/GeoNames/Class_Document",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Document> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/GeoNames/Authority_sws.geonames.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) MINUS { ?s a ?c FILTER(isIRI(?c)) } } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://sws.geonames.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/GeoNames/Blank_Class_Feature_locationMap",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://www.geonames.org/ontology#Feature> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.geonames.org/ontology#locationMap> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/GeoNames/Class_Feature",
+        "predicate": "http://www.geonames.org/ontology#locationMap"
+      }
+    }
+  ]
+}

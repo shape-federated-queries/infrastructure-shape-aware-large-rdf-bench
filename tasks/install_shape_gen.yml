@@ -1,0 +1,44 @@
+# Build the shape generator's image on this node from a copy of script/ (Dockerfile, project,
+# lock file, run config, sources). The image carries uv, Python 3.11 and the locked dependencies,
+# so the node's Ubuntu 20.04 (glibc 2.31) does not matter. Rebuilding is cheap: Docker reuses its
+# cached layers when nothing changed.
+- name: Install screen (detached runs)
+  ansible.builtin.apt:
+    name: screen
+    state: present
+  become: true
+
+- name: Create the project directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+  loop:
+    - "{{ shapes_project_dir }}"
+    - "{{ shapes_project_dir }}/src"
+    - "{{ shapes_project_dir }}/src/shexer_lite"
+
+- name: Copy the Dockerfile, the project, its lock file and the run config
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/script/{{ item }}"
+    dest: "{{ shapes_project_dir }}/{{ item }}"
+  loop: [Dockerfile, .dockerignore, pyproject.toml, uv.lock, shapes.json]
+
+- name: Copy the sources
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ shapes_project_dir }}/src/"
+  with_fileglob: "{{ playbook_dir }}/script/src/*.py"
+
+- name: Copy the shexer-lite package
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ shapes_project_dir }}/src/shexer_lite/"
+  with_fileglob: "{{ playbook_dir }}/script/src/shexer_lite/*.py"
+
+- name: Build the shape generator image
+  community.docker.docker_image:
+    name: "{{ shapes_image }}"
+    source: build
+    build:
+      path: "{{ shapes_project_dir }}"
+    force_source: true

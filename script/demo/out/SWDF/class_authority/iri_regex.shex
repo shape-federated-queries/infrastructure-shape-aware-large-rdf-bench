@@ -1,0 +1,30 @@
+PREFIX : <http://example.org/shapes/SWDF/>
+
+:Class_InProceedings  [<http://data.semanticweb.org/conference/eswc/2010/paper/>~]  AND
+{
+   <http://data.semanticweb.org/ns/swc/ontology#isPartOf>  @:Authority_data.semanticweb.org  ;
+   <http://purl.org/dc/elements/1.1/title>  <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>  ;
+   <http://swrc.ontoware.org/ontology#year>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://swrc.ontoware.org/ontology#InProceedings>]  ;
+   <http://xmlns.com/foaf/0.1/maker>  @:Class_Person  +
+}  
+
+
+:Class_Person  [<http://data.semanticweb.org/person/>~]  AND
+{
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://xmlns.com/foaf/0.1/Person>]  ;
+   <http://xmlns.com/foaf/0.1/made>  @:Class_InProceedings  +;
+   <http://xmlns.com/foaf/0.1/name>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://xmlns.com/foaf/0.1/mbox>  IRI  *
+}  
+
+
+:Authority_data.semanticweb.org  [<http://data.semanticweb.org/>~]  AND
+{
+   <http://purl.org/dc/elements/1.1/title>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://swrc.ontoware.org/ontology#editor>  @:Class_Person  *;
+   <http://xmlns.com/foaf/0.1/member>  @:Class_Person  *;
+   <http://xmlns.com/foaf/0.1/name>  <http://www.w3.org/2001/XMLSchema#string>  *
+}  
+
+

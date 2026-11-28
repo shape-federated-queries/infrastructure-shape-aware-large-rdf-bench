@@ -7,5 +7,9 @@ results/
 # Ansible artifacts
 *.retry
 
+# uv environment of the Ansible tooling
+.venv/
+
 # Never commit private keys
 *.pem
+__pycache__

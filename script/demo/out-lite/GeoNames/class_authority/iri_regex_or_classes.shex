@@ -1,0 +1,27 @@
+base <http://example.org/shapes/GeoNames/>
+<Class_Feature>  [ <http://sws.geonames.org/>~ ] AND {
+        <http://www.geonames.org/ontology#alternateName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+        <http://www.geonames.org/ontology#featureCode> IRI;
+        <http://www.geonames.org/ontology#locationMap> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://www.geonames.org/ontology#locationMap> @<Blank_Class_Feature_locationMap> OR IRI;
+        <http://www.geonames.org/ontology#name> <http://www.w3.org/2001/XMLSchema#string>;
+        <http://www.geonames.org/ontology#parentCountry> @<Class_Feature> *;
+        <http://www.geonames.org/ontology#population> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://www.geonames.org/ontology#Feature>
+        ];
+        <http://www.w3.org/2003/01/geo/wgs84_pos#lat> <http://www.w3.org/2001/XMLSchema#decimal>;
+        <http://www.w3.org/2003/01/geo/wgs84_pos#long> <http://www.w3.org/2001/XMLSchema#decimal>
+    }
+<Class_Document>  [ <http://sws.geonames.org/2802361/>~ ] AND {
+        <http://purl.org/dc/terms/modified> <http://www.w3.org/2001/XMLSchema#date>;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Document> ];
+        <http://xmlns.com/foaf/0.1/primaryTopic> @<Class_Feature>
+    }
+<Authority_sws.geonames.org>  [ <http://sws.geonames.org/2797656/>~ ] AND {
+        <http://purl.org/dc/terms/modified> <http://www.w3.org/2001/XMLSchema#date>;
+        <http://xmlns.com/foaf/0.1/primaryTopic> @<Class_Feature>
+    }
+<Blank_Class_Feature_locationMap> {
+    <http://www.geonames.org/ontology#url> <http://www.w3.org/2001/XMLSchema#string>
+}

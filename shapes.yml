@@ -1,0 +1,37 @@
+# Generate and verify the shapes of every dataset on its own node, detached: install the
+# shape generator, serve QLever in shapes mode, then start run_shapes.sh in screen and
+# return. Follow with `make shapes-progress`; fetch with `make shapes-results`.
+- name: Generate the shapes, detached
+  hosts: qlever
+  gather_facts: true
+  vars:
+    qlever_mode: shapes
+  tasks:
+    - name: Install the shape generator
+      ansible.builtin.include_tasks: tasks/install_shape_gen.yml
+
+    - name: Serve the endpoint in shapes mode
+      ansible.builtin.include_tasks: tasks/start_qlever.yml
+
+    - name: Copy the run wrapper
+      ansible.builtin.copy:
+        src: files/run_shapes.sh
+        dest: "{{ shapes_project_dir }}/run_shapes.sh"
+        mode: "0755"
+
+    - name: Check whether a shapes screen is already running
+      ansible.builtin.command: screen -ls
+      register: screen_ls
+      changed_when: false
+      failed_when: false
+
+    - name: Start the shape generation detached
+      ansible.builtin.shell:
+        cmd: >-
+          screen -dmS shapes bash -c '{{ shapes_project_dir }}/run_shapes.sh
+          {{ inventory_hostname }} http://localhost:{{ endpoint_port }}/sparql
+          {{ shapes_image }} {{ shapes_out_dir }} {{ shapes_marker_dir }}
+          {{ 'true' if shexer_lite_per_predicate | bool else 'false' }}
+          {{ shapes_verify_only | quote }}
+          > {{ shapes_log }} 2>&1'
+      when: "'.shapes' not in screen_ls.stdout"

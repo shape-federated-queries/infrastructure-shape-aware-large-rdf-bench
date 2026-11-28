@@ -1,0 +1,13 @@
+[project]
+name = "large-rdf-bench-setup"
+version = "0.1.0"
+description = "Ansible deployment of the LargeRDFBench QLever endpoints on the Virtual Wall"
+requires-python = "==3.12.*"
+dependencies = [
+    # The wall nodes run Ubuntu 20.04 (Python 3.8); ansible-core 2.20 requires
+    # Python 3.9 on the target, 2.17 still manages 3.8.
+    "ansible-core>=2.17,<2.18",
+]
+
+[tool.uv]
+package = false

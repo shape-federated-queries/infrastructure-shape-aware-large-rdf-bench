@@ -1,0 +1,17 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/SWDF/Class_InProceedings",
+      "selector": "SELECT ?s WHERE { ?s a <http://swrc.ontoware.org/ontology#InProceedings> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDF/Class_Person",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Person> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDF/Authority_data.semanticweb.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) MINUS { ?s a ?c FILTER(isIRI(?c)) } } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") }"
+    }
+  ]
+}

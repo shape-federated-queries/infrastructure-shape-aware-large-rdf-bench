@@ -1,0 +1,7 @@
+{
+  "shapes_namespace": "http://example.org/shapes/{dataset}/",
+  "families": ["authority", "class_authority"],
+  "profiles": ["baseline", "iri_regex", "or_classes", "iri_regex_or_classes"],
+  "blank_depth": 3,
+  "generator": "shexer_lite"
+}

@@ -1,0 +1,38 @@
+prefix : <http://example.org/shapes/DBpedia/>
+base <http://example.org/shapes/DBpedia/>
+:Class_City  [ <http://dbpedia.org/resource/>~ ] AND {
+        <http://dbpedia.org/ontology/country> @:Class_Country OR @:Class_Place;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://dbpedia.org/ontology/City> ];
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://dbpedia.org/ontology/Place> ];
+        <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> +;
+        <http://www.w3.org/2002/07/owl#sameAs> IRI *
+    }
+:Class_Place  [ <http://dbpedia.org/resource/>~ ] AND {
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://dbpedia.org/ontology/Place> ];
+        <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> +;
+        <http://dbpedia.org/ontology/country> @:Class_Country OR @:Class_Place *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://dbpedia.org/ontology/City> ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://dbpedia.org/ontology/Country>
+        ] *;
+        <http://www.w3.org/2002/07/owl#sameAs> IRI *;
+        <http://dbpedia.org/ontology/capital> @:Class_City OR @:Class_Place *
+    }
+:Class_Country  [ <http://dbpedia.org/resource/>~ ] AND {
+        <http://dbpedia.org/ontology/capital> @:Class_City OR @:Class_Place;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://dbpedia.org/ontology/Country>
+        ];
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://dbpedia.org/ontology/Place> ];
+        <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
+    }
+:Class_dbpedia.org_Person  [ <http://dbpedia.org/resource/>~ ] AND {
+        <http://dbpedia.org/ontology/birthPlace> @:Class_City OR @:Class_Place;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://dbpedia.org/ontology/Person> ];
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Person> ];
+        <http://xmlns.com/foaf/0.1/name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
+    }
+:Authority_dbpedia.org  [ <http://dbpedia.org/resource/Category:>~ ] AND {
+        <http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>;
+        <http://www.w3.org/2004/02/skos/core#broader> @:Authority_dbpedia.org *
+    }

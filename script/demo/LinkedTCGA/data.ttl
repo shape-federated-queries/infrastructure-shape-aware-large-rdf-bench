@@ -1,0 +1,7 @@
+@prefix tcga: <http://tcga.deri.ie/schema/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://tcga.deri.ie/TCGA-A1-0001> a tcga:Patient ; tcga:bcr_patient_barcode "TCGA-A1-0001" ; tcga:gender "FEMALE" .
+<http://tcga.deri.ie/TCGA-A1-0002> a tcga:Patient ; tcga:bcr_patient_barcode "TCGA-A1-0002" ; tcga:gender "MALE" .
+<http://tcga.deri.ie/TCGA-A1-0001-methylation-1> tcga:chromosome "chr1" ; tcga:start "100"^^xsd:integer ; tcga:stop "200"^^xsd:integer ; tcga:patient <http://tcga.deri.ie/TCGA-A1-0001> .
+<http://tcga.deri.ie/TCGA-A1-0002-methylation-1> tcga:chromosome "chr7" ; tcga:start "300"^^xsd:integer ; tcga:stop "350"^^xsd:integer ; tcga:patient <http://tcga.deri.ie/TCGA-A1-0002> .
+<http://tcga.deri.ie/TCGA-A1-0001-exon-1> tcga:chromosome "chr2" ; tcga:RPKM "1.5"^^xsd:decimal ; tcga:patient <http://tcga.deri.ie/TCGA-A1-0001> .

@@ -1,0 +1,20 @@
+# Report the shape run of every node: DONE, FAILED (with the exit code), running or not
+# started, followed by the last lines of its log. Read-only; run with `make shapes-progress`.
+- name: Report the shape runs
+  hosts: qlever
+  gather_facts: true
+  gather_subset: [min]
+  tasks:
+    - name: Read the run state and the end of the log
+      ansible.builtin.shell: |
+        if [ -f "{{ shapes_marker_dir }}/DONE" ]; then echo DONE
+        elif [ -f "{{ shapes_marker_dir }}/FAILED" ]; then echo "FAILED exit=$(cat "{{ shapes_marker_dir }}/FAILED")"
+        elif screen -ls | grep -q '\.shapes'; then echo running
+        else echo "not started"; fi
+        tail -n 3 "{{ shapes_log }}" 2>/dev/null || true
+      register: progress
+      changed_when: false
+
+    - name: Show it
+      ansible.builtin.debug:
+        msg: "{{ progress.stdout_lines }}"

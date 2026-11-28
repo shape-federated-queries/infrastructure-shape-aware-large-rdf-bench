@@ -1,0 +1,10 @@
+@prefix gn: <http://www.geonames.org/ontology#> .
+@prefix wgs: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://sws.geonames.org/2802361/> a gn:Feature ; gn:name "Belgium" ; gn:featureCode gn:A.PCLI ; gn:population "11000000"^^xsd:integer ; wgs:lat "50.5"^^xsd:decimal ; wgs:long "4.5"^^xsd:decimal ; gn:locationMap <http://www.geonames.org/maps/belgium.png> , "belgium.png" .
+<http://sws.geonames.org/2797656/> a gn:Feature ; gn:name "Ghent" ; gn:alternateName "Gent"@nl , "Gand"@fr ; gn:featureCode gn:P.PPLA2 ; gn:parentCountry <http://sws.geonames.org/2802361/> ; wgs:lat "51.05"^^xsd:decimal ; wgs:long "3.72"^^xsd:decimal ; gn:locationMap _:map .
+_:map gn:url "https://www.geonames.org/2797656/ghent.html" .
+<http://sws.geonames.org/2802361/about.rdf> a foaf:Document ; foaf:primaryTopic <http://sws.geonames.org/2802361/> ; dcterms:modified "2024-01-01"^^xsd:date .
+<http://sws.geonames.org/2797656/about.rdf> foaf:primaryTopic <http://sws.geonames.org/2797656/> ; dcterms:modified "2024-02-01"^^xsd:date .

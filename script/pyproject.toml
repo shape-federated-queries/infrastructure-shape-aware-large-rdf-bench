@@ -6,10 +6,35 @@ description = "Exact sheXer shapes for the LargeRDFBench QLever endpoints"
 # wheels only up to 3.12.
 requires-python = "==3.11.*"
 dependencies = [
+    "ijson==3.4.0",
+    "pyrudof==0.3.39",
     "shexer==2.7.3.1",
+    "sparqlwrapper==2.0.0",
 ]
 
 [tool.uv.sources]
 # Fork with the fixes of https://github.com/weso/shexer/pull/213 and
 # https://github.com/weso/shexer/pull/214 until they are released.
 shexer = { git = "https://github.com/constraintAutomaton/shexer", rev = "469c4c243fd1a8e6228daae72365eaa279012e6c" }
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13,<2.0",
+    "ruff>=0.15.6,<0.16.0",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.mypy]
+files = ["src"]
+mypy_path = "src"
+explicit_package_bases = true
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["shexer.*", "ijson"]
+ignore_missing_imports = true

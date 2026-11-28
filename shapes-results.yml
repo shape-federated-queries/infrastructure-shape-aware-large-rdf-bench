@@ -1,0 +1,49 @@
+# Collect the shapes of every node whose run is DONE: pack its output (with the run log),
+# fetch it into results/shapes/<Dataset>/, then serve QLever in experiment mode again.
+# A node whose run is still going or has failed stops here, stays in shapes mode, and is
+# reported; the other nodes are still collected.
+- name: Fetch the shapes and switch back to experiment mode
+  hosts: qlever
+  gather_facts: true
+  vars:
+    qlever_mode: experiment
+  tasks:
+    - name: Read the DONE marker
+      ansible.builtin.stat:
+        path: "{{ shapes_marker_dir }}/DONE"
+      register: done
+
+    - name: Stop unless the run is done
+      ansible.builtin.assert:
+        that: done.stat.exists
+        fail_msg: "no DONE marker: the run is still going or has failed, see {{ shapes_log }} (make shapes-progress)"
+        quiet: true
+
+    - name: Keep the run log with the shapes
+      ansible.builtin.copy:
+        src: "{{ shapes_log }}"
+        dest: "{{ shapes_out_dir }}/{{ inventory_hostname }}/run.log"
+        remote_src: true
+
+    - name: Pack the shapes of this dataset, with the earlier runs kept by run_shapes.sh (<Dataset>.<stamp>)
+      ansible.builtin.shell:
+        cmd: >-
+          find . -mindepth 1 -maxdepth 1 -type d \( -name '{{ inventory_hostname }}' -o -name '{{ inventory_hostname }}.*' \) -printf '%P\0'
+          | tar czf {{ ansible_env.HOME }}/shapes-{{ inventory_hostname }}.tar.gz --null -T -
+        chdir: "{{ shapes_out_dir }}"
+
+    - name: Fetch the archive
+      ansible.builtin.fetch:
+        src: "{{ ansible_env.HOME }}/shapes-{{ inventory_hostname }}.tar.gz"
+        dest: "{{ playbook_dir }}/results/shapes/"
+        flat: true
+
+    - name: Unpack it into results/shapes/<Dataset>/
+      ansible.builtin.unarchive:
+        src: "{{ playbook_dir }}/results/shapes/shapes-{{ inventory_hostname }}.tar.gz"
+        dest: "{{ playbook_dir }}/results/shapes/"
+        remote_src: true
+      delegate_to: localhost
+
+    - name: Serve the endpoint in experiment mode again
+      ansible.builtin.include_tasks: tasks/start_qlever.yml

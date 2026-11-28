@@ -1,0 +1,33 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LinkedTCGA/Class_Patient",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 0,
+      "reused_validation": true
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA/Authority_tcga.deri.ie",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/patient @http://example.org/shapes/LinkedTCGA/Class_Patient": 0
+      },
+      "endpoint_requests": 1,
+      "reused_validation": true
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": []
+}
