@@ -1,0 +1,17 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/NYT/Class_Feature",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.geonames.org/ontology#Feature> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/NYT/Class_Concept",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2004/02/skos/core#Concept> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/NYT/Authority_data.nytimes.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.nytimes.com\") MINUS { ?s a ?c FILTER(isIRI(?c)) } }"
+    }
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://example.org/shapes/KEGG/Class_Compound",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://bio2rdf.org/cpd:"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#url",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#urlImage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/elements/1.1/identifier",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/elements/1.1/title",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://bio2rdf.org/ns/kegg#Compound"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#xRef",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#formula",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#mass",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#synonym",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/KEGG/Class_Drug",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://bio2rdf.org/dr:"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#url",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#urlImage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#xRef",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 1,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/elements/1.1/identifier",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/elements/1.1/title",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://bio2rdf.org/ns/kegg#Drug"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#synonym",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#formula",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#mass",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/KEGG/Class_Enzyme",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://bio2rdf.org/ec:"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#isA",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 1,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#url",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/elements/1.1/identifier",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://bio2rdf.org/ns/kegg#Enzyme"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/elements/1.1/title",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#systematicName",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#xProduct",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#xSubstrate",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#synonym",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#xGene",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#xCofactor",
+                  "valueExpr": "http://example.org/shapes/KEGG/Class_Compound",
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/KEGG/Class_Reaction",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://bio2rdf.org/rn:"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#url",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/bio2rdf#urlImage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#equation",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#xProduct",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 1,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#xSubstrate",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 1,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/elements/1.1/identifier",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/elements/1.1/title",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://bio2rdf.org/ns/kegg#Reaction"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+                  "valueExpr": "http://example.org/shapes/KEGG/Class_Reaction"
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#xEnzyme",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/ns/kegg#xPathway",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

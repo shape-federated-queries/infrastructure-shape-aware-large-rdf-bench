@@ -1,0 +1,97 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_aliquot",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/aliquot> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_analyte",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/analyte> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/biospecimen_cqcf> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/clinical_cqcf> FILTER(isIRI(?s)) } } UNION { SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/patient> FILTER(isIRI(?s)) } } }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_nte",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/clinical_nte> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/clinical_omf> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_copy_number_result",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/copy_number_result> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_drug",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/drug> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_expression_gene_lookup",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/expression_gene_lookup> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_expression_gene_result",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/expression_gene_result> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_expression_protein_result",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/expression_protein_result> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_follow_up",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/follow_up> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_miRNA_result",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/miRNA_result> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_normal_control",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/normal_control> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_portion",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/portion> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_protocol",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/protocol> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_radiation",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/radiation> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_sample",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/sample> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_shipment",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/shipment> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_slide",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/slide> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_snp_result",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/snp_result> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_tumor_sample",
+      "selector": "SELECT ?s WHERE { ?s a <http://tcga.deri.ie/schema/tumor_sample> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Authority_tcga.deri.ie",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) MINUS { ?s a ?c FILTER(isIRI(?c)) } } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://tcga.deri.ie\") }"
+    }
+  ]
+}

@@ -1,0 +1,1111 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LMDB/Class_actor",
+      "focus_nodes": 50603,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/performance @http://example.org/shapes/LMDB/Class_performance": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_cinematographer",
+      "focus_nodes": 3263,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_content_rating",
+      "focus_nodes": 107,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/content_rating_system @http://example.org/shapes/LMDB/Class_content_rating_system": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_content_rating_system",
+      "focus_nodes": 46,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_country",
+      "focus_nodes": 247,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_director",
+      "focus_nodes": 17156,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/LMDB/Class_film": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_dubbing_performance",
+      "focus_nodes": 118,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_editor",
+      "focus_nodes": 3290,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film",
+      "focus_nodes": 85620,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/actor @http://example.org/shapes/LMDB/Class_actor": 0,
+        "http://data.linkedmdb.org/resource/movie/cinematographer @http://example.org/shapes/LMDB/Class_cinematographer": 0,
+        "http://data.linkedmdb.org/resource/movie/costume_designer @http://example.org/shapes/LMDB/Class_film_costume_designer": 0,
+        "http://data.linkedmdb.org/resource/movie/country @http://example.org/shapes/LMDB/Class_country": 0,
+        "http://data.linkedmdb.org/resource/movie/director @http://example.org/shapes/LMDB/Class_director": 0,
+        "http://data.linkedmdb.org/resource/movie/dubbing_performance @http://example.org/shapes/LMDB/Class_dubbing_performance": 0,
+        "http://data.linkedmdb.org/resource/movie/editor @http://example.org/shapes/LMDB/Class_editor": 0,
+        "http://data.linkedmdb.org/resource/movie/executive_producer @http://example.org/shapes/LMDB/Class_producer": 0,
+        "http://data.linkedmdb.org/resource/movie/featured_film_location @http://example.org/shapes/LMDB/Class_film_location": 0,
+        "http://data.linkedmdb.org/resource/movie/film_art_director @http://example.org/shapes/LMDB/Class_film_art_director": 0,
+        "http://data.linkedmdb.org/resource/movie/film_casting_director @http://example.org/shapes/LMDB/Class_film_casting_director": 0,
+        "http://data.linkedmdb.org/resource/movie/film_collection @http://example.org/shapes/LMDB/Class_film_collection": 0,
+        "http://data.linkedmdb.org/resource/movie/film_cut @http://example.org/shapes/LMDB/Class_film_cut": 0,
+        "http://data.linkedmdb.org/resource/movie/film_featured_song @http://example.org/shapes/LMDB/Class_film_featured_song": 0,
+        "http://data.linkedmdb.org/resource/movie/film_film_company_relationship @http://example.org/shapes/LMDB/Class_film_film_company_relationship": 0,
+        "http://data.linkedmdb.org/resource/movie/film_format @http://example.org/shapes/LMDB/Class_film_format": 0,
+        "http://data.linkedmdb.org/resource/movie/film_production_designer @http://example.org/shapes/LMDB/Class_film_production_designer": 0,
+        "http://data.linkedmdb.org/resource/movie/film_regional_release_date @http://example.org/shapes/LMDB/Class_film_regional_release_date": 0,
+        "http://data.linkedmdb.org/resource/movie/film_series @http://example.org/shapes/LMDB/Class_film_series": 0,
+        "http://data.linkedmdb.org/resource/movie/film_set_designer @http://example.org/shapes/LMDB/Class_film_set_designer": 0,
+        "http://data.linkedmdb.org/resource/movie/film_story_contributor @http://example.org/shapes/LMDB/Class_film_story_contributor": 0,
+        "http://data.linkedmdb.org/resource/movie/film_subject @http://example.org/shapes/LMDB/Class_film_subject": 0,
+        "http://data.linkedmdb.org/resource/movie/genre @http://example.org/shapes/LMDB/Class_film_genre": 0,
+        "http://data.linkedmdb.org/resource/movie/location @http://example.org/shapes/LMDB/Class_film_location": 0,
+        "http://data.linkedmdb.org/resource/movie/music_contributor @http://example.org/shapes/LMDB/Class_music_contributor": 0,
+        "http://data.linkedmdb.org/resource/movie/performance @http://example.org/shapes/LMDB/Class_performance": 0,
+        "http://data.linkedmdb.org/resource/movie/personal_film_appearance @http://example.org/shapes/LMDB/Class_personal_film_appearance": 0,
+        "http://data.linkedmdb.org/resource/movie/prequel @http://example.org/shapes/LMDB/Class_film": 0,
+        "http://data.linkedmdb.org/resource/movie/producer @http://example.org/shapes/LMDB/Class_producer": 0,
+        "http://data.linkedmdb.org/resource/movie/production_company @http://example.org/shapes/LMDB/Class_production_company": 0,
+        "http://data.linkedmdb.org/resource/movie/rating @http://example.org/shapes/LMDB/Class_content_rating": 0,
+        "http://data.linkedmdb.org/resource/movie/sequel @http://example.org/shapes/LMDB/Class_film": 0,
+        "http://data.linkedmdb.org/resource/movie/story_contributor @http://example.org/shapes/LMDB/Class_film_story_contributor": 0,
+        "http://data.linkedmdb.org/resource/movie/writer @http://example.org/shapes/LMDB/Class_writer": 0,
+        "http://www.w3.org/2004/02/skos/core#subject @http://example.org/shapes/LMDB/Class_film_subject": 0
+      },
+      "endpoint_requests": 36,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_art_director",
+      "focus_nodes": 365,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_awards_ceremony",
+      "focus_nodes": 127,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_casting_director",
+      "focus_nodes": 273,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_character",
+      "focus_nodes": 15752,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_collection",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_company",
+      "focus_nodes": 338,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_costume_designer",
+      "focus_nodes": 353,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_crew_gig",
+      "focus_nodes": 17237,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/film_crew_gig_film @http://example.org/shapes/LMDB/Class_film": 0,
+        "http://data.linkedmdb.org/resource/movie/film_crew_gig_film_job @http://example.org/shapes/LMDB/Class_film_job": 0,
+        "http://data.linkedmdb.org/resource/movie/film_crewmember @http://example.org/shapes/LMDB/Class_film_crewmember": 0
+      },
+      "endpoint_requests": 4,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_crewmember",
+      "focus_nodes": 25,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_critic",
+      "focus_nodes": 152,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_cut",
+      "focus_nodes": 45259,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_distribution_medium",
+      "focus_nodes": 10,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_distributor",
+      "focus_nodes": 169,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_featured_song",
+      "focus_nodes": 72,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_festival",
+      "focus_nodes": 566,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/film_festival_event @http://example.org/shapes/LMDB/Class_film_festival_event": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_festival_event",
+      "focus_nodes": 685,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_festival_focus",
+      "focus_nodes": 13,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_festival_sponsor",
+      "focus_nodes": 70,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_film_company_relationship",
+      "focus_nodes": 36,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/film_company @http://example.org/shapes/LMDB/Class_film_company": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_film_distributor_relationship",
+      "focus_nodes": 15256,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/film_distribution_medium @http://example.org/shapes/LMDB/Class_film_distribution_medium": 0,
+        "http://data.linkedmdb.org/resource/movie/film_distributor @http://example.org/shapes/LMDB/Class_film_distributor": 0,
+        "http://data.linkedmdb.org/resource/movie/film_of_distributor @http://example.org/shapes/LMDB/Class_film": 0
+      },
+      "endpoint_requests": 4,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_format",
+      "focus_nodes": 57,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_genre",
+      "focus_nodes": 409,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_job",
+      "focus_nodes": 4004,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_location",
+      "focus_nodes": 1315,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_production_designer",
+      "focus_nodes": 293,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_regional_release_date",
+      "focus_nodes": 418,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_screening_venue",
+      "focus_nodes": 23,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_series",
+      "focus_nodes": 205,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_set_designer",
+      "focus_nodes": 206,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_story_contributor",
+      "focus_nodes": 740,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_subject",
+      "focus_nodes": 1249,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_theorist",
+      "focus_nodes": 28,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_music_contributor",
+      "focus_nodes": 4529,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_performance",
+      "focus_nodes": 197271,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/film_character @http://example.org/shapes/LMDB/Class_film_character": 0,
+        "http://data.linkedmdb.org/resource/movie/performance_special_performance_type @http://example.org/shapes/LMDB/Class_special_film_performance_type": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_personal_film_appearance",
+      "focus_nodes": 1120,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/personal_film_appearance_type @http://example.org/shapes/LMDB/Class_personal_film_appearance_type": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_personal_film_appearance_type",
+      "focus_nodes": 5,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_producer",
+      "focus_nodes": 14882,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_production_company",
+      "focus_nodes": 1926,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_special_film_performance_type",
+      "focus_nodes": 11,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_writer",
+      "focus_nodes": 17335,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_interlink",
+      "focus_nodes": 162199,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/oddlinker/linkage_run @http://example.org/shapes/LMDB/Class_linkage_run": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_linkage_run",
+      "focus_nodes": 7,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_Agent",
+      "focus_nodes": 691,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_Person",
+      "focus_nodes": 74337,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/performance @http://example.org/shapes/LMDB/Class_performance": 0,
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/LMDB/Class_film": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "focus_nodes": 28959,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 75028,
+  "iri_regexes": [
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_actor",
+      "stem": "http://data.linkedmdb.org/resource/actor/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_cinematographer",
+      "stem": "http://data.linkedmdb.org/resource/cinematographer/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_content_rating",
+      "stem": "http://data.linkedmdb.org/resource/content_rating/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_content_rating_system",
+      "stem": "http://data.linkedmdb.org/resource/content_rating_system/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_country",
+      "stem": "http://data.linkedmdb.org/resource/country/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_director",
+      "stem": "http://data.linkedmdb.org/resource/director/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_dubbing_performance",
+      "stem": "http://data.linkedmdb.org/resource/dubbing_performance/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_editor",
+      "stem": "http://data.linkedmdb.org/resource/editor/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film",
+      "stem": "http://data.linkedmdb.org/resource/film/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_art_director",
+      "stem": "http://data.linkedmdb.org/resource/film_art_director/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_awards_ceremony",
+      "stem": "http://data.linkedmdb.org/resource/film_awards_ceremony/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_casting_director",
+      "stem": "http://data.linkedmdb.org/resource/film_casting_director/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_character",
+      "stem": "http://data.linkedmdb.org/resource/film_character/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_collection",
+      "stem": "http://data.linkedmdb.org/resource/film_collection/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_company",
+      "stem": "http://data.linkedmdb.org/resource/film_company/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_costume_designer",
+      "stem": "http://data.linkedmdb.org/resource/film_costume_designer/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_crew_gig",
+      "stem": "http://data.linkedmdb.org/resource/film_crew_gig/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_crewmember",
+      "stem": "http://data.linkedmdb.org/resource/film_crewmember/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_critic",
+      "stem": "http://data.linkedmdb.org/resource/film_critic/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_cut",
+      "stem": "http://data.linkedmdb.org/resource/film_cut/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_distribution_medium",
+      "stem": "http://data.linkedmdb.org/resource/film_distribution_medium/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_distributor",
+      "stem": "http://data.linkedmdb.org/resource/film_distributor/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_featured_song",
+      "stem": "http://data.linkedmdb.org/resource/film_featured_song/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_festival",
+      "stem": "http://data.linkedmdb.org/resource/film_festival/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_festival_event",
+      "stem": "http://data.linkedmdb.org/resource/film_festival_event/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_festival_focus",
+      "stem": "http://data.linkedmdb.org/resource/film_festival_focus/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_festival_sponsor",
+      "stem": "http://data.linkedmdb.org/resource/film_festival_sponsor/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_film_company_relationship",
+      "stem": "http://data.linkedmdb.org/resource/film_film_company_relationship/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_film_distributor_relationship",
+      "stem": "http://data.linkedmdb.org/resource/film_film_distributor_relationship/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_format",
+      "stem": "http://data.linkedmdb.org/resource/film_format/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_genre",
+      "stem": "http://data.linkedmdb.org/resource/film_genre/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_job",
+      "stem": "http://data.linkedmdb.org/resource/film_job/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_location",
+      "stem": "http://data.linkedmdb.org/resource/film_location/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_production_designer",
+      "stem": "http://data.linkedmdb.org/resource/film_production_designer/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_regional_release_date",
+      "stem": "http://data.linkedmdb.org/resource/film_regional_release_date/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_screening_venue",
+      "stem": "http://data.linkedmdb.org/resource/film_screening_venue/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_series",
+      "stem": "http://data.linkedmdb.org/resource/film_series/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_set_designer",
+      "stem": "http://data.linkedmdb.org/resource/film_set_designer/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_story_contributor",
+      "stem": "http://data.linkedmdb.org/resource/film_story_contributor/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_subject",
+      "stem": "http://data.linkedmdb.org/resource/film_subject/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_theorist",
+      "stem": "http://data.linkedmdb.org/resource/film_theorist/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_music_contributor",
+      "stem": "http://data.linkedmdb.org/resource/music_contributor/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_performance",
+      "stem": "http://data.linkedmdb.org/resource/performance/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_personal_film_appearance",
+      "stem": "http://data.linkedmdb.org/resource/personal_film_appearance/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_personal_film_appearance_type",
+      "stem": "http://data.linkedmdb.org/resource/personal_film_appearance_type/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_producer",
+      "stem": "http://data.linkedmdb.org/resource/producer/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_production_company",
+      "stem": "http://data.linkedmdb.org/resource/production_company/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_special_film_performance_type",
+      "stem": "http://data.linkedmdb.org/resource/special_film_performance_type/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_writer",
+      "stem": "http://data.linkedmdb.org/resource/writer/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_interlink",
+      "stem": "http://data.linkedmdb.org/resource/interlink/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_linkage_run",
+      "stem": "http://data.linkedmdb.org/resource/linkage_run/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_Agent",
+      "stem": "http://data.linkedmdb.org/resource/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_Person",
+      "stem": "http://data.linkedmdb.org/resource/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "stem": "http://data.linkedmdb.org/resource/",
+      "broad": false
+    }
+  ],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/language"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/relatedBook"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://dbpedia.org/property/hasPhotoCollection"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#SeeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_Agent",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_Person",
+      "predicate": "http://dbpedia.org/property/hasPhotoCollection"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_Person",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_Person",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_actor",
+      "predicate": "http://dbpedia.org/property/hasPhotoCollection"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_actor",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_actor",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_cinematographer",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_content_rating",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_content_rating_system",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_country",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_director",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_dubbing_performance",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_editor",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film",
+      "predicate": "http://data.linkedmdb.org/resource/movie/language"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film",
+      "predicate": "http://data.linkedmdb.org/resource/movie/relatedBook"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film",
+      "predicate": "http://dbpedia.org/property/hasPhotoCollection"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_art_director",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_awards_ceremony",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_casting_director",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_casting_director_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_character",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_collection",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_company",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_costume_designer",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_crew_gig",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_crewmember",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_critic",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_cut",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_distribution_medium",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_distributor",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_distributor_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_featured_song",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_featured_song_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_festival",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_festival_focus",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_focus_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_festival_sponsor",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_sponsor_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_film_company_relationship",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_film_company_relationship_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_film_distributor_relationship",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_format",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_genre",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_job",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_location",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_production_designer",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_production_designer_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_regional_release_date",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_screening_venue",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_screening_venue_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_series",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_set_designer",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_set_designer_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_story_contributor",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_subject",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_film_theorist",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_interlink",
+      "predicate": "http://data.linkedmdb.org/resource/oddlinker/link_source"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_interlink",
+      "predicate": "http://data.linkedmdb.org/resource/oddlinker/link_target"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_music_contributor",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_music_contributor",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_performance",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_personal_film_appearance",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_personal_film_appearance_type",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_producer",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_production_company",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_special_film_performance_type",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_writer",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#SeeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Class_writer",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    }
+  ]
+}

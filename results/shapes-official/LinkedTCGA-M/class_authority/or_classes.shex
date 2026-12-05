@@ -1,0 +1,12 @@
+<http://example.org/shapes/LinkedTCGA-M/Class_dna_methylation_result> {
+    <http://tcga.deri.ie/schema/beta_value> <http://www.w3.org/2001/XMLSchema#decimal>;
+    <http://tcga.deri.ie/schema/chromosome> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://tcga.deri.ie/schema/position> <http://www.w3.org/2001/XMLSchema#int>;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://tcga.deri.ie/schema/dna_methylation_result>
+    ]
+}
+<http://example.org/shapes/LinkedTCGA-M/Authority_tcga.deri.ie> {
+    <http://tcga.deri.ie/schema/bcr_patient_barcode> @<http://example.org/shapes/LinkedTCGA-M/Authority_tcga.deri.ie> *;
+    <http://tcga.deri.ie/schema/result> @<http://example.org/shapes/LinkedTCGA-M/Class_dna_methylation_result> *
+}

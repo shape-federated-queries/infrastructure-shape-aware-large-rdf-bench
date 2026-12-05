@@ -1,0 +1,834 @@
+[
+  {
+    "dataset": "Affymetrix",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 33842.687,
+    "source_sha256": "4b17abbbccb10a60d9047b506f9db03a9b44c8f560dc012b7762d5e7997985e8"
+  },
+  {
+    "dataset": "Affymetrix",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 35637.662,
+    "source_sha256": "4b17abbbccb10a60d9047b506f9db03a9b44c8f560dc012b7762d5e7997985e8"
+  },
+  {
+    "dataset": "Affymetrix",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.098,
+    "source_sha256": "4b17abbbccb10a60d9047b506f9db03a9b44c8f560dc012b7762d5e7997985e8"
+  },
+  {
+    "dataset": "Affymetrix",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.099,
+    "source_sha256": "4b17abbbccb10a60d9047b506f9db03a9b44c8f560dc012b7762d5e7997985e8"
+  },
+  {
+    "dataset": "Affymetrix",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 38948.421,
+    "source_sha256": "4b17abbbccb10a60d9047b506f9db03a9b44c8f560dc012b7762d5e7997985e8"
+  },
+  {
+    "dataset": "Affymetrix",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 40995.216,
+    "source_sha256": "4b17abbbccb10a60d9047b506f9db03a9b44c8f560dc012b7762d5e7997985e8"
+  },
+  {
+    "dataset": "Affymetrix",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.091,
+    "source_sha256": "4b17abbbccb10a60d9047b506f9db03a9b44c8f560dc012b7762d5e7997985e8"
+  },
+  {
+    "dataset": "Affymetrix",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.101,
+    "source_sha256": "4b17abbbccb10a60d9047b506f9db03a9b44c8f560dc012b7762d5e7997985e8"
+  },
+  {
+    "dataset": "ChEBI",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 1020.263,
+    "source_sha256": null
+  },
+  {
+    "dataset": "ChEBI",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 1030.112,
+    "source_sha256": null
+  },
+  {
+    "dataset": "ChEBI",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 1028.87,
+    "source_sha256": null
+  },
+  {
+    "dataset": "ChEBI",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 1046.696,
+    "source_sha256": null
+  },
+  {
+    "dataset": "ChEBI",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 939.693,
+    "source_sha256": null
+  },
+  {
+    "dataset": "ChEBI",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 955.451,
+    "source_sha256": null
+  },
+  {
+    "dataset": "ChEBI",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 937.904,
+    "source_sha256": null
+  },
+  {
+    "dataset": "ChEBI",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 957.31,
+    "source_sha256": null
+  },
+  {
+    "dataset": "DBPedia-Subset",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 11988.538,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "DBPedia-Subset",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 32109.816,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "DBPedia-Subset",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 1.464,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "DBPedia-Subset",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 1.482,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "DBPedia-Subset",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 22978.406,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "DBPedia-Subset",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 18462.925,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "DBPedia-Subset",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 8223.157,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "DBPedia-Subset",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 12906.522,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "DrugBank",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 634.25,
+    "source_sha256": null
+  },
+  {
+    "dataset": "DrugBank",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 677.826,
+    "source_sha256": null
+  },
+  {
+    "dataset": "DrugBank",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 681.64,
+    "source_sha256": null
+  },
+  {
+    "dataset": "DrugBank",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 699.226,
+    "source_sha256": null
+  },
+  {
+    "dataset": "DrugBank",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 434.636,
+    "source_sha256": null
+  },
+  {
+    "dataset": "DrugBank",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 441.308,
+    "source_sha256": null
+  },
+  {
+    "dataset": "DrugBank",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 436.807,
+    "source_sha256": null
+  },
+  {
+    "dataset": "DrugBank",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 427.706,
+    "source_sha256": null
+  },
+  {
+    "dataset": "GeoNames",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 3852.977,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "GeoNames",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 4344.335,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "GeoNames",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.055,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "GeoNames",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.046,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "GeoNames",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 3908.635,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "GeoNames",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 4135.054,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "GeoNames",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.033,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "GeoNames",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.032,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "Jamendo",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 125.769,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "Jamendo",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 136.04,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "Jamendo",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 78.279,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "Jamendo",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 87.836,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "Jamendo",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 119.102,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "Jamendo",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 121.813,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "Jamendo",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 4.346,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "Jamendo",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 4.433,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "KEGG",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 588.964,
+    "source_sha256": null
+  },
+  {
+    "dataset": "KEGG",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 604.781,
+    "source_sha256": null
+  },
+  {
+    "dataset": "KEGG",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 599.336,
+    "source_sha256": null
+  },
+  {
+    "dataset": "KEGG",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 601.94,
+    "source_sha256": null
+  },
+  {
+    "dataset": "KEGG",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 453.116,
+    "source_sha256": null
+  },
+  {
+    "dataset": "KEGG",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 452.997,
+    "source_sha256": null
+  },
+  {
+    "dataset": "KEGG",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 454.475,
+    "source_sha256": null
+  },
+  {
+    "dataset": "KEGG",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 444.813,
+    "source_sha256": null
+  },
+  {
+    "dataset": "LMDB",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 449.448,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LMDB",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 712.409,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LMDB",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.458,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LMDB",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.451,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LMDB",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 375.311,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LMDB",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 391.946,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LMDB",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.754,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LMDB",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.726,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-A",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 4094.885,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-A",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 6967.887,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-A",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.204,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-A",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.198,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-A",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 2862.991,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-A",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 2932.687,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-A",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 419.739,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-A",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 411.624,
+    "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed"
+  },
+  {
+    "dataset": "LinkedTCGA-E",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 22766.002,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-E",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 23669.511,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-E",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.041,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-E",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.018,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-E",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 23246.631,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-E",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 23842.517,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-E",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.019,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-E",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.033,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-M",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 31526.364,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-M",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 32838.237,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-M",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.024,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-M",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.017,
+    "source_sha256": "10db742052fdcacdce7f28f72a65da99319e75a4f94068c3b9a50521a8417b49"
+  },
+  {
+    "dataset": "LinkedTCGA-M",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 32417.672,
+    "source_sha256": "b2abd77df2a11e9068bd5671e0c355b6bf5d71696b667f843c8a0fd01b96fbd7"
+  },
+  {
+    "dataset": "LinkedTCGA-M",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 33159.895,
+    "source_sha256": "b2abd77df2a11e9068bd5671e0c355b6bf5d71696b667f843c8a0fd01b96fbd7"
+  },
+  {
+    "dataset": "LinkedTCGA-M",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.025,
+    "source_sha256": "b2abd77df2a11e9068bd5671e0c355b6bf5d71696b667f843c8a0fd01b96fbd7"
+  },
+  {
+    "dataset": "LinkedTCGA-M",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 0.016,
+    "source_sha256": "b2abd77df2a11e9068bd5671e0c355b6bf5d71696b667f843c8a0fd01b96fbd7"
+  },
+  {
+    "dataset": "NYT",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 454.103,
+    "source_sha256": null
+  },
+  {
+    "dataset": "NYT",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 476.039,
+    "source_sha256": null
+  },
+  {
+    "dataset": "NYT",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 485.668,
+    "source_sha256": null
+  },
+  {
+    "dataset": "NYT",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 492.46,
+    "source_sha256": null
+  },
+  {
+    "dataset": "NYT",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 430.396,
+    "source_sha256": null
+  },
+  {
+    "dataset": "NYT",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 435.718,
+    "source_sha256": null
+  },
+  {
+    "dataset": "NYT",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 441.099,
+    "source_sha256": null
+  },
+  {
+    "dataset": "NYT",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 441.132,
+    "source_sha256": null
+  },
+  {
+    "dataset": "SWDFood",
+    "family": "authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 291.415,
+    "source_sha256": null
+  },
+  {
+    "dataset": "SWDFood",
+    "family": "authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 318.831,
+    "source_sha256": null
+  },
+  {
+    "dataset": "SWDFood",
+    "family": "authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 303.78,
+    "source_sha256": null
+  },
+  {
+    "dataset": "SWDFood",
+    "family": "authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 319.834,
+    "source_sha256": null
+  },
+  {
+    "dataset": "SWDFood",
+    "family": "class_authority",
+    "profile": "baseline",
+    "status": "verified exact",
+    "verification_seconds": 77.931,
+    "source_sha256": null
+  },
+  {
+    "dataset": "SWDFood",
+    "family": "class_authority",
+    "profile": "iri_regex",
+    "status": "verified exact",
+    "verification_seconds": 77.7,
+    "source_sha256": null
+  },
+  {
+    "dataset": "SWDFood",
+    "family": "class_authority",
+    "profile": "or_classes",
+    "status": "verified exact",
+    "verification_seconds": 79.907,
+    "source_sha256": null
+  },
+  {
+    "dataset": "SWDFood",
+    "family": "class_authority",
+    "profile": "iri_regex_or_classes",
+    "status": "verified exact",
+    "verification_seconds": 81.605,
+    "source_sha256": null
+  }
+]

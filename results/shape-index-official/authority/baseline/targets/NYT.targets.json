@@ -1,0 +1,13 @@
+{
+  "family": "authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/NYT/Authority_data.nytimes.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.nytimes.com\") }"
+    },
+    {
+      "label": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://sws.geonames.org\") }"
+    }
+  ]
+}

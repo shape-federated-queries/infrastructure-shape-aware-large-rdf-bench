@@ -1,0 +1,69 @@
+<http://example.org/shapes/Jamendo/Authority_artlibre.org>  [
+        <http://artlibre.org/licence.php/>~
+    ] AND {
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Document> ]
+    }
+<http://example.org/shapes/Jamendo/Authority_creativecommons.org>  [
+        <http://creativecommons.org/licenses/>~
+    ] AND {
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Document> ]
+    }
+<http://example.org/shapes/Jamendo/Authority_dbtune.org>  [ <http://dbtune.org/jamendo/>~ ] AND {
+        <http://purl.org/NET/c4dm/event.owl#factor> @<http://example.org/shapes/Jamendo/Authority_dbtune.org> *;
+        <http://purl.org/NET/c4dm/timeline.owl#onTimeLine> IRI *;
+        <http://purl.org/dc/elements/1.1/date> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://purl.org/dc/elements/1.1/description> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://purl.org/dc/elements/1.1/title> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://purl.org/ontology/mo/available_as> @<http://example.org/shapes/Jamendo/Authority_www.jamendo.com> *;
+        <http://purl.org/ontology/mo/biography> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://purl.org/ontology/mo/image> IRI *;
+        <http://purl.org/ontology/mo/license> @<http://example.org/shapes/Jamendo/Authority_artlibre.org> OR @<http://example.org/shapes/Jamendo/Authority_creativecommons.org> *;
+        <http://purl.org/ontology/mo/published_as> @<http://example.org/shapes/Jamendo/Authority_dbtune.org> *;
+        <http://purl.org/ontology/mo/recorded_as> @<http://example.org/shapes/Jamendo/Authority_dbtune.org> *;
+        <http://purl.org/ontology/mo/text> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://purl.org/ontology/mo/time> @<http://example.org/shapes/Jamendo/Authority_dbtune.org> *;
+        <http://purl.org/ontology/mo/track> @<http://example.org/shapes/Jamendo/Authority_dbtune.org> *;
+        <http://purl.org/ontology/mo/track_number> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://www.holygoat.co.uk/owl/redwood/0.1/tags/tagName> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://www.holygoat.co.uk/owl/redwood/0.1/tags/taggedWithTag> @<http://example.org/shapes/Jamendo/Authority_dbtune.org> *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://purl.org/ontology/mo/Lyrics>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://purl.org/ontology/mo/MusicArtist>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://purl.org/ontology/mo/Record>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://purl.org/ontology/mo/Signal>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://purl.org/ontology/mo/Track>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://www.holygoat.co.uk/owl/redwood/0.1/tags/Tag>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://www.w3.org/2006/time#Interval>
+        ] *;
+        <http://www.w3.org/2002/07/owl#sameAs> IRI *;
+        <http://xmlns.com/foaf/0.1/based_near> IRI *;
+        <http://xmlns.com/foaf/0.1/homepage> IRI *;
+        <http://xmlns.com/foaf/0.1/img> IRI *;
+        <http://xmlns.com/foaf/0.1/made> @<http://example.org/shapes/Jamendo/Authority_dbtune.org> *;
+        <http://xmlns.com/foaf/0.1/maker> @<http://example.org/shapes/Jamendo/Authority_dbtune.org> *;
+        <http://xmlns.com/foaf/0.1/name> <http://www.w3.org/2001/XMLSchema#string> *
+    }
+<http://example.org/shapes/Jamendo/Authority_www.jamendo.com>  [
+        <http://www.jamendo.com/get/>~
+    ] AND {
+        <http://purl.org/dc/elements/1.1/format> <http://www.w3.org/2001/XMLSchema#string>;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://purl.org/ontology/mo/ED2K> ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://purl.org/ontology/mo/Playlist>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://purl.org/ontology/mo/Torrent>
+        ] *
+    }

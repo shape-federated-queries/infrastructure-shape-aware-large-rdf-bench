@@ -1,0 +1,13 @@
+{
+  "family": "authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Authority_bio2rdf.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://bio2rdf.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Authority_tcga.deri.ie",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://tcga.deri.ie\") }"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+PREFIX : <http://example.org/shapes/DrugBank/>
+
+:Authority_www.w3.org  [<http://www.w3.org/>~]  AND
+{
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>]  
+}  
+
+
+:Authority_www4.wiwiss.fu-berlin.de  [<http://www4.wiwiss.fu-berlin.de/drugbank/>~]  AND
+{
+   <http://www.w3.org/2000/01/rdf-schema#label>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drug_interactions>]  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionDrug1>  @:Authority_www4.wiwiss.fu-berlin.de  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionDrug2>  @:Authority_www4.wiwiss.fu-berlin.de  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/text>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/synonym>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://xmlns.com/foaf/0.1/page>  IRI  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugs>]  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www4.wiwiss.fu-berlin.de/drugbank/vocab/resource/class/Offer>]  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/creationDate>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugType>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genericName>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/limsDrugId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/massSpecFile>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/primaryAccessionNo>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/state>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/structure>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/updateDate>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/molecularWeightAverage>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chemicalFormula>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotId>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotPage>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/molecularWeightMono>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotName>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/name>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/smilesStringCanonical>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/smilesStringIsomeric>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chemicalIupacName>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/proteinSequence>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/targets>]  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/numberOfResidues>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/essentiality>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/molecularWeight>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/theoreticalPi>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/predictedLogpHydrophobicity>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/predictedLogs>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/predictedWaterSolubility>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pubchemCompoundId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/target>  @:Authority_www4.wiwiss.fu-berlin.de  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pubchemSubstanceId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/inchiIdentifier>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/inchiKey>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pfamDomainFunction>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pfamDomainFunctionPage>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdGene>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdGenePage>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/generalReference>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/geneSequence>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/secondaryAccessionNumber>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/generalFunction>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/geneName>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/goClassificationFunction>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/specificFunction>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/goClassificationProcess>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbId>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbIdPage>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hetId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbExperimentalId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugReference>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/cellularLocation>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdProtein>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdProteinPage>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/casRegistryNumber>  IRI  *;
+   <http://www.w3.org/2002/07/owl#sameAs>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugCategory>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/description>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/reaction>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hgncId>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hgncIdPage>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genatlasId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/locus>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chromosomeLocation>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/bio2rdfSymbol>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genecardId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/affectedOrganism>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/mechanismOfAction>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/brandName>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/indication>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pharmacology>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/experimentalLogpHydrophobicity>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/possibleDiseaseTarget>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/goClassificationComponent>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pathway>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hprdId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/atcCode>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/dosageForm>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/meltingPoint>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pharmgkbId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/contraindicationInsert>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/halfLife>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionInsert>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/reference>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/experimentalWaterSolubility>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/rxlistLink>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/biotransformation>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/dpdDrugIdNumber>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/toxicity>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/absorption>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/signal>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggDrugId>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/msdsFiles>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/ahfsCode>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/proteinBinding>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/patientInformationInsert>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chebiId>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/transmembraneRegions>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/fdaLabelFiles>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/enzyme>  @:Authority_www4.wiwiss.fu-berlin.de  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/foodInteraction>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/brandedDrug>  IRI  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/synthesisReference>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pkaIsoelectricPoint>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdrhealthLink>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/brandMixture>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/experimentalLogs>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>]  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/references>]  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chemicalStructure>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/experimentalCaco2Permeability>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/enzymes>]  *;
+   <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbHomologyId>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www.w3.org/2000/01/rdf-schema#Class>]  *;
+   <http://www.w3.org/2002/07/owl#equivalentProperty>  IRI  *;
+   <http://www.w3.org/2002/07/owl#equivalentClass>  IRI  *
+}  
+
+
+:Authority_xmlns.com  [<http://xmlns.com/foaf/0.1/>~]  AND
+{
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>]  
+}  
+
+

@@ -1,0 +1,1540 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://example.org/shapes/DrugBank/Class_Property",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#equivalentProperty",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/DrugBank/Class_Class",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://www4.wiwiss.fu-berlin.de/drugbank/"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://www.w3.org/2000/01/rdf-schema#Class"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2002/07/owl#equivalentClass",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/DrugBank/Class_drug_interactions",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drug_interactions/"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drug_interactions"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionDrug1",
+                  "valueExpr": "http://example.org/shapes/DrugBank/Class_drugs"
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionDrug2",
+                  "valueExpr": "http://example.org/shapes/DrugBank/Class_drugs"
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/text",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 1,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/DrugBank/Class_drugs",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugs"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://www4.wiwiss.fu-berlin.de/drugbank/vocab/resource/class/Offer"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/creationDate",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugType",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 1,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genericName",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/limsDrugId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/massSpecFile",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/primaryAccessionNo",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/state",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/structure",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/updateDate",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://xmlns.com/foaf/0.1/page",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 1,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/molecularWeightAverage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chemicalFormula",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/molecularWeightMono",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/smilesStringCanonical",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/smilesStringIsomeric",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chemicalIupacName",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/predictedLogpHydrophobicity",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/predictedLogs",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/predictedWaterSolubility",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pubchemCompoundId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/target",
+                  "valueExpr": "http://example.org/shapes/DrugBank/Class_targets",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pubchemSubstanceId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/inchiIdentifier",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/inchiKey",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/secondaryAccessionNumber",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hetId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbExperimentalId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/casRegistryNumber",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugCategory",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/description",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/affectedOrganism",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/mechanismOfAction",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/brandName",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/indication",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pharmacology",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/synonym",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/experimentalLogpHydrophobicity",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/possibleDiseaseTarget",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/atcCode",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/dosageForm",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/meltingPoint",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pharmgkbId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/contraindicationInsert",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/halfLife",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionInsert",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/reference",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/experimentalWaterSolubility",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/rxlistLink",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/biotransformation",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/dpdDrugIdNumber",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/toxicity",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/absorption",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggDrugId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/msdsFiles",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/ahfsCode",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/proteinBinding",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/patientInformationInsert",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chebiId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/fdaLabelFiles",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/enzyme",
+                  "valueExpr": "http://example.org/shapes/DrugBank/Class_enzymes",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/foodInteraction",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/brandedDrug",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/synthesisReference",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pkaIsoelectricPoint",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdrhealthLink",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/brandMixture",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/experimentalLogs",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chemicalStructure",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/experimentalCaco2Permeability",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotName",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotPage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbHomologyId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/DrugBank/Class_enzymes",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/enzymes/"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/enzymes"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/geneName",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/name",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/proteinSequence",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotPage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  }
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/DrugBank/Class_references",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/references/"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/references"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://xmlns.com/foaf/0.1/page",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  }
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/DrugBank/Class_targets",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/targets/"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/targets"
+                    ]
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/name",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/numberOfResidues",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/essentiality",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/molecularWeight",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/proteinSequence",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotName",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotPage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/theoreticalPi",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pfamDomainFunction",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pfamDomainFunctionPage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdGene",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdGenePage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/generalReference",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/geneSequence",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/generalFunction",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/geneName",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/synonym",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/goClassificationFunction",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/specificFunction",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/goClassificationProcess",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbIdPage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugReference",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/cellularLocation",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdProtein",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdProteinPage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/reaction",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hgncId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hgncIdPage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genatlasId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/locus",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chromosomeLocation",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/bio2rdfSymbol",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genecardId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/goClassificationComponent",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pathway",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hprdId",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/signal",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/transmembraneRegions",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

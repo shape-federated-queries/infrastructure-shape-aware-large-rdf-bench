@@ -1,0 +1,380 @@
+<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org>  [
+        <http://data.linkedmdb.org/resource/>~
+    ] AND {
+        <http://data.linkedmdb.org/resource/movie/actor> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/actor_actorid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/actor_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/actor_netflix_id> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/actor_nytimes_id> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/cinematographer> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/cinematographer_cinematographerid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/cinematographer_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_content_ratingid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_country> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_film_rating_system> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_minimum_unaccompanied_age> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_system> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_system_content_rating_systemid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_system_jurisdiction> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/content_rating_system_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/costume_designer> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/country> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/country_areaInSqKm> <http://www.w3.org/2001/XMLSchema#decimal> *;
+        <http://data.linkedmdb.org/resource/movie/country_capital> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_continent> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_currency> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_fips_code> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/country_iso_alpha2> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_iso_alpha3> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_iso_numeric> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_languages> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/country_population> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/director> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/director_directorid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/director_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/dubbing_performance> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/dubbing_performance_actor> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/dubbing_performance_character> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/dubbing_performance_dubbing_performanceid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/dubbing_performance_film> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/dubbing_performance_language> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/dubbing_performance_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/editor> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/editor_editorid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/editor_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/executive_producer> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/featured_film_location> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_art_director> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_art_director_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_art_director_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_awards_ceremony_film_awards_ceremonyid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_awards_ceremony_id> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_awards_ceremony_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_casting_director> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_casting_director_film_casting_director_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_casting_director_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_casting_director_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_character> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_character_film_characterid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_character_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_collection> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_collection_film_collectionid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_collection_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_company> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_company_film_companyid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_company_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_costume_designer_film_costume_designerid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_costume_designer_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_crew_gig_film> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_crew_gig_film_crew_gigid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_crew_gig_film_job> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_crew_gig_id> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_crew_gig_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_crew_role> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_crewmember> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_crewmember_film_crewmemberid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_crewmember_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_critic_film_criticid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_critic_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_cut> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_cut_film_cutid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_cut_note> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_distribution_medium> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_distribution_medium_film_distribution_mediumid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_distribution_medium_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_distributor> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_distributor_film_distributorid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_distributor_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_distributor_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_featured_song> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_featured_song_film_featured_song_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_featured_song_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_featured_song_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_featured_song_performed_by> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_event> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_event_closing_date> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_event_film_festival_event_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_event_freebase_url> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_event_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_event_opening_date> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_film_festivalid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_focus_film_festival_focus_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_focus_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_focus_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_sponsor_film_festival_sponsor_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_sponsor_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_festival_sponsor_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_company_relationship> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_company_relationship_film_film_company_relationshipid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_company_relationship_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_film_company_relationship_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_company_relationship_role_service> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_distributor> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_film_cut> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_film_distribution_medium> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_film_film_distributor_relationshipid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_region> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_year> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_format> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_format_film_formatid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_format_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_genre_film_genreid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_genre_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_job_film_jobid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_job_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_location_film_locationid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_location_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_of_distributor> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_production_designer> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_production_designer_film_production_designer_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_production_designer_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_production_designer_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_regional_release_date> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_regional_release_date_film_regional_debut_venue> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_regional_release_date_film_regional_release_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_regional_release_date_film_release_distribution_medium> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_regional_release_date_film_release_region> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_regional_release_date_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_regional_release_date_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_regional_release_date_release_date> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_release_region> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_screening_venue_film_screening_venue_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_screening_venue_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_screening_venue_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_series> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_series_film_seriesid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_series_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_set_designer> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_set_designer_film_set_designer_id> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_set_designer_freebase_url> IRI *;
+        <http://data.linkedmdb.org/resource/movie/film_set_designer_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_story_contributor> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_story_contributor_film_story_contributorid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_story_contributor_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_subject> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/film_subject_film_subjectid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_subject_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/film_theorist_film_theoristid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/film_theorist_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/filmid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/genre> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/initial_release_date> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/language> IRI *;
+        <http://data.linkedmdb.org/resource/movie/linkid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/location> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/music_contributor> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/music_contributor_music_contributorid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/music_contributor_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/performance> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/performance_actor> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/performance_character> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/performance_film> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/performance_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/performance_note> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/performance_performanceid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/performance_special_performance_type> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/personal_film_appearance> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/personal_film_appearance_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/personal_film_appearance_person> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/personal_film_appearance_personal_film_appearanceid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/personal_film_appearance_type> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/personal_film_appearance_type_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/personal_film_appearance_type_of_appearance> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/personal_film_appearance_type_personal_film_appearance_typeid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/prequel> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/producer> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/producer_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/producer_producerid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/production_company> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/production_company_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/production_company_production_companyid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/rating> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/relatedBook> IRI *;
+        <http://data.linkedmdb.org/resource/movie/runtime> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/sequel> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/special_film_performance_type_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/special_film_performance_type_special_film_performance_typeid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/movie/story_contributor> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/type_of_film_cut> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/writer> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/movie/writer_name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/movie/writer_writerid> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://data.linkedmdb.org/resource/oddlinker/link_source> IRI *;
+        <http://data.linkedmdb.org/resource/oddlinker/link_target> IRI *;
+        <http://data.linkedmdb.org/resource/oddlinker/link_type> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/oddlinker/linkage_date> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/oddlinker/linkage_method> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://data.linkedmdb.org/resource/oddlinker/linkage_run> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://data.linkedmdb.org/resource/oddlinker/linkage_score> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://dbpedia.org/property/hasPhotoCollection> IRI *;
+        <http://purl.org/dc/terms/date> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://purl.org/dc/terms/title> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/actor>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/cinematographer>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/content_rating>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/content_rating_system>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/country>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/director>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/dubbing_performance>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/editor>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_art_director>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_awards_ceremony>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_casting_director>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_character>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_collection>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_company>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_costume_designer>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_crew_gig>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_crewmember>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_critic>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_cut>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_distribution_medium>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_distributor>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_featured_song>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_festival>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_festival_event>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_festival_focus>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_festival_sponsor>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_film_company_relationship>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_format>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_genre>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_job>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_location>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_production_designer>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_regional_release_date>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_screening_venue>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_series>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_set_designer>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_story_contributor>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_subject>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/film_theorist>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/music_contributor>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/performance>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/personal_film_appearance>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/personal_film_appearance_type>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/producer>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/production_company>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/special_film_performance_type>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/movie/writer>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/oddlinker/interlink>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://data.linkedmdb.org/resource/oddlinker/linkage_run>
+        ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Agent> ] *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Person> ] *;
+        <http://www.w3.org/2000/01/rdf-schema#SeeAlso> IRI *;
+        <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://www.w3.org/2002/07/owl#sameAs> IRI *;
+        <http://www.w3.org/2004/02/skos/core#subject> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://xmlns.com/foaf/0.1/based_near> IRI *;
+        <http://xmlns.com/foaf/0.1/made> @<http://example.org/shapes/LMDB/Authority_data.linkedmdb.org> *;
+        <http://xmlns.com/foaf/0.1/page> IRI *
+    }

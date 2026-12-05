@@ -1,0 +1,520 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_ED2K",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/elements/1.1/format",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://purl.org/ontology/mo/ED2K"
+                ]
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Lyrics",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/text",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://purl.org/ontology/mo/Lyrics"
+                ]
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_MusicArtist",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/biography",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://purl.org/ontology/mo/MusicArtist"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/based_near",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/homepage",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/img",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/made",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Record",
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Playlist",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/elements/1.1/format",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://purl.org/ontology/mo/Playlist"
+                ]
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Record",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/elements/1.1/date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/elements/1.1/description",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/elements/1.1/title",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/available_as",
+              "valueExpr": {
+                "type": "ShapeOr",
+                "shapeExprs": [
+                  "http://example.org/shapes/Jamendo/Class_ED2K",
+                  "http://example.org/shapes/Jamendo/Class_Playlist",
+                  "http://example.org/shapes/Jamendo/Class_Torrent"
+                ]
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/image",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/track",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Track",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.holygoat.co.uk/owl/redwood/0.1/tags/taggedWithTag",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Tag",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://purl.org/ontology/mo/Record"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/maker",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_MusicArtist"
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Signal",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/published_as",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Track"
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/time",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Interval"
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://purl.org/ontology/mo/Signal"
+                ]
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Torrent",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/elements/1.1/format",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://purl.org/ontology/mo/Torrent"
+                ]
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Track",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/elements/1.1/title",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/available_as",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Playlist",
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/license",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Document"
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/track_number",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://purl.org/ontology/mo/Track"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Tag",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.holygoat.co.uk/owl/redwood/0.1/tags/tagName",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://www.holygoat.co.uk/owl/redwood/0.1/tags/Tag"
+                ]
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Interval",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/NET/c4dm/timeline.owl#onTimeLine",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://www.w3.org/2006/time#Interval"
+                ]
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Class_Document",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              "http://xmlns.com/foaf/0.1/Document"
+            ]
+          }
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/NET/c4dm/event.owl#factor",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Lyrics",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/ontology/mo/recorded_as",
+              "valueExpr": "http://example.org/shapes/Jamendo/Class_Signal"
+            }
+          ]
+        },
+        "closed": true
+      }
+    }
+  ]
+}

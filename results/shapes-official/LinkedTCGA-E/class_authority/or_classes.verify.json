@@ -1,0 +1,34 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-E/Class_expression_exon_result",
+      "focus_nodes": 57429308,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 0,
+      "reused_validation": true
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-E/Authority_tcga.deri.ie",
+      "focus_nodes": 596,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-E/Authority_tcga.deri.ie": 0,
+        "http://tcga.deri.ie/schema/result @http://example.org/shapes/LinkedTCGA-E/Class_expression_exon_result": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": true
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": []
+}

@@ -1,0 +1,1098 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://bio2rdf.org/"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:alignments",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:annotation-date",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:annotation-description",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:annotation-notes",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:chromosomal-location",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:function",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:gene-title",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genechip-array",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genome-version",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:location",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:pathway",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:probe-set-id",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:process",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:qtl",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:representative-public-id",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:sequence-source",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:sequence-type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:species-scientific-name",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:target-description",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:trans-membrane",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:transcript",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:transcript-assignment",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:unigene-cluster-type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-agi",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-ec",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-ensembl",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-flybase",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-geneid",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-interpro",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-mgi",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-omim",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-refseq",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-rgd",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-sgd",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-symbol",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-unigene",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-uniprot",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-wormbase",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_count",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_literal_count",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_object_count",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_object_type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_predicate",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_predicate_literal_count",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_predicate_object_count",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_predicate_unique_subject_unique_literal_count",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_predicate_unique_subject_unique_object_count",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_subject_count",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_subject_type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_triple_count",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_type_count",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_type_relation_type_count",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_unique_object_count",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_unique_predicate_count",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_unique_subject_count",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://bio2rdf.org/dataset_vocabulary:has_url",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/terms/created",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#date"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/terms/creator",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/terms/publisher",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://purl.org/dc/terms/rights",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://rdfs.org/ns/void#dataDump",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://rdfs.org/ns/void#inDataset",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://rdfs.org/ns/void#sparqlEndpoint",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://bio2rdf.org/affymetrix_vocabulary:Probeset"
+                    ]
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://bio2rdf.org/dataset_vocabulary:Endpoint"
+                    ]
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "values": [
+                      "http://rdfs.org/ns/void#Dataset"
+                    ]
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://xmlns.com/foaf/0.1/homepage",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Affymetrix/Authority_bio2rdf_dataset_3Abio2rdf-affymetrix-20121004",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:chip_type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:create_date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:ensembl-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:ensembl-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:entrezgene-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genbank-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genbank-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genome-species",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genome-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genome-version-create_date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genome-version-ncbi",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genome-version-ucsc",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 1,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:ipi-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:jgi-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:jgi-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:mirbase-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:mirbase-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-docgen-method",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-docgen-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-netaffx-build",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-tabular-format-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:refseq-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:refseq-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:rgap-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:rgap-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:tair-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:tair-version",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://bio2rdf.org/affymetrix_vocabulary:unigene-date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "http://vocab.sindice.net/analytics#"
+              }
+            ]
+          },
+          {
+            "type": "Shape",
+            "expression": {
+              "type": "EachOf",
+              "expressions": [
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/analytics#cardinality",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#int"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/analytics#label",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 1,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/analytics#publishedIn",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/analytics#source",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/analytics#target",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/analytics#target",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/analytics#type",
+                  "valueExpr": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/domain",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                  },
+                  "min": 0,
+                  "max": -1
+                },
+                {
+                  "type": "TripleConstraint",
+                  "predicate": "http://vocab.sindice.net/domain_uri",
+                  "valueExpr": {
+                    "type": "NodeConstraint",
+                    "nodeKind": "iri"
+                  },
+                  "min": 0,
+                  "max": -1
+                }
+              ]
+            },
+            "closed": true
+          }
+        ]
+      }
+    }
+  ]
+}

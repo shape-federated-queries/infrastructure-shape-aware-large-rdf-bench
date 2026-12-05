@@ -1,0 +1,686 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority",
+      "focus_nodes": 9,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/2002/07/owl#imports @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_ai-nlp.info.uniroma2.it",
+      "focus_nodes": 321,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "focus_nodes": 9147,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#editorList @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#givesKeynoteTalk @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasPart @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedEvent @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_hasRole OR IRI": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasSponsorship @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#holdsRole @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_holdsRole OR IRI": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isLocationFor @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isPanelistAt @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isPartOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#moderates @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#moderator @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#panelist @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#paperList @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#partOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#relatedToEvent @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#speaker @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://purl.org/dc/elements/1.1/creator @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://purl.org/ontology/bibo/authorList @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList OR IRI": 0,
+        "http://purl.org/ontology/bibo/editorList @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://sw.deri.org/2005/08/conf/cfp.owl#involved @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://swrc.ontoware.org/ontology#affiliation @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://swrc.ontoware.org/ontology#author @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2 OR IRI": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList OR IRI": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2000/01/rdf-schema#isDefinedBy @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend OR IRI": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/based_near @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_based_near OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/depiction @http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/maker @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/member @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/topic @http://example.org/shapes/SWDFood/Authority_dbpedia.org OR @http://example.org/shapes/SWDFood/Authority_www.eswc2006.org": 0
+      },
+      "endpoint_requests": 46
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dbpedia.org",
+      "focus_nodes": 80,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_people.aifb.kit.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://sw.deri.org/2005/08/conf/cfp.owl#for @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_tomheath.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.eswc2006.org",
+      "focus_nodes": 59,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/2004/02/skos/core#broader @http://example.org/shapes/SWDFood/Authority_www.eswc2006.org": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_hasRole",
+      "focus_nodes": 20,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_holdsRole",
+      "focus_nodes": 219,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "focus_nodes": 10,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "focus_nodes": 1472,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "focus_nodes": 28,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend",
+      "focus_nodes": 445,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_based_near",
+      "focus_nodes": 156,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [
+    {
+      "kept": "http://example.org/shapes/SWDFood/Authority_ai-nlp.info.uniroma2.it",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Authority_apex.sjtu.edu.cn",
+        "http://example.org/shapes/SWDFood/Authority_arep.med.harvard.edu",
+        "http://example.org/shapes/SWDFood/Authority_avesani.itc.it",
+        "http://example.org/shapes/SWDFood/Authority_bio-imaging.liacs.nl",
+        "http://example.org/shapes/SWDFood/Authority_bis.informatik.uni-leipzig.de",
+        "http://example.org/shapes/SWDFood/Authority_captsolo.net",
+        "http://example.org/shapes/SWDFood/Authority_cci.mit.edu",
+        "http://example.org/shapes/SWDFood/Authority_centria.di.fct.unl.pt",
+        "http://example.org/shapes/SWDFood/Authority_daks.ucdavis.edu",
+        "http://example.org/shapes/SWDFood/Authority_dbis.informatik.uni-freiburg.de",
+        "http://example.org/shapes/SWDFood/Authority_dbs.uni-leipzig.de",
+        "http://example.org/shapes/SWDFood/Authority_delicias.dia.fi.upm.es",
+        "http://example.org/shapes/SWDFood/Authority_dis.um.es",
+        "http://example.org/shapes/SWDFood/Authority_dit.unitn.it",
+        "http://example.org/shapes/SWDFood/Authority_dumontierlab.com",
+        "http://example.org/shapes/SWDFood/Authority_exmo.inrialpes.fr",
+        "http://example.org/shapes/SWDFood/Authority_fastbat.googlepages.com",
+        "http://example.org/shapes/SWDFood/Authority_fon.fon.bg.ac.yu",
+        "http://example.org/shapes/SWDFood/Authority_gaia.isti.cnr.it",
+        "http://example.org/shapes/SWDFood/Authority_hem.hj.se",
+        "http://example.org/shapes/SWDFood/Authority_home.medewerker.uva.nl",
+        "http://example.org/shapes/SWDFood/Authority_homepages.cs.manchester.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_iis.fon.bg.ac.yu",
+        "http://example.org/shapes/SWDFood/Authority_ing.utalca.cl",
+        "http://example.org/shapes/SWDFood/Authority_inkeyes.blogspot.com",
+        "http://example.org/shapes/SWDFood/Authority_isweb.uni-koblenz.de",
+        "http://example.org/shapes/SWDFood/Authority_juanzili.arnetminer.org",
+        "http://example.org/shapes/SWDFood/Authority_keg.cs.tsinghua.edu.cn",
+        "http://example.org/shapes/SWDFood/Authority_ki.informatik.uni-mannheim.de",
+        "http://example.org/shapes/SWDFood/Authority_klt.dif.um.es",
+        "http://example.org/shapes/SWDFood/Authority_kmi.open.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_knoesis.org",
+        "http://example.org/shapes/SWDFood/Authority_lacam.di.uniba.it_8000",
+        "http://example.org/shapes/SWDFood/Authority_lat.inf.tu-dresden.de",
+        "http://example.org/shapes/SWDFood/Authority_lia.deis.unibo.it",
+        "http://example.org/shapes/SWDFood/Authority_loqi01.eti.pg.gda.pl",
+        "http://example.org/shapes/SWDFood/Authority_lsdis.cs.uga.edu",
+        "http://example.org/shapes/SWDFood/Authority_lsirpeople.epfl.ch",
+        "http://example.org/shapes/SWDFood/Authority_members.deri.at",
+        "http://example.org/shapes/SWDFood/Authority_nb.vse.cz",
+        "http://example.org/shapes/SWDFood/Authority_ncmir.ucsd.edu",
+        "http://example.org/shapes/SWDFood/Authority_neurocommons.org",
+        "http://example.org/shapes/SWDFood/Authority_odur.let.rug.nl",
+        "http://example.org/shapes/SWDFood/Authority_oxygen.informatik.tu-cottbus.de",
+        "http://example.org/shapes/SWDFood/Authority_page.mi.fu-berlin.de",
+        "http://example.org/shapes/SWDFood/Authority_people.na.infn.it",
+        "http://example.org/shapes/SWDFood/Authority_pms.ifi.lmu.de",
+        "http://example.org/shapes/SWDFood/Authority_purl.org",
+        "http://example.org/shapes/SWDFood/Authority_rakaposhi.eas.asu.edu",
+        "http://example.org/shapes/SWDFood/Authority_research.securityresearch.at",
+        "http://example.org/shapes/SWDFood/Authority_rubin.web.stanford.edu",
+        "http://example.org/shapes/SWDFood/Authority_see.deri.org",
+        "http://example.org/shapes/SWDFood/Authority_sid.cps.unizar.es",
+        "http://example.org/shapes/SWDFood/Authority_sisinflab.poliba.it",
+        "http://example.org/shapes/SWDFood/Authority_staff.science.uva.nl",
+        "http://example.org/shapes/SWDFood/Authority_sw.deri.org",
+        "http://example.org/shapes/SWDFood/Authority_swa.cefriel.it",
+        "http://example.org/shapes/SWDFood/Authority_sws.deri.ie",
+        "http://example.org/shapes/SWDFood/Authority_user.informatik.uni-goettingen.de",
+        "http://example.org/shapes/SWDFood/Authority_vsto.hao.ucar.edu",
+        "http://example.org/shapes/SWDFood/Authority_webdiis.unizar.es",
+        "http://example.org/shapes/SWDFood/Authority_www-kasm.nii.ac.jp",
+        "http://example.org/shapes/SWDFood/Authority_www-lsr.imag.fr",
+        "http://example.org/shapes/SWDFood/Authority_www-sop.inria.fr",
+        "http://example.org/shapes/SWDFood/Authority_www.InfowebML.ws",
+        "http://example.org/shapes/SWDFood/Authority_www.L3S.de",
+        "http://example.org/shapes/SWDFood/Authority_www.aifb.uni-karlsruhe.de",
+        "http://example.org/shapes/SWDFood/Authority_www.almaden.ibm.com",
+        "http://example.org/shapes/SWDFood/Authority_www.andreacali.com",
+        "http://example.org/shapes/SWDFood/Authority_www.ardans.com",
+        "http://example.org/shapes/SWDFood/Authority_www.berkeleybop.org",
+        "http://example.org/shapes/SWDFood/Authority_www.bt.com",
+        "http://example.org/shapes/SWDFood/Authority_www.cimiano.de",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.concordia.ca",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.iastate.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.man.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.manchester.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.sunysb.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.toronto.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.uga.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.uic.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.unb.ca",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.vu.nl",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.wayne.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.wright.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.csc.liv.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.csc.ncsu.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.csd.abdn.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.cse.concordia.ca",
+        "http://example.org/shapes/SWDFood/Authority_www.cse.lehigh.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.cse.unsw.edu.au",
+        "http://example.org/shapes/SWDFood/Authority_www.cwi.nl",
+        "http://example.org/shapes/SWDFood/Authority_www.dai-labor.de",
+        "http://example.org/shapes/SWDFood/Authority_www.dbgroup.unimo.it",
+        "http://example.org/shapes/SWDFood/Authority_www.dbis.informatik.hu-berlin.de",
+        "http://example.org/shapes/SWDFood/Authority_www.dcc.uchile.cl",
+        "http://example.org/shapes/SWDFood/Authority_www.dcs.shef.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.debruijn.net",
+        "http://example.org/shapes/SWDFood/Authority_www.deri.at",
+        "http://example.org/shapes/SWDFood/Authority_www.dfki.de",
+        "http://example.org/shapes/SWDFood/Authority_www.di.uevora.pt",
+        "http://example.org/shapes/SWDFood/Authority_www.di.unito.it",
+        "http://example.org/shapes/SWDFood/Authority_www.di.uoa.gr",
+        "http://example.org/shapes/SWDFood/Authority_www.dic.dinfo.uqam.ca",
+        "http://example.org/shapes/SWDFood/Authority_www.dis.uniroma1.it",
+        "http://example.org/shapes/SWDFood/Authority_www.ece.neu.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.ecs.soton.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.ee.surrey.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.elet.polimi.it",
+        "http://example.org/shapes/SWDFood/Authority_www.eswc2007.org",
+        "http://example.org/shapes/SWDFood/Authority_www.eyaloren.org",
+        "http://example.org/shapes/SWDFood/Authority_www.fao.org",
+        "http://example.org/shapes/SWDFood/Authority_www.fensel.com",
+        "http://example.org/shapes/SWDFood/Authority_www.few.vu.nl",
+        "http://example.org/shapes/SWDFood/Authority_www.fh-kufstein.ac.at",
+        "http://example.org/shapes/SWDFood/Authority_www.francetelecom.com",
+        "http://example.org/shapes/SWDFood/Authority_www.fzi.de",
+        "http://example.org/shapes/SWDFood/Authority_www.governatori.net",
+        "http://example.org/shapes/SWDFood/Authority_www.grupoanalistas.com",
+        "http://example.org/shapes/SWDFood/Authority_www.heppnetz.de",
+        "http://example.org/shapes/SWDFood/Authority_www.his.se",
+        "http://example.org/shapes/SWDFood/Authority_www.hpi-web.de",
+        "http://example.org/shapes/SWDFood/Authority_www.icmc.usp.br",
+        "http://example.org/shapes/SWDFood/Authority_www.ics.forth.gr",
+        "http://example.org/shapes/SWDFood/Authority_www.ics.mq.edu.au",
+        "http://example.org/shapes/SWDFood/Authority_www.ida.liu.se",
+        "http://example.org/shapes/SWDFood/Authority_www.ifi.unizh.ch",
+        "http://example.org/shapes/SWDFood/Authority_www.inesc-id.pt",
+        "http://example.org/shapes/SWDFood/Authority_www.inf.unibz.it",
+        "http://example.org/shapes/SWDFood/Authority_www.informatik.uni-leipzig.de",
+        "http://example.org/shapes/SWDFood/Authority_www.ing.unife.it",
+        "http://example.org/shapes/SWDFood/Authority_www.intelligent.pe.kr",
+        "http://example.org/shapes/SWDFood/Authority_www.ipd.uka.de",
+        "http://example.org/shapes/SWDFood/Authority_www.ipipan.waw.pl",
+        "http://example.org/shapes/SWDFood/Authority_www.is.informatik.uni-kiel.de",
+        "http://example.org/shapes/SWDFood/Authority_www.it.uc3m.es",
+        "http://example.org/shapes/SWDFood/Authority_www.itee.uq.edu.au",
+        "http://example.org/shapes/SWDFood/Authority_www.kbs.uni-hannover.de",
+        "http://example.org/shapes/SWDFood/Authority_www.kde.cs.uni-kassel.de",
+        "http://example.org/shapes/SWDFood/Authority_www.know-who.net",
+        "http://example.org/shapes/SWDFood/Authority_www.kr.tuwien.ac.at",
+        "http://example.org/shapes/SWDFood/Authority_www.ksl.stanford.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.l3s.de",
+        "http://example.org/shapes/SWDFood/Authority_www.lassila.org",
+        "http://example.org/shapes/SWDFood/Authority_www.leforem.be",
+        "http://example.org/shapes/SWDFood/Authority_www.leibnizcenter.org",
+        "http://example.org/shapes/SWDFood/Authority_www.lia.deis.unibo.it",
+        "http://example.org/shapes/SWDFood/Authority_www.loa-cnr.it",
+        "http://example.org/shapes/SWDFood/Authority_www.manfredhauswirth.org",
+        "http://example.org/shapes/SWDFood/Authority_www.mannlib.cornell.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.mat.unical.it",
+        "http://example.org/shapes/SWDFood/Authority_www.med.univ-rennes1.fr",
+        "http://example.org/shapes/SWDFood/Authority_www.meteck.org",
+        "http://example.org/shapes/SWDFood/Authority_www.michael-sintek.de",
+        "http://example.org/shapes/SWDFood/Authority_www.miv.t.u-tokyo.ac.jp",
+        "http://example.org/shapes/SWDFood/Authority_www.mpi.nl",
+        "http://example.org/shapes/SWDFood/Authority_www.oeg-upm.net",
+        "http://example.org/shapes/SWDFood/Authority_www.ontoprise.de",
+        "http://example.org/shapes/SWDFood/Authority_www.ontotext.com",
+        "http://example.org/shapes/SWDFood/Authority_www.ordnancesurvey.co.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.partners.org",
+        "http://example.org/shapes/SWDFood/Authority_www.pascal-hitzler.de",
+        "http://example.org/shapes/SWDFood/Authority_www.polleres.net",
+        "http://example.org/shapes/SWDFood/Authority_www.raphaelvolz.de",
+        "http://example.org/shapes/SWDFood/Authority_www.ricardoamador.com",
+        "http://example.org/shapes/SWDFood/Authority_www.saikatmukherjee.net",
+        "http://example.org/shapes/SWDFood/Authority_www.salzburgresearch.at",
+        "http://example.org/shapes/SWDFood/Authority_www.schaffert.eu",
+        "http://example.org/shapes/SWDFood/Authority_www.scs.carleton.ca",
+        "http://example.org/shapes/SWDFood/Authority_www.seco.tkk.fi",
+        "http://example.org/shapes/SWDFood/Authority_www.sfu.ca",
+        "http://example.org/shapes/SWDFood/Authority_www.siegfried-handschuh.net",
+        "http://example.org/shapes/SWDFood/Authority_www.stanford.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.starlab.vub.ac.be",
+        "http://example.org/shapes/SWDFood/Authority_www.stefandecker.org",
+        "http://example.org/shapes/SWDFood/Authority_www.sts.tu-harburg.de",
+        "http://example.org/shapes/SWDFood/Authority_www.topquadrant.com",
+        "http://example.org/shapes/SWDFood/Authority_www.tudorgroza.org",
+        "http://example.org/shapes/SWDFood/Authority_www.txt.it",
+        "http://example.org/shapes/SWDFood/Authority_www.uni-koblenz.de",
+        "http://example.org/shapes/SWDFood/Authority_www.uwekeller.net",
+        "http://example.org/shapes/SWDFood/Authority_www.vitvar.com",
+        "http://example.org/shapes/SWDFood/Authority_www.wsl.ch",
+        "http://example.org/shapes/SWDFood/Authority_www.york-sure.de",
+        "http://example.org/shapes/SWDFood/Authority_wwwis.win.tue.nl",
+        "http://example.org/shapes/SWDFood/Authority_wwwtcs.inf.tu-dresden.de",
+        "http://example.org/shapes/SWDFood/Authority_ymatsuo.com"
+      ]
+    },
+    {
+      "kept": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtstart"
+      ]
+    }
+  ],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#affiliation"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#completeGraph"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasLocation"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasLogo"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasProgramme"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRelatedArtefact"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRole"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasTopic"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#heldBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#holdsRole"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#isProvidedBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://purl.org/ontology/bibo/authorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://swrc.ontoware.org/ontology#editor"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://swrc.ontoware.org/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtend"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/workplaceHomepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_people.aifb.kit.edu",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_people.aifb.kit.edu",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#meta"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#alternate"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#icon"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#stylesheet"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_10"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_11"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_12"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_13"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_9"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_based_near",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_10"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_11"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_9"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_hasRole",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#heldBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_holdsRole",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#isRoleAt"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    }
+  ]
+}

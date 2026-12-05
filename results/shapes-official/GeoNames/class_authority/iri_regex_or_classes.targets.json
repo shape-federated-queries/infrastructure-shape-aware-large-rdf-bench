@@ -1,0 +1,9 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/GeoNames/Class_Feature",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.geonames.org/ontology#Feature> FILTER(isIRI(?s)) }"
+    }
+  ]
+}

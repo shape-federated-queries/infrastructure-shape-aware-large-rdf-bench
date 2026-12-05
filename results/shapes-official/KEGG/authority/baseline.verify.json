@@ -1,0 +1,56 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "focus_nodes": 34260,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://bio2rdf.org/ns/kegg#xCofactor @http://example.org/shapes/KEGG/Authority_bio2rdf.org": 0
+      },
+      "endpoint_requests": 2
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/bio2rdf#isA"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/bio2rdf#xRef"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/kegg#xEnzyme"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/kegg#xGene"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/kegg#xPathway"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/kegg#xProduct"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/kegg#xSubstrate"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Authority_bio2rdf.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    }
+  ]
+}

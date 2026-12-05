@@ -1,0 +1,72 @@
+{
+  "dataset": "SWDFood",
+  "endpoint": "http://localhost:3002/sparql",
+  "shexer": "2.7.3.1",
+  "pyrudof": "0.3.39",
+  "runs": [
+    {
+      "family": "authority",
+      "profile": "baseline",
+      "targets": 17,
+      "exact": true,
+      "generation_seconds": 105.52,
+      "verification_seconds": 291.415
+    },
+    {
+      "family": "authority",
+      "profile": "iri_regex",
+      "targets": 155,
+      "exact": true,
+      "generation_seconds": 106.147,
+      "verification_seconds": 318.831
+    },
+    {
+      "family": "authority",
+      "profile": "or_classes",
+      "targets": 17,
+      "exact": true,
+      "generation_seconds": 106.271,
+      "verification_seconds": 303.78
+    },
+    {
+      "family": "authority",
+      "profile": "iri_regex_or_classes",
+      "targets": 155,
+      "exact": true,
+      "generation_seconds": 106.295,
+      "verification_seconds": 319.834
+    },
+    {
+      "family": "class_authority",
+      "profile": "baseline",
+      "targets": 117,
+      "exact": true,
+      "generation_seconds": 70.803,
+      "verification_seconds": 77.931
+    },
+    {
+      "family": "class_authority",
+      "profile": "iri_regex",
+      "targets": 117,
+      "exact": true,
+      "generation_seconds": 70.86,
+      "verification_seconds": 77.7
+    },
+    {
+      "family": "class_authority",
+      "profile": "or_classes",
+      "targets": 117,
+      "exact": true,
+      "generation_seconds": 70.948,
+      "verification_seconds": 79.907
+    },
+    {
+      "family": "class_authority",
+      "profile": "iri_regex_or_classes",
+      "targets": 117,
+      "exact": true,
+      "generation_seconds": 71.059,
+      "verification_seconds": 81.605
+    }
+  ]
+}

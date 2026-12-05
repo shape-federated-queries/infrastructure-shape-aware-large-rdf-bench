@@ -1,0 +1,50 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/ChEBI/Authority_bio2rdf.org",
+      "focus_nodes": 50477,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://bio2rdf.org/ns/chebi#has_functional_parent @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#has_parent_hydride @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#has_part @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#has_role @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#is_a @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#is_conjugate_acid_of @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#is_conjugate_base_of @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#is_enantiomer_of @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#is_substituent_group_from @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/ns/chebi#is_tautomer_of @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0,
+        "http://www.w3.org/2000/01/rdf-schema#seeAlso @http://example.org/shapes/ChEBI/Authority_bio2rdf.org": 0
+      },
+      "endpoint_requests": 12
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/ChEBI/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/bio2rdf#xRef"
+    },
+    {
+      "shape": "http://example.org/shapes/ChEBI/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/chebi#Status"
+    },
+    {
+      "shape": "http://example.org/shapes/ChEBI/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/chebi#xReferencedBy"
+    },
+    {
+      "shape": "http://example.org/shapes/ChEBI/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/ns/chebi#xSource"
+    }
+  ]
+}

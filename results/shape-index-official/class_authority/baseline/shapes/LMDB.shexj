@@ -1,0 +1,4157 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://example.org/shapes/LMDB/Class_actor",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor_actorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor_netflix_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor_nytimes_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_performance",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://dbpedia.org/property/hasPhotoCollection",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/actor"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Person"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 1,
+              "max": -1
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_cinematographer",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/cinematographer_cinematographerid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/cinematographer_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/cinematographer"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Person"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_content_rating",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_content_ratingid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_country",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_film_rating_system",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_minimum_unaccompanied_age",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_system",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_content_rating_system",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/content_rating"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_content_rating_system",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_system_content_rating_systemid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_system_jurisdiction",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/content_rating_system_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/content_rating_system"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_country",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_areaInSqKm",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_capital",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_continent",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_currency",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_fips_code",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_iso_alpha2",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_iso_alpha3",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_iso_numeric",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_languages",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country_population",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/country"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_director",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/director_directorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/director_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/director"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Person"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/made",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_dubbing_performance",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/dubbing_performance_actor",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/dubbing_performance_character",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/dubbing_performance_dubbing_performanceid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/dubbing_performance_film",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/dubbing_performance_language",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/dubbing_performance_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/dubbing_performance"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_editor",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/editor_editorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/editor_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/editor"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Person"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_actor",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/cinematographer",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_cinematographer",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/costume_designer",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_costume_designer",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/country",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_country",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/director",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_director",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/dubbing_performance",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_dubbing_performance",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/editor",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_editor",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/executive_producer",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_producer",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/featured_film_location",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_location",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_art_director",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_art_director",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_casting_director",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_casting_director",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_collection",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_collection",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_cut",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_cut",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_featured_song",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_featured_song",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_company_relationship",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_film_company_relationship",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_format",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_format",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_production_designer",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_production_designer",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_regional_release_date",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_series",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_series",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_set_designer",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_set_designer",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_story_contributor",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_story_contributor",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_subject",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_subject",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/filmid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/genre",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_genre",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/initial_release_date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/language",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/location",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_location",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/music_contributor",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_music_contributor",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_performance",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/personal_film_appearance",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_personal_film_appearance",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/prequel",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/producer",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_producer",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/production_company",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_production_company",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/rating",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_content_rating",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/relatedBook",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/runtime",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/sequel",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/story_contributor",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_story_contributor",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/writer",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_writer",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://dbpedia.org/property/hasPhotoCollection",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/terms/date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://purl.org/dc/terms/title",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2004/02/skos/core#subject",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_subject",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/based_near",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 1,
+              "max": -1
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_art_director",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_art_director_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_art_director_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_art_director"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_awards_ceremony",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_awards_ceremony_film_awards_ceremonyid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_awards_ceremony_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_awards_ceremony_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_awards_ceremony"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_casting_director",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_casting_director_film_casting_director_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_casting_director_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_casting_director_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_casting_director"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_character",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_character_film_characterid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_character_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_character"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_collection",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_collection_film_collectionid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_collection_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_collection"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_company",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_company_film_companyid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_company_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_company"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Agent"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_costume_designer",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_costume_designer_film_costume_designerid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_costume_designer_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_costume_designer"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Agent"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_crew_gig",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crew_gig_film",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crew_gig_film_crew_gigid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crew_gig_film_job",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_job",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crew_gig_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crew_gig_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crew_role",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crewmember",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_crewmember",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_crew_gig"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_crewmember",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crewmember_film_crewmemberid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crewmember_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_crewmember"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Person"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_critic",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_critic_film_criticid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_critic_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_critic"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_cut",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_cut_film_cutid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_cut_note",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_release_region",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/runtime",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/type_of_film_cut",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_cut"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_distribution_medium",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_distribution_medium_film_distribution_mediumid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_distribution_medium_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_distribution_medium"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_distributor",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_distributor_film_distributorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_distributor_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_distributor_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_distributor"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_featured_song",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_featured_song_film_featured_song_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_featured_song_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_featured_song_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_featured_song_performed_by",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_featured_song"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_festival",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_event",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_festival_event",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_film_festivalid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_festival"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_festival_event",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_event_closing_date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_event_film_festival_event_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_event_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_event_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_event_opening_date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_festival_event"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_festival_focus",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_focus_film_festival_focus_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_focus_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_focus_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_festival_focus"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_festival_sponsor",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_sponsor_film_festival_sponsor_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_sponsor_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_sponsor_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_festival_sponsor"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_film_company_relationship",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_company",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_company",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_company_relationship_film_film_company_relationshipid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_company_relationship_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_company_relationship_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_company_relationship_role_service",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_film_company_relationship"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_film_distributor_relationship",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_distribution_medium",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_distribution_medium",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_distributor",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_distributor",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_distributor",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_film_cut",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_film_distribution_medium",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_film_film_distributor_relationshipid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_region",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_year",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_of_distributor",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_format",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_format_film_formatid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_format_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_format"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_genre",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_genre_film_genreid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_genre_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_genre"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_job",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_job_film_jobid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_job_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_job"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_location",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_location_film_locationid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_location_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_location"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_production_designer",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_production_designer_film_production_designer_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_production_designer_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_production_designer_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_production_designer"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_regional_release_date",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_film_regional_debut_venue",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_film_regional_release_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_film_release_distribution_medium",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_film_release_region",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_release_date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_regional_release_date"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_screening_venue",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_screening_venue_film_screening_venue_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_screening_venue_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_screening_venue_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_screening_venue"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_series",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_series_film_seriesid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_series_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_series"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_set_designer",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_set_designer_film_set_designer_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_set_designer_freebase_url",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_set_designer_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_set_designer"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_story_contributor",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_story_contributor_film_story_contributorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_story_contributor_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_story_contributor"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_subject",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_subject_film_subjectid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_subject_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_subject"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_film_theorist",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_theorist_film_theoristid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_theorist_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_theorist"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_music_contributor",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/music_contributor_music_contributorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/music_contributor_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/music_contributor"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_performance",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_character",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film_character",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance_actor",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance_character",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance_film",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance_note",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance_performanceid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance_special_performance_type",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_special_film_performance_type",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/performance"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_personal_film_appearance",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/personal_film_appearance_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/personal_film_appearance_person",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/personal_film_appearance_personal_film_appearanceid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/personal_film_appearance_type",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_personal_film_appearance_type",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/personal_film_appearance_type_of_appearance",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/personal_film_appearance"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_personal_film_appearance_type",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/personal_film_appearance_type_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/personal_film_appearance_type_personal_film_appearance_typeid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/personal_film_appearance_type"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_producer",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/producer_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/producer_producerid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/producer"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_production_company",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/production_company_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/production_company_production_companyid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/production_company"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_special_film_performance_type",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/special_film_performance_type_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/special_film_performance_type_special_film_performance_typeid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/special_film_performance_type"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_writer",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/writer_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/writer_writerid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/writer"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#SeeAlso",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_interlink",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/linkid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/oddlinker/link_source",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/oddlinker/link_target",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/oddlinker/link_type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/oddlinker/linkage_run",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_linkage_run"
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/oddlinker/linkage_score",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/oddlinker/interlink"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_linkage_run",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/oddlinker/linkage_date",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/oddlinker/linkage_method",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/oddlinker/linkage_run"
+                ]
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_Agent",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_company_film_companyid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_company_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_costume_designer_film_costume_designerid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_costume_designer_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_company"
+                ]
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_costume_designer"
+                ]
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Agent"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Class_Person",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor_actorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor_netflix_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/actor_nytimes_id",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/cinematographer_cinematographerid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/cinematographer_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/director_directorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/director_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/editor_editorid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/editor_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crewmember_film_crewmemberid",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#int"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/film_crewmember_name",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/performance",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_performance",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://dbpedia.org/property/hasPhotoCollection",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/actor"
+                ]
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/cinematographer"
+                ]
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/director"
+                ]
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/editor"
+                ]
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://data.linkedmdb.org/resource/movie/film_crewmember"
+                ]
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "values": [
+                  "http://xmlns.com/foaf/0.1/Person"
+                ]
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "datatype": "http://www.w3.org/2001/XMLSchema#string"
+              }
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/made",
+              "valueExpr": "http://example.org/shapes/LMDB/Class_film",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 1,
+              "max": -1
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    {
+      "id": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "EachOf",
+          "expressions": [
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/language",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://data.linkedmdb.org/resource/movie/relatedBook",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://dbpedia.org/property/hasPhotoCollection",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2000/01/rdf-schema#SeeAlso",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://www.w3.org/2002/07/owl#sameAs",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            },
+            {
+              "type": "TripleConstraint",
+              "predicate": "http://xmlns.com/foaf/0.1/page",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "iri"
+              },
+              "min": 0,
+              "max": -1
+            }
+          ]
+        },
+        "closed": true
+      }
+    }
+  ]
+}

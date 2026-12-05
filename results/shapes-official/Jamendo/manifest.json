@@ -1,0 +1,89 @@
+{
+  "dataset": "Jamendo",
+  "endpoint": "http://localhost:3002/sparql",
+  "source_sha256": "a3718bc708e5aa1f72ddf03013c68522d6dc53a87c26f46d8116f5ca8527b4ed",
+  "shexer": "2.7.3.1",
+  "pyrudof": "0.3.39",
+  "runs": [
+    {
+      "family": "authority",
+      "profile": "baseline",
+      "generator": "shexer_lite",
+      "per_predicate": false,
+      "targets": 3,
+      "exact": true,
+      "generation_seconds": 0.145,
+      "verification_seconds": 125.769
+    },
+    {
+      "family": "authority",
+      "profile": "iri_regex",
+      "generator": "shexer_lite",
+      "per_predicate": false,
+      "targets": 4,
+      "exact": true,
+      "generation_seconds": 0.019,
+      "verification_seconds": 136.04
+    },
+    {
+      "family": "authority",
+      "profile": "or_classes",
+      "generator": "shexer_lite",
+      "per_predicate": false,
+      "targets": 3,
+      "exact": true,
+      "generation_seconds": 0.026,
+      "verification_seconds": 78.279
+    },
+    {
+      "family": "authority",
+      "profile": "iri_regex_or_classes",
+      "generator": "shexer_lite",
+      "per_predicate": false,
+      "targets": 4,
+      "exact": true,
+      "generation_seconds": 0.02,
+      "verification_seconds": 87.836
+    },
+    {
+      "family": "class_authority",
+      "profile": "baseline",
+      "generator": "shexer_lite",
+      "per_predicate": false,
+      "targets": 12,
+      "exact": true,
+      "generation_seconds": 3.247,
+      "verification_seconds": 119.102
+    },
+    {
+      "family": "class_authority",
+      "profile": "iri_regex",
+      "generator": "shexer_lite",
+      "per_predicate": false,
+      "targets": 12,
+      "exact": true,
+      "generation_seconds": 0.025,
+      "verification_seconds": 121.813
+    },
+    {
+      "family": "class_authority",
+      "profile": "or_classes",
+      "generator": "shexer_lite",
+      "per_predicate": false,
+      "targets": 12,
+      "exact": true,
+      "generation_seconds": 0.024,
+      "verification_seconds": 4.346
+    },
+    {
+      "family": "class_authority",
+      "profile": "iri_regex_or_classes",
+      "generator": "shexer_lite",
+      "per_predicate": false,
+      "targets": 12,
+      "exact": true,
+      "generation_seconds": 0.027,
+      "verification_seconds": 4.433
+    }
+  ]
+}

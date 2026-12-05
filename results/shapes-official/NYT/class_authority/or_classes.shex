@@ -1,0 +1,58 @@
+PREFIX : <http://example.org/shapes/NYT/>
+
+:Class_Feature
+{
+   <http://www.geonames.org/ontology#featureClass>  IRI  ;
+   <http://www.geonames.org/ontology#locationMap>  IRI  ;
+   <http://www.geonames.org/ontology#name>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://www.geonames.org/ontology#parentFeature>  IRI  ;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www.geonames.org/ontology#Feature>]  ;
+   <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://www.w3.org/2003/01/geo/wgs84_pos#long>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://www.geonames.org/ontology#featureCode>  IRI  *;
+   <http://www.geonames.org/ontology#countryCode>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.geonames.org/ontology#inCountry>  IRI  *;
+   <http://www.geonames.org/ontology#alternateName>  <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>  *;
+   <http://www.geonames.org/ontology#nearbyFeatures>  IRI  *;
+   <http://www.geonames.org/ontology#population>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.geonames.org/ontology#wikipediaArticle>  IRI  *;
+   <http://www.w3.org/2002/07/owl#sameAs>  IRI  *;
+   <http://www.geonames.org/ontology#alternateName>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.geonames.org/ontology#postalCode>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.geonames.org/ontology#childrenFeatures>  IRI  *;
+   <http://www.geonames.org/ontology#neighbouringFeatures>  IRI  *
+}  
+
+
+:Class_Concept
+{
+   <http://data.nytimes.com/elements/associated_article_count>  <http://www.w3.org/2001/XMLSchema#int>  ;
+   <http://data.nytimes.com/elements/number_of_variants>  <http://www.w3.org/2001/XMLSchema#int>  ;
+   <http://data.nytimes.com/elements/search_api_query>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://www.w3.org/2004/02/skos/core#Concept>]  ;
+   <http://www.w3.org/2002/07/owl#sameAs>  IRI  +;
+   <http://www.w3.org/2004/02/skos/core#inScheme>  IRI  ;
+   <http://www.w3.org/2004/02/skos/core#prefLabel>  <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>  ;
+   <http://data.nytimes.com/elements/topicPage>  IRI  *;
+   <http://data.nytimes.com/elements/first_use>  <http://www.w3.org/2001/XMLSchema#date>  *;
+   <http://data.nytimes.com/elements/latest_use>  <http://www.w3.org/2001/XMLSchema#date>  *;
+   <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  <http://www.w3.org/2001/XMLSchema#decimal>  *;
+   <http://www.w3.org/2003/01/geo/wgs84_pos#long>  <http://www.w3.org/2001/XMLSchema#decimal>  *;
+   <http://www.w3.org/2004/02/skos/core#definition>  <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>  *
+}  
+
+
+:Authority_data.nytimes.com
+{
+   <http://creativecommons.org/ns#attributionName>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://creativecommons.org/ns#attributionURL>  @:Class_Concept  ;
+   <http://creativecommons.org/ns#license>  IRI  ;
+   <http://data.nytimes.com/elements/mapping_strategy>  IRI  ;
+   <http://purl.org/dc/elements/1.1/creator>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://purl.org/dc/terms/created>  <http://www.w3.org/2001/XMLSchema#date>  ;
+   <http://purl.org/dc/terms/modified>  <http://www.w3.org/2001/XMLSchema#date>  ;
+   <http://purl.org/dc/terms/rightsHolder>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://xmlns.com/foaf/0.1/primaryTopic>  @:Class_Concept  
+}  
+
+

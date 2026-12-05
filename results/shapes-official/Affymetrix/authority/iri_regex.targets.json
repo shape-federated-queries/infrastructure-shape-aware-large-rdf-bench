@@ -1,0 +1,17 @@
+{
+  "family": "authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://bio2rdf.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/Affymetrix/Authority_bio2rdf_dataset_3Abio2rdf-affymetrix-20121004",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://bio2rdf_dataset%3Abio2rdf-affymetrix-20121004\") }"
+    },
+    {
+      "label": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://vocab.sindice.net\") }"
+    }
+  ]
+}

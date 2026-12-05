@@ -1,0 +1,72 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/GeoNames/Class_Feature",
+      "focus_nodes": 7479714,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.geonames.org/ontology#parentADM1 @http://example.org/shapes/GeoNames/Class_Feature": 0,
+        "http://www.geonames.org/ontology#parentADM2 @http://example.org/shapes/GeoNames/Class_Feature": 0,
+        "http://www.geonames.org/ontology#parentADM3 @http://example.org/shapes/GeoNames/Class_Feature": 0,
+        "http://www.geonames.org/ontology#parentADM4 @http://example.org/shapes/GeoNames/Class_Feature": 0,
+        "http://www.geonames.org/ontology#parentCountry @http://example.org/shapes/GeoNames/Class_Feature": 0,
+        "http://www.geonames.org/ontology#parentFeature @http://example.org/shapes/GeoNames/Class_Feature": 0
+      },
+      "endpoint_requests": 6,
+      "reused_validation": true
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "stem": "http://sws.geonames.org/",
+      "broad": true
+    }
+  ],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#childrenFeatures"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#featureClass"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#featureCode"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#locationMap"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#nearbyFeatures"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#neighbouringFeatures"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.geonames.org/ontology#wikipediaArticle"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/GeoNames/Class_Feature",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    }
+  ]
+}

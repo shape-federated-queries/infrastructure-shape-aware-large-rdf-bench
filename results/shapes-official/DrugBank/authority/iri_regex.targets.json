@@ -1,0 +1,17 @@
+{
+  "family": "authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/DrugBank/Authority_www.w3.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.w3.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Authority_www4.wiwiss.fu-berlin.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www4.wiwiss.fu-berlin.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Authority_xmlns.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://xmlns.com\") }"
+    }
+  ]
+}

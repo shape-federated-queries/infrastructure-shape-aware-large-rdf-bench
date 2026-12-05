@@ -1,0 +1,657 @@
+{
+  "family": "authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"file://\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_ai-nlp.info.uniroma2.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://ai-nlp.info.uniroma2.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_apex.sjtu.edu.cn",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://apex.sjtu.edu.cn\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_arep.med.harvard.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://arep.med.harvard.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_avesani.itc.it",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://avesani.itc.it\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dbs.uni-leipzig.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dumontierlab.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://isweb.uni-koblenz.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://juanzili.arnetminer.org\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://ki.informatik.uni-mannheim.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://klt.dif.um.es\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://ncmir.ucsd.edu\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://neurocommons.org\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://rubin.web.stanford.edu\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://sid.cps.unizar.es\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://swa.cefriel.it\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://vsto.hao.ucar.edu\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.InfowebML.ws\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.almaden.ibm.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.andreacali.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ardans.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.berkeleybop.org\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.bt.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cimiano.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.manchester.ac.uk\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.csc.liv.ac.uk\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.dai-labor.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.dbgroup.unimo.it\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.dcc.uchile.cl\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.debruijn.net\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.deri.at\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.governatori.net\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.grupoanalistas.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.heppnetz.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.intelligent.pe.kr\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.know-who.net\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.loa-cnr.it\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.mannlib.cornell.edu\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.meteck.org\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ontoprise.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ontotext.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.pascal-hitzler.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.polleres.net\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.raphaelvolz.de\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.saikatmukherjee.net\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.salzburgresearch.at\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.schaffert.eu\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.siegfried-handschuh.net\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.stefandecker.org\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.topquadrant.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.tudorgroza.org\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.uwekeller.net\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.vitvar.com\") } } UNION { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.wsl.ch\") } } }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_bio-imaging.liacs.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://bio-imaging.liacs.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_bis.informatik.uni-leipzig.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://bis.informatik.uni-leipzig.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_captsolo.net",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://captsolo.net\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_cci.mit.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://cci.mit.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_centria.di.fct.unl.pt",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://centria.di.fct.unl.pt\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_daks.ucdavis.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://daks.ucdavis.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dbis.informatik.uni-freiburg.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dbis.informatik.uni-freiburg.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dbpedia.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dbpedia.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_delicias.dia.fi.upm.es",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://delicias.dia.fi.upm.es\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dis.um.es",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dis.um.es\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dit.unitn.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dit.unitn.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_exmo.inrialpes.fr",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://exmo.inrialpes.fr\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_fastbat.googlepages.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://fastbat.googlepages.com\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_fon.fon.bg.ac.yu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://fon.fon.bg.ac.yu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_gaia.isti.cnr.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://gaia.isti.cnr.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_hem.hj.se",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://hem.hj.se\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_home.medewerker.uva.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://home.medewerker.uva.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_homepages.cs.manchester.ac.uk",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://homepages.cs.manchester.ac.uk\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_iis.fon.bg.ac.yu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://iis.fon.bg.ac.yu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_ing.utalca.cl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://ing.utalca.cl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_inkeyes.blogspot.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://inkeyes.blogspot.com\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_keg.cs.tsinghua.edu.cn",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://keg.cs.tsinghua.edu.cn\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_kmi.open.ac.uk",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://kmi.open.ac.uk\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_knoesis.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://knoesis.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lacam.di.uniba.it_8000",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://lacam.di.uniba.it:8000\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lat.inf.tu-dresden.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://lat.inf.tu-dresden.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lia.deis.unibo.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://lia.deis.unibo.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_loqi01.eti.pg.gda.pl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://loqi01.eti.pg.gda.pl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lsdis.cs.uga.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://lsdis.cs.uga.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lsirpeople.epfl.ch",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://lsirpeople.epfl.ch\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_members.deri.at",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://members.deri.at\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_nb.vse.cz",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://nb.vse.cz\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_odur.let.rug.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://odur.let.rug.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_oxygen.informatik.tu-cottbus.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://oxygen.informatik.tu-cottbus.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_page.mi.fu-berlin.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://page.mi.fu-berlin.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_people.aifb.kit.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://people.aifb.kit.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_people.na.infn.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://people.na.infn.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_pms.ifi.lmu.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://pms.ifi.lmu.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_purl.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://purl.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_rakaposhi.eas.asu.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://rakaposhi.eas.asu.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_research.securityresearch.at",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://research.securityresearch.at\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://sdow2008.semanticweb.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_see.deri.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://see.deri.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sisinflab.poliba.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://sisinflab.poliba.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_staff.science.uva.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://staff.science.uva.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sw.deri.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://sw.deri.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://swrc.ontoware.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sws.deri.ie",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://sws.deri.ie\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_tomheath.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://tomheath.com\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_user.informatik.uni-goettingen.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://user.informatik.uni-goettingen.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_webdiis.unizar.es",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://webdiis.unizar.es\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www-kasm.nii.ac.jp",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www-kasm.nii.ac.jp\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www-lsr.imag.fr",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www-lsr.imag.fr\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www-sop.inria.fr",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www-sop.inria.fr\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.L3S.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.L3S.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.aifb.uni-karlsruhe.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.aifb.uni-karlsruhe.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.concordia.ca",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.concordia.ca\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.iastate.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.iastate.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.man.ac.uk",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.man.ac.uk\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.sunysb.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.sunysb.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.toronto.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.toronto.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.uga.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.uga.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.uic.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.uic.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.unb.ca",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.unb.ca\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.vu.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.vu.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.wayne.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.wayne.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.wright.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cs.wright.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.csc.ncsu.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.csc.ncsu.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.csd.abdn.ac.uk",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.csd.abdn.ac.uk\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cse.concordia.ca",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cse.concordia.ca\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cse.lehigh.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cse.lehigh.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cse.unsw.edu.au",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cse.unsw.edu.au\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cwi.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.cwi.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dbis.informatik.hu-berlin.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.dbis.informatik.hu-berlin.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dcs.shef.ac.uk",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.dcs.shef.ac.uk\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dfki.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.dfki.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.di.uevora.pt",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.di.uevora.pt\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.di.unito.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.di.unito.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.di.uoa.gr",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.di.uoa.gr\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dic.dinfo.uqam.ca",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.dic.dinfo.uqam.ca\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dis.uniroma1.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.dis.uniroma1.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ece.neu.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ece.neu.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ecs.soton.ac.uk",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ecs.soton.ac.uk\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ee.surrey.ac.uk",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ee.surrey.ac.uk\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.elet.polimi.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.elet.polimi.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.eswc2006.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.eswc2006.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.eswc2007.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.eswc2007.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.eyaloren.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.eyaloren.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.fao.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.fao.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.fensel.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.fensel.com\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.few.vu.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.few.vu.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.fh-kufstein.ac.at",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.fh-kufstein.ac.at\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.francetelecom.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.francetelecom.com\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.fzi.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.fzi.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.his.se",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.his.se\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.hpi-web.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.hpi-web.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.icmc.usp.br",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.icmc.usp.br\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ics.forth.gr",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ics.forth.gr\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ics.mq.edu.au",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ics.mq.edu.au\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ida.liu.se",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ida.liu.se\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ifi.unizh.ch",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ifi.unizh.ch\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.inesc-id.pt",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.inesc-id.pt\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.inf.unibz.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.inf.unibz.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.informatik.uni-leipzig.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.informatik.uni-leipzig.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ing.unife.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ing.unife.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ipd.uka.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ipd.uka.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ipipan.waw.pl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ipipan.waw.pl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.is.informatik.uni-kiel.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.is.informatik.uni-kiel.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.it.uc3m.es",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.it.uc3m.es\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.itee.uq.edu.au",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.itee.uq.edu.au\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.kbs.uni-hannover.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.kbs.uni-hannover.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.kde.cs.uni-kassel.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.kde.cs.uni-kassel.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.kr.tuwien.ac.at",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.kr.tuwien.ac.at\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ksl.stanford.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ksl.stanford.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.l3s.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.l3s.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.lassila.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.lassila.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.leforem.be",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.leforem.be\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.leibnizcenter.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.leibnizcenter.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.lia.deis.unibo.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.lia.deis.unibo.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.manfredhauswirth.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.manfredhauswirth.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.mat.unical.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.mat.unical.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.med.univ-rennes1.fr",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.med.univ-rennes1.fr\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.michael-sintek.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.michael-sintek.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.miv.t.u-tokyo.ac.jp",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.miv.t.u-tokyo.ac.jp\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.mpi.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.mpi.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.oeg-upm.net",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.oeg-upm.net\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ordnancesurvey.co.uk",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ordnancesurvey.co.uk\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.partners.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.partners.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ricardoamador.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.ricardoamador.com\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.scs.carleton.ca",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.scs.carleton.ca\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.seco.tkk.fi",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.seco.tkk.fi\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.sfu.ca",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.sfu.ca\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.stanford.edu",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.stanford.edu\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.starlab.vub.ac.be",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.starlab.vub.ac.be\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.sts.tu-harburg.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.sts.tu-harburg.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.txt.it",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.txt.it\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.uni-koblenz.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.uni-koblenz.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.york-sure.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://www.york-sure.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_wwwis.win.tue.nl",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://wwwis.win.tue.nl\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_wwwtcs.inf.tu-dresden.de",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://wwwtcs.inf.tu-dresden.de\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_ymatsuo.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://ymatsuo.com\") }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_hasRole",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://data.semanticweb.org/ns/swc/ontology#hasRole> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+        "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRole"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_holdsRole",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://data.semanticweb.org/ns/swc/ontology#holdsRole> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+        "predicate": "http://data.semanticweb.org/ns/swc/ontology#holdsRole"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://purl.org/ontology/bibo/authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+        "predicate": "http://purl.org/ontology/bibo/authorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtend> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+        "predicate": "http://www.w3.org/2002/12/cal/ical#dtend"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_based_near",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://xmlns.com/foaf/0.1/based_near> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+        "predicate": "http://xmlns.com/foaf/0.1/based_near"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+      }
+    }
+  ]
+}

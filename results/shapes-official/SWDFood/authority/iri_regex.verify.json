@@ -1,0 +1,2386 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority",
+      "focus_nodes": 9,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/2002/07/owl#imports @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_ai-nlp.info.uniroma2.it",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_apex.sjtu.edu.cn",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_arep.med.harvard.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_avesani.itc.it",
+      "focus_nodes": 55,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_bio-imaging.liacs.nl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_bis.informatik.uni-leipzig.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_captsolo.net",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_cci.mit.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_centria.di.fct.unl.pt",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_daks.ucdavis.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "focus_nodes": 9147,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#editorList @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#givesKeynoteTalk @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasPart @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedEvent @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_hasRole OR IRI": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasSponsorship @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#holdsRole @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_holdsRole OR IRI": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isLocationFor @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isPanelistAt @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isPartOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#moderates @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#moderator @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#panelist @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#paperList @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#partOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#relatedToEvent @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#speaker @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://purl.org/dc/elements/1.1/creator @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://purl.org/ontology/bibo/authorList @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList OR IRI": 0,
+        "http://purl.org/ontology/bibo/editorList @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://sw.deri.org/2005/08/conf/cfp.owl#involved @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://swrc.ontoware.org/ontology#affiliation @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://swrc.ontoware.org/ontology#author @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2 OR IRI": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList OR IRI": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8 @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2000/01/rdf-schema#isDefinedBy @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend OR IRI": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/based_near @http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_based_near OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/depiction @http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/maker @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/member @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 45
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dbis.informatik.uni-freiburg.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dbpedia.org",
+      "focus_nodes": 80,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_delicias.dia.fi.upm.es",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dis.um.es",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dit.unitn.it",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_exmo.inrialpes.fr",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_fastbat.googlepages.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_fon.fon.bg.ac.yu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_gaia.isti.cnr.it",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_hem.hj.se",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_home.medewerker.uva.nl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_homepages.cs.manchester.ac.uk",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_iis.fon.bg.ac.yu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_ing.utalca.cl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_inkeyes.blogspot.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_keg.cs.tsinghua.edu.cn",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_kmi.open.ac.uk",
+      "focus_nodes": 5,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_knoesis.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lacam.di.uniba.it_8000",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lat.inf.tu-dresden.de",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lia.deis.unibo.it",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_loqi01.eti.pg.gda.pl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lsdis.cs.uga.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_lsirpeople.epfl.ch",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_members.deri.at",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_nb.vse.cz",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_odur.let.rug.nl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_oxygen.informatik.tu-cottbus.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_page.mi.fu-berlin.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_people.aifb.kit.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_people.na.infn.it",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_pms.ifi.lmu.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_purl.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_rakaposhi.eas.asu.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_research.securityresearch.at",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://sw.deri.org/2005/08/conf/cfp.owl#for @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_see.deri.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sisinflab.poliba.it",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_staff.science.uva.nl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sw.deri.org",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_sws.deri.ie",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_tomheath.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_user.informatik.uni-goettingen.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_webdiis.unizar.es",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www-kasm.nii.ac.jp",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www-lsr.imag.fr",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www-sop.inria.fr",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.L3S.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.aifb.uni-karlsruhe.de",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.concordia.ca",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.iastate.edu",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.man.ac.uk",
+      "focus_nodes": 8,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.sunysb.edu",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.toronto.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.uga.edu",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.uic.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.unb.ca",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.vu.nl",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.wayne.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cs.wright.edu",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.csc.ncsu.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.csd.abdn.ac.uk",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cse.concordia.ca",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cse.lehigh.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cse.unsw.edu.au",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.cwi.nl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dbis.informatik.hu-berlin.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dcs.shef.ac.uk",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dfki.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.di.uevora.pt",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.di.unito.it",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.di.uoa.gr",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dic.dinfo.uqam.ca",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.dis.uniroma1.it",
+      "focus_nodes": 7,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ece.neu.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ecs.soton.ac.uk",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ee.surrey.ac.uk",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.elet.polimi.it",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.eswc2006.org",
+      "focus_nodes": 59,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/2004/02/skos/core#broader @http://example.org/shapes/SWDFood/Authority_www.eswc2006.org": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.eswc2007.org",
+      "focus_nodes": 60,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.eyaloren.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.fao.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.fensel.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.few.vu.nl",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.fh-kufstein.ac.at",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.francetelecom.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.fzi.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.his.se",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.hpi-web.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.icmc.usp.br",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ics.forth.gr",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ics.mq.edu.au",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ida.liu.se",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ifi.unizh.ch",
+      "focus_nodes": 5,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.inesc-id.pt",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.inf.unibz.it",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.informatik.uni-leipzig.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ing.unife.it",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ipd.uka.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ipipan.waw.pl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.is.informatik.uni-kiel.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.it.uc3m.es",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.itee.uq.edu.au",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.kbs.uni-hannover.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.kde.cs.uni-kassel.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.kr.tuwien.ac.at",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ksl.stanford.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.l3s.de",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.lassila.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.leforem.be",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.leibnizcenter.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.lia.deis.unibo.it",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.manfredhauswirth.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.mat.unical.it",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.med.univ-rennes1.fr",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.michael-sintek.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.miv.t.u-tokyo.ac.jp",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.mpi.nl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.oeg-upm.net",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ordnancesurvey.co.uk",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.partners.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.ricardoamador.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.scs.carleton.ca",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.seco.tkk.fi",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.sfu.ca",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.stanford.edu",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.starlab.vub.ac.be",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.sts.tu-harburg.de",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.txt.it",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.uni-koblenz.de",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_www.york-sure.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_wwwis.win.tue.nl",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_wwwtcs.inf.tu-dresden.de",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_ymatsuo.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_hasRole",
+      "focus_nodes": 20,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_holdsRole",
+      "focus_nodes": 219,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "focus_nodes": 10,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "focus_nodes": 1472,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "focus_nodes": 28,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend",
+      "focus_nodes": 445,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_based_near",
+      "focus_nodes": 156,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [
+    {
+      "kept": "http://example.org/shapes/SWDFood/Authority_avesani.itc.it",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Authority_dbs.uni-leipzig.de",
+        "http://example.org/shapes/SWDFood/Authority_dumontierlab.com",
+        "http://example.org/shapes/SWDFood/Authority_isweb.uni-koblenz.de",
+        "http://example.org/shapes/SWDFood/Authority_juanzili.arnetminer.org",
+        "http://example.org/shapes/SWDFood/Authority_ki.informatik.uni-mannheim.de",
+        "http://example.org/shapes/SWDFood/Authority_klt.dif.um.es",
+        "http://example.org/shapes/SWDFood/Authority_ncmir.ucsd.edu",
+        "http://example.org/shapes/SWDFood/Authority_neurocommons.org",
+        "http://example.org/shapes/SWDFood/Authority_rubin.web.stanford.edu",
+        "http://example.org/shapes/SWDFood/Authority_sid.cps.unizar.es",
+        "http://example.org/shapes/SWDFood/Authority_swa.cefriel.it",
+        "http://example.org/shapes/SWDFood/Authority_vsto.hao.ucar.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.InfowebML.ws",
+        "http://example.org/shapes/SWDFood/Authority_www.almaden.ibm.com",
+        "http://example.org/shapes/SWDFood/Authority_www.andreacali.com",
+        "http://example.org/shapes/SWDFood/Authority_www.ardans.com",
+        "http://example.org/shapes/SWDFood/Authority_www.berkeleybop.org",
+        "http://example.org/shapes/SWDFood/Authority_www.bt.com",
+        "http://example.org/shapes/SWDFood/Authority_www.cimiano.de",
+        "http://example.org/shapes/SWDFood/Authority_www.cs.manchester.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.csc.liv.ac.uk",
+        "http://example.org/shapes/SWDFood/Authority_www.dai-labor.de",
+        "http://example.org/shapes/SWDFood/Authority_www.dbgroup.unimo.it",
+        "http://example.org/shapes/SWDFood/Authority_www.dcc.uchile.cl",
+        "http://example.org/shapes/SWDFood/Authority_www.debruijn.net",
+        "http://example.org/shapes/SWDFood/Authority_www.deri.at",
+        "http://example.org/shapes/SWDFood/Authority_www.governatori.net",
+        "http://example.org/shapes/SWDFood/Authority_www.grupoanalistas.com",
+        "http://example.org/shapes/SWDFood/Authority_www.heppnetz.de",
+        "http://example.org/shapes/SWDFood/Authority_www.intelligent.pe.kr",
+        "http://example.org/shapes/SWDFood/Authority_www.know-who.net",
+        "http://example.org/shapes/SWDFood/Authority_www.loa-cnr.it",
+        "http://example.org/shapes/SWDFood/Authority_www.mannlib.cornell.edu",
+        "http://example.org/shapes/SWDFood/Authority_www.meteck.org",
+        "http://example.org/shapes/SWDFood/Authority_www.ontoprise.de",
+        "http://example.org/shapes/SWDFood/Authority_www.ontotext.com",
+        "http://example.org/shapes/SWDFood/Authority_www.pascal-hitzler.de",
+        "http://example.org/shapes/SWDFood/Authority_www.polleres.net",
+        "http://example.org/shapes/SWDFood/Authority_www.raphaelvolz.de",
+        "http://example.org/shapes/SWDFood/Authority_www.saikatmukherjee.net",
+        "http://example.org/shapes/SWDFood/Authority_www.salzburgresearch.at",
+        "http://example.org/shapes/SWDFood/Authority_www.schaffert.eu",
+        "http://example.org/shapes/SWDFood/Authority_www.siegfried-handschuh.net",
+        "http://example.org/shapes/SWDFood/Authority_www.stefandecker.org",
+        "http://example.org/shapes/SWDFood/Authority_www.topquadrant.com",
+        "http://example.org/shapes/SWDFood/Authority_www.tudorgroza.org",
+        "http://example.org/shapes/SWDFood/Authority_www.uwekeller.net",
+        "http://example.org/shapes/SWDFood/Authority_www.vitvar.com",
+        "http://example.org/shapes/SWDFood/Authority_www.wsl.ch"
+      ]
+    },
+    {
+      "kept": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtend",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_dtstart"
+      ]
+    }
+  ],
+  "overlapping_entities": 0,
+  "iri_regexes": [
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority",
+      "stem": "file:///home/bryan-elliott-tam/Documents/phd/shape-federated/coding/benchmark/datasets/.tmp/SWDFood/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_ai-nlp.info.uniroma2.it",
+      "stem": "http://ai-nlp.info.uniroma2.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_apex.sjtu.edu.cn",
+      "stem": "http://apex.sjtu.edu.cn/apex_wiki/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_arep.med.harvard.edu",
+      "stem": "http://arep.med.harvard.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_bio-imaging.liacs.nl",
+      "stem": "http://bio-imaging.liacs.nl/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_bis.informatik.uni-leipzig.de",
+      "stem": "http://bis.informatik.uni-leipzig.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_captsolo.net",
+      "stem": "http://captsolo.net/info/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_cci.mit.edu",
+      "stem": "http://cci.mit.edu/klein/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_centria.di.fct.unl.pt",
+      "stem": "http://centria.di.fct.unl.pt/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_daks.ucdavis.edu",
+      "stem": "http://daks.ucdavis.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "stem": "http://data.semanticweb.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_dbis.informatik.uni-freiburg.de",
+      "stem": "http://dbis.informatik.uni-freiburg.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_dbpedia.org",
+      "stem": "http://dbpedia.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_delicias.dia.fi.upm.es",
+      "stem": "http://delicias.dia.fi.upm.es/~rgarcia/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_dis.um.es",
+      "stem": "http://dis.um.es/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_dit.unitn.it",
+      "stem": "http://dit.unitn.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_exmo.inrialpes.fr",
+      "stem": "http://exmo.inrialpes.fr/people/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_fastbat.googlepages.com",
+      "stem": "http://fastbat.googlepages.com/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_fon.fon.bg.ac.yu",
+      "stem": "http://fon.fon.bg.ac.yu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_gaia.isti.cnr.it",
+      "stem": "http://gaia.isti.cnr.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_hem.hj.se",
+      "stem": "http://hem.hj.se/~blev/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_home.medewerker.uva.nl",
+      "stem": "http://home.medewerker.uva.nl/m.roos1/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_homepages.cs.manchester.ac.uk",
+      "stem": "http://homepages.cs.manchester.ac.uk/~ocorcho/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_iis.fon.bg.ac.yu",
+      "stem": "http://iis.fon.bg.ac.yu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_ing.utalca.cl",
+      "stem": "http://ing.utalca.cl/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_inkeyes.blogspot.com",
+      "stem": "http://inkeyes.blogspot.com/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_keg.cs.tsinghua.edu.cn",
+      "stem": "http://keg.cs.tsinghua.edu.cn/persons/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_kmi.open.ac.uk",
+      "stem": "http://kmi.open.ac.uk/people/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_knoesis.org",
+      "stem": "http://knoesis.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_lacam.di.uniba.it_8000",
+      "stem": "http://lacam.di.uniba.it:8000/people/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_lat.inf.tu-dresden.de",
+      "stem": "http://lat.inf.tu-dresden.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_lia.deis.unibo.it",
+      "stem": "http://lia.deis.unibo.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_loqi01.eti.pg.gda.pl",
+      "stem": "http://loqi01.eti.pg.gda.pl/pracownicy/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_lsdis.cs.uga.edu",
+      "stem": "http://lsdis.cs.uga.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_lsirpeople.epfl.ch",
+      "stem": "http://lsirpeople.epfl.ch/aberer/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_members.deri.at",
+      "stem": "http://members.deri.at/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_nb.vse.cz",
+      "stem": "http://nb.vse.cz/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_odur.let.rug.nl",
+      "stem": "http://odur.let.rug.nl/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_oxygen.informatik.tu-cottbus.de",
+      "stem": "http://oxygen.informatik.tu-cottbus.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_page.mi.fu-berlin.de",
+      "stem": "http://page.mi.fu-berlin.de/~mochol/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_people.aifb.kit.edu",
+      "stem": "http://people.aifb.kit.edu/aha/2010/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_people.na.infn.it",
+      "stem": "http://people.na.infn.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_pms.ifi.lmu.de",
+      "stem": "http://pms.ifi.lmu.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_purl.org",
+      "stem": "http://purl.org/net/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_rakaposhi.eas.asu.edu",
+      "stem": "http://rakaposhi.eas.asu.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_research.securityresearch.at",
+      "stem": "http://research.securityresearch.at/team/edgar-weippl/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "stem": "http://sdow2008.semanticweb.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_see.deri.org",
+      "stem": "http://see.deri.org/mick/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sisinflab.poliba.it",
+      "stem": "http://sisinflab.poliba.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_staff.science.uva.nl",
+      "stem": "http://staff.science.uva.nl/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sw.deri.org",
+      "stem": "http://sw.deri.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "stem": "http://swrc.ontoware.org/ontology#",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sws.deri.ie",
+      "stem": "http://sws.deri.ie/members/matt/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_tomheath.com",
+      "stem": "http://tomheath.com/id/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_user.informatik.uni-goettingen.de",
+      "stem": "http://user.informatik.uni-goettingen.de/~may/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_webdiis.unizar.es",
+      "stem": "http://webdiis.unizar.es/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www-kasm.nii.ac.jp",
+      "stem": "http://www-kasm.nii.ac.jp/~takeda/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www-lsr.imag.fr",
+      "stem": "http://www-lsr.imag.fr/Les.Personnes/Marie-Christine.Rousset/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www-sop.inria.fr",
+      "stem": "http://www-sop.inria.fr/acacia/personnel/Fabien.Gandon/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.L3S.de",
+      "stem": "http://www.L3S.de/~olmedilla/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.aifb.uni-karlsruhe.de",
+      "stem": "http://www.aifb.uni-karlsruhe.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.concordia.ca",
+      "stem": "http://www.cs.concordia.ca/~rilling/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.iastate.edu",
+      "stem": "http://www.cs.iastate.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.man.ac.uk",
+      "stem": "http://www.cs.man.ac.uk/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.sunysb.edu",
+      "stem": "http://www.cs.sunysb.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.toronto.edu",
+      "stem": "http://www.cs.toronto.edu/~jm/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.uga.edu",
+      "stem": "http://www.cs.uga.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.uic.edu",
+      "stem": "http://www.cs.uic.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.unb.ca",
+      "stem": "http://www.cs.unb.ca/~boley/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.vu.nl",
+      "stem": "http://www.cs.vu.nl/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.wayne.edu",
+      "stem": "http://www.cs.wayne.edu/~artem/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cs.wright.edu",
+      "stem": "http://www.cs.wright.edu/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.csc.ncsu.edu",
+      "stem": "http://www.csc.ncsu.edu/faculty/mpsingh/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.csd.abdn.ac.uk",
+      "stem": "http://www.csd.abdn.ac.uk/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cse.concordia.ca",
+      "stem": "http://www.cse.concordia.ca/~haarslev/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cse.lehigh.edu",
+      "stem": "http://www.cse.lehigh.edu/~heflin/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cse.unsw.edu.au",
+      "stem": "http://www.cse.unsw.edu.au/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.cwi.nl",
+      "stem": "http://www.cwi.nl/~troncy/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.dbis.informatik.hu-berlin.de",
+      "stem": "http://www.dbis.informatik.hu-berlin.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.dcs.shef.ac.uk",
+      "stem": "http://www.dcs.shef.ac.uk/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.dfki.de",
+      "stem": "http://www.dfki.de/~klusch/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.di.uevora.pt",
+      "stem": "http://www.di.uevora.pt/~spa/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.di.unito.it",
+      "stem": "http://www.di.unito.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.di.uoa.gr",
+      "stem": "http://www.di.uoa.gr/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.dic.dinfo.uqam.ca",
+      "stem": "http://www.dic.dinfo.uqam.ca/author/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.dis.uniroma1.it",
+      "stem": "http://www.dis.uniroma1.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ece.neu.edu",
+      "stem": "http://www.ece.neu.edu/groups/scs/kokar/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ecs.soton.ac.uk",
+      "stem": "http://www.ecs.soton.ac.uk/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ee.surrey.ac.uk",
+      "stem": "http://www.ee.surrey.ac.uk/Personal/A.Zhdanova/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.elet.polimi.it",
+      "stem": "http://www.elet.polimi.it/upload/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.eswc2006.org",
+      "stem": "http://www.eswc2006.org/topics/#",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.eswc2007.org",
+      "stem": "http://www.eswc2007.org/pdf/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.eyaloren.org",
+      "stem": "http://www.eyaloren.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.fao.org",
+      "stem": "http://www.fao.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.fensel.com",
+      "stem": "http://www.fensel.com/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.few.vu.nl",
+      "stem": "http://www.few.vu.nl/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.fh-kufstein.ac.at",
+      "stem": "http://www.fh-kufstein.ac.at/wi/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.francetelecom.com",
+      "stem": "http://www.francetelecom.com/en/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.fzi.de",
+      "stem": "http://www.fzi.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.his.se",
+      "stem": "http://www.his.se/templates/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.hpi-web.de",
+      "stem": "http://www.hpi-web.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.icmc.usp.br",
+      "stem": "http://www.icmc.usp.br/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ics.forth.gr",
+      "stem": "http://www.ics.forth.gr/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ics.mq.edu.au",
+      "stem": "http://www.ics.mq.edu.au/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ida.liu.se",
+      "stem": "http://www.ida.liu.se/~janma/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ifi.unizh.ch",
+      "stem": "http://www.ifi.unizh.ch/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.inesc-id.pt",
+      "stem": "http://www.inesc-id.pt/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.inf.unibz.it",
+      "stem": "http://www.inf.unibz.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.informatik.uni-leipzig.de",
+      "stem": "http://www.informatik.uni-leipzig.de/~auer/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ing.unife.it",
+      "stem": "http://www.ing.unife.it/docenti/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ipd.uka.de",
+      "stem": "http://www.ipd.uka.de/~witte/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ipipan.waw.pl",
+      "stem": "http://www.ipipan.waw.pl/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.is.informatik.uni-kiel.de",
+      "stem": "http://www.is.informatik.uni-kiel.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.it.uc3m.es",
+      "stem": "http://www.it.uc3m.es/berto/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.itee.uq.edu.au",
+      "stem": "http://www.itee.uq.edu.au/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.kbs.uni-hannover.de",
+      "stem": "http://www.kbs.uni-hannover.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.kde.cs.uni-kassel.de",
+      "stem": "http://www.kde.cs.uni-kassel.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.kr.tuwien.ac.at",
+      "stem": "http://www.kr.tuwien.ac.at/staff/eiter/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ksl.stanford.edu",
+      "stem": "http://www.ksl.stanford.edu/people/dlm/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.l3s.de",
+      "stem": "http://www.l3s.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.lassila.org",
+      "stem": "http://www.lassila.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.leforem.be",
+      "stem": "http://www.leforem.be/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.leibnizcenter.org",
+      "stem": "http://www.leibnizcenter.org/users/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.lia.deis.unibo.it",
+      "stem": "http://www.lia.deis.unibo.it/~fc/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.manfredhauswirth.org",
+      "stem": "http://www.manfredhauswirth.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.mat.unical.it",
+      "stem": "http://www.mat.unical.it/~leone/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.med.univ-rennes1.fr",
+      "stem": "http://www.med.univ-rennes1.fr/~cgolb/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.michael-sintek.de",
+      "stem": "http://www.michael-sintek.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.miv.t.u-tokyo.ac.jp",
+      "stem": "http://www.miv.t.u-tokyo.ac.jp/ishizuka/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.mpi.nl",
+      "stem": "http://www.mpi.nl/Members/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.oeg-upm.net",
+      "stem": "http://www.oeg-upm.net/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ordnancesurvey.co.uk",
+      "stem": "http://www.ordnancesurvey.co.uk/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.partners.org",
+      "stem": "http://www.partners.org/cird/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.ricardoamador.com",
+      "stem": "http://www.ricardoamador.com/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.scs.carleton.ca",
+      "stem": "http://www.scs.carleton.ca/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.seco.tkk.fi",
+      "stem": "http://www.seco.tkk.fi/u/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.sfu.ca",
+      "stem": "http://www.sfu.ca/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.stanford.edu",
+      "stem": "http://www.stanford.edu/~natalya/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.starlab.vub.ac.be",
+      "stem": "http://www.starlab.vub.ac.be/staff/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.sts.tu-harburg.de",
+      "stem": "http://www.sts.tu-harburg.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.txt.it",
+      "stem": "http://www.txt.it/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.uni-koblenz.de",
+      "stem": "http://www.uni-koblenz.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_www.york-sure.de",
+      "stem": "http://www.york-sure.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_wwwis.win.tue.nl",
+      "stem": "http://wwwis.win.tue.nl/~jbroekst/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_wwwtcs.inf.tu-dresden.de",
+      "stem": "http://wwwtcs.inf.tu-dresden.de/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_ymatsuo.com",
+      "stem": "http://ymatsuo.com/",
+      "broad": true
+    }
+  ],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#affiliation"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#completeGraph"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasLocation"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasLogo"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasProgramme"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRelatedArtefact"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRole"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasTopic"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#heldBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#holdsRole"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#isProvidedBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://purl.org/ontology/bibo/authorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://swrc.ontoware.org/ontology#editor"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://swrc.ontoware.org/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtend"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/topic"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/workplaceHomepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_people.aifb.kit.edu",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_people.aifb.kit.edu",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#meta"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#alternate"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#icon"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_sdow2008.semanticweb.org",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#stylesheet"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_10"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_11"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_12"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_13"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_9"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_based_near",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_10"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_11"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_9"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_hasRole",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#heldBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Authority_data.semanticweb.org_holdsRole",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#isRoleAt"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    }
+  ]
+}

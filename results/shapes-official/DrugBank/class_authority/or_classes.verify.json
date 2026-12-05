@@ -1,0 +1,227 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_Property",
+      "focus_nodes": 117,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_Class",
+      "focus_nodes": 6,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_drug_interactions",
+      "focus_nodes": 10096,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionDrug1 @http://example.org/shapes/DrugBank/Class_drugs": 0,
+        "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionDrug2 @http://example.org/shapes/DrugBank/Class_drugs": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_drugs",
+      "focus_nodes": 4772,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/enzyme @http://example.org/shapes/DrugBank/Class_enzymes": 0,
+        "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/target @http://example.org/shapes/DrugBank/Class_targets": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_enzymes",
+      "focus_nodes": 53,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_references",
+      "focus_nodes": 96,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_targets",
+      "focus_nodes": 4553,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [
+    {
+      "kept": "http://example.org/shapes/DrugBank/Class_drugs",
+      "merged": [
+        "http://example.org/shapes/DrugBank/Class_Offer"
+      ]
+    }
+  ],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_Class",
+      "predicate": "http://www.w3.org/2002/07/owl#equivalentClass"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_Property",
+      "predicate": "http://www.w3.org/2002/07/owl#equivalentProperty"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/brandedDrug"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/casRegistryNumber"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chebiId"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/contraindicationInsert"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/dosageForm"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugCategory"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugType"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionInsert"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggDrugId"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/possibleDiseaseTarget"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/rxlistLink"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotId"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotPage"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_drugs",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_enzymes",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotId"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_enzymes",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotPage"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_references",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_references",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/bio2rdfSymbol"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugReference"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdGenePage"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genbankIdProteinPage"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/generalReference"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hgncId"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/hgncIdPage"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbId"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pdbIdPage"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pfamDomainFunction"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/pfamDomainFunctionPage"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotId"
+    },
+    {
+      "shape": "http://example.org/shapes/DrugBank/Class_targets",
+      "predicate": "http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/swissprotPage"
+    }
+  ]
+}

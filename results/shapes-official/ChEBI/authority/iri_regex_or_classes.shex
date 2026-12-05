@@ -1,0 +1,35 @@
+PREFIX : <http://example.org/shapes/ChEBI/>
+
+:Authority_bio2rdf.org  [<http://bio2rdf.org/chebi:>~]  AND
+{
+   <http://bio2rdf.org/ns/chebi#Status>  IRI  ;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://bio2rdf.org/ns/chebi#Compound>]  ;
+   <http://www.w3.org/2000/01/rdf-schema#label>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://bio2rdf.org/ns/bio2rdf#image>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/bio2rdf#url>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/chebi#xSource>  IRI  *;
+   <http://purl.org/dc/elements/1.1/identifier>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://purl.org/dc/elements/1.1/modified>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://purl.org/dc/elements/1.1/title>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/chebi#is_a>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/bio2rdf#formula>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/bio2rdf#xRef>  IRI  *;
+   <http://www.w3.org/2000/01/rdf-schema#seeAlso>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#xReferencedBy>  IRI  *;
+   <http://bio2rdf.org/ns/bio2rdf#synonym>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/chebi#iupacName>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/bio2rdf#smiles>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/bio2rdf#inchi>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/chebi#has_functional_parent>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#has_role>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#is_conjugate_acid_of>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#is_conjugate_base_of>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#is_enantiomer_of>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#is_substituent_group_from>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#has_part>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#has_parent_hydride>  @:Authority_bio2rdf.org  *;
+   <http://bio2rdf.org/ns/chebi#is_tautomer_of>  @:Authority_bio2rdf.org  *;
+   <http://www.w3.org/2000/01/rdf-schema#comment>  <http://www.w3.org/2001/XMLSchema#string>  *
+}  
+
+

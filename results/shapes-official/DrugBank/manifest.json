@@ -1,0 +1,72 @@
+{
+  "dataset": "DrugBank",
+  "endpoint": "http://localhost:3002/sparql",
+  "shexer": "2.7.3.1",
+  "pyrudof": "0.3.39",
+  "runs": [
+    {
+      "family": "authority",
+      "profile": "baseline",
+      "targets": 2,
+      "exact": true,
+      "generation_seconds": 147.13,
+      "verification_seconds": 634.25
+    },
+    {
+      "family": "authority",
+      "profile": "iri_regex",
+      "targets": 3,
+      "exact": true,
+      "generation_seconds": 149.776,
+      "verification_seconds": 677.826
+    },
+    {
+      "family": "authority",
+      "profile": "or_classes",
+      "targets": 2,
+      "exact": true,
+      "generation_seconds": 148.976,
+      "verification_seconds": 681.64
+    },
+    {
+      "family": "authority",
+      "profile": "iri_regex_or_classes",
+      "targets": 3,
+      "exact": true,
+      "generation_seconds": 149.924,
+      "verification_seconds": 699.226
+    },
+    {
+      "family": "class_authority",
+      "profile": "baseline",
+      "targets": 7,
+      "exact": true,
+      "generation_seconds": 147.107,
+      "verification_seconds": 434.636
+    },
+    {
+      "family": "class_authority",
+      "profile": "iri_regex",
+      "targets": 7,
+      "exact": true,
+      "generation_seconds": 147.365,
+      "verification_seconds": 441.308
+    },
+    {
+      "family": "class_authority",
+      "profile": "or_classes",
+      "targets": 7,
+      "exact": true,
+      "generation_seconds": 146.518,
+      "verification_seconds": 436.807
+    },
+    {
+      "family": "class_authority",
+      "profile": "iri_regex_or_classes",
+      "targets": 7,
+      "exact": true,
+      "generation_seconds": 147.24,
+      "verification_seconds": 427.706
+    }
+  ]
+}

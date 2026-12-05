@@ -1,0 +1,221 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LMDB/Class_actor",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/actor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_cinematographer",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/cinematographer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_content_rating",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/content_rating> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_content_rating_system",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/content_rating_system> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_country",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/country> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_director",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/director> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_dubbing_performance",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/dubbing_performance> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_editor",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/editor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_art_director",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_art_director> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_awards_ceremony",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_awards_ceremony> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_casting_director",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_casting_director> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_character",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_character> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_collection",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_collection> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_company",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_company> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_costume_designer",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_costume_designer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_crew_gig",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_crew_gig> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_crewmember",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_crewmember> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_critic",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_critic> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_cut",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_cut> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_distribution_medium",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_distribution_medium> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_distributor",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_distributor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_featured_song",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_featured_song> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_festival",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_festival> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_festival_event",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_festival_event> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_festival_focus",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_festival_focus> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_festival_sponsor",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_festival_sponsor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_film_company_relationship",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_film_company_relationship> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_film_distributor_relationship",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_format",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_format> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_genre",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_genre> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_job",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_job> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_location",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_location> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_production_designer",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_production_designer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_regional_release_date",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_regional_release_date> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_screening_venue",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_screening_venue> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_series",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_series> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_set_designer",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_set_designer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_story_contributor",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_story_contributor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_subject",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_subject> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_film_theorist",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/film_theorist> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_music_contributor",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/music_contributor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_performance",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/performance> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_personal_film_appearance",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/personal_film_appearance> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_personal_film_appearance_type",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/personal_film_appearance_type> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_producer",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/producer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_production_company",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/production_company> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_special_film_performance_type",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/special_film_performance_type> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_writer",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/movie/writer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_interlink",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/oddlinker/interlink> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_linkage_run",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.linkedmdb.org/resource/oddlinker/linkage_run> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_Agent",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Agent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Class_Person",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Person> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) MINUS { ?s a ?c FILTER(isIRI(?c)) } } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.linkedmdb.org\") }"
+    }
+  ]
+}

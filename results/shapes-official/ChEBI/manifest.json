@@ -1,0 +1,72 @@
+{
+  "dataset": "ChEBI",
+  "endpoint": "http://localhost:3002/sparql",
+  "shexer": "2.7.3.1",
+  "pyrudof": "0.3.39",
+  "runs": [
+    {
+      "family": "authority",
+      "profile": "baseline",
+      "targets": 1,
+      "exact": true,
+      "generation_seconds": 481.655,
+      "verification_seconds": 1020.263
+    },
+    {
+      "family": "authority",
+      "profile": "iri_regex",
+      "targets": 1,
+      "exact": true,
+      "generation_seconds": 495.958,
+      "verification_seconds": 1030.112
+    },
+    {
+      "family": "authority",
+      "profile": "or_classes",
+      "targets": 1,
+      "exact": true,
+      "generation_seconds": 496.694,
+      "verification_seconds": 1028.87
+    },
+    {
+      "family": "authority",
+      "profile": "iri_regex_or_classes",
+      "targets": 1,
+      "exact": true,
+      "generation_seconds": 496.451,
+      "verification_seconds": 1046.696
+    },
+    {
+      "family": "class_authority",
+      "profile": "baseline",
+      "targets": 1,
+      "exact": true,
+      "generation_seconds": 490.929,
+      "verification_seconds": 939.693
+    },
+    {
+      "family": "class_authority",
+      "profile": "iri_regex",
+      "targets": 1,
+      "exact": true,
+      "generation_seconds": 491.447,
+      "verification_seconds": 955.451
+    },
+    {
+      "family": "class_authority",
+      "profile": "or_classes",
+      "targets": 1,
+      "exact": true,
+      "generation_seconds": 492.633,
+      "verification_seconds": 937.904
+    },
+    {
+      "family": "class_authority",
+      "profile": "iri_regex_or_classes",
+      "targets": 1,
+      "exact": true,
+      "generation_seconds": 492.139,
+      "verification_seconds": 957.31
+    }
+  ]
+}

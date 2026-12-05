@@ -1,0 +1,21 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/KEGG/Class_Compound",
+      "selector": "SELECT ?s WHERE { ?s a <http://bio2rdf.org/ns/kegg#Compound> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/KEGG/Class_Drug",
+      "selector": "SELECT ?s WHERE { ?s a <http://bio2rdf.org/ns/kegg#Drug> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/KEGG/Class_Enzyme",
+      "selector": "SELECT ?s WHERE { ?s a <http://bio2rdf.org/ns/kegg#Enzyme> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/KEGG/Class_Reaction",
+      "selector": "SELECT ?s WHERE { ?s a <http://bio2rdf.org/ns/kegg#Reaction> FILTER(isIRI(?s)) }"
+    }
+  ]
+}

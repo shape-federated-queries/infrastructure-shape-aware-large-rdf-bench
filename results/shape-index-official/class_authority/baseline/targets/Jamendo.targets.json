@@ -1,0 +1,53 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_ED2K",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/ontology/mo/ED2K> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Lyrics",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/ontology/mo/Lyrics> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_MusicArtist",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/ontology/mo/MusicArtist> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Playlist",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/ontology/mo/Playlist> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Record",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/ontology/mo/Record> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Signal",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/ontology/mo/Signal> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Torrent",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/ontology/mo/Torrent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Track",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/ontology/mo/Track> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Tag",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.holygoat.co.uk/owl/redwood/0.1/tags/Tag> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Interval",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2006/time#Interval> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Document",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Document> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) MINUS { ?s a ?c FILTER(isIRI(?c)) } } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dbtune.org\") }"
+    }
+  ]
+}

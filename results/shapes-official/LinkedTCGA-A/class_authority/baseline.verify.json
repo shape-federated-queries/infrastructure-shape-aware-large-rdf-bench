@@ -1,0 +1,475 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_aliquot",
+      "focus_nodes": 16305,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_aliquot_barcode @http://example.org/shapes/LinkedTCGA-A/Class_aliquot": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_protocol": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_analyte",
+      "focus_nodes": 7740,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_protocol": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf",
+      "focus_nodes": 1457,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_aliquot_barcode @http://example.org/shapes/LinkedTCGA-A/Class_aliquot": 0,
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_follow_up": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_radiation": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_sample": 0,
+        "http://tcga.deri.ie/schema/bcr_shipment_barcode @http://example.org/shapes/LinkedTCGA-A/Class_shipment": 0,
+        "http://tcga.deri.ie/schema/bcr_slide_barcode @http://example.org/shapes/LinkedTCGA-A/Class_slide": 0
+      },
+      "endpoint_requests": 10,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "focus_nodes": 1115,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_aliquot_barcode @http://example.org/shapes/LinkedTCGA-A/Class_aliquot": 0,
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_follow_up": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_radiation": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_sample": 0,
+        "http://tcga.deri.ie/schema/bcr_shipment_barcode @http://example.org/shapes/LinkedTCGA-A/Class_shipment": 0,
+        "http://tcga.deri.ie/schema/bcr_slide_barcode @http://example.org/shapes/LinkedTCGA-A/Class_slide": 0
+      },
+      "endpoint_requests": 10,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_nte",
+      "focus_nodes": 227,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_aliquot_barcode @http://example.org/shapes/LinkedTCGA-A/Class_aliquot": 0,
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_follow_up": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_radiation": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_sample": 0,
+        "http://tcga.deri.ie/schema/bcr_shipment_barcode @http://example.org/shapes/LinkedTCGA-A/Class_shipment": 0,
+        "http://tcga.deri.ie/schema/bcr_slide_barcode @http://example.org/shapes/LinkedTCGA-A/Class_slide": 0
+      },
+      "endpoint_requests": 10,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf",
+      "focus_nodes": 31,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_aliquot_barcode @http://example.org/shapes/LinkedTCGA-A/Class_aliquot": 0,
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_follow_up": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_radiation": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_protocol": 0,
+        "http://tcga.deri.ie/schema/bcr_shipment_barcode @http://example.org/shapes/LinkedTCGA-A/Class_shipment": 0,
+        "http://tcga.deri.ie/schema/bcr_slide_barcode @http://example.org/shapes/LinkedTCGA-A/Class_slide": 0
+      },
+      "endpoint_requests": 10,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_copy_number_result",
+      "focus_nodes": 9636,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_drug",
+      "focus_nodes": 664,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0
+      },
+      "endpoint_requests": 5,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_expression_gene_lookup",
+      "focus_nodes": 20531,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_expression_gene_result",
+      "focus_nodes": 5319609,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_expression_protein_result",
+      "focus_nodes": 26109,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_follow_up",
+      "focus_nodes": 542,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_follow_up": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0
+      },
+      "endpoint_requests": 5,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_miRNA_result",
+      "focus_nodes": 141109,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_normal_control",
+      "focus_nodes": 1417,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_aliquot_barcode @http://example.org/shapes/LinkedTCGA-A/Class_aliquot": 0,
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_follow_up": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_radiation": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_sample": 0,
+        "http://tcga.deri.ie/schema/bcr_shipment_barcode @http://example.org/shapes/LinkedTCGA-A/Class_shipment": 0,
+        "http://tcga.deri.ie/schema/bcr_slide_barcode @http://example.org/shapes/LinkedTCGA-A/Class_slide": 0
+      },
+      "endpoint_requests": 10,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_portion",
+      "focus_nodes": 3009,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_portion_barcode @http://example.org/shapes/LinkedTCGA-A/Class_portion": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_protocol": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_protocol",
+      "focus_nodes": 3004,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_protocol": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_radiation",
+      "focus_nodes": 310,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_radiation": 0
+      },
+      "endpoint_requests": 5,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_sample",
+      "focus_nodes": 3005,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_sample": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_shipment",
+      "focus_nodes": 661,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_sample": 0,
+        "http://tcga.deri.ie/schema/shipment_portion_bcr_aliquot_barcode @http://example.org/shapes/LinkedTCGA-A/Class_shipment": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_slide",
+      "focus_nodes": 2285,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_protocol": 0,
+        "http://tcga.deri.ie/schema/bcr_slide_barcode @http://example.org/shapes/LinkedTCGA-A/Class_slide": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_snp_result",
+      "focus_nodes": 228231,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Class_tumor_sample",
+      "focus_nodes": 1424,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_aliquot_barcode @http://example.org/shapes/LinkedTCGA-A/Class_aliquot": 0,
+        "http://tcga.deri.ie/schema/bcr_analyte_barcode @http://example.org/shapes/LinkedTCGA-A/Class_analyte": 0,
+        "http://tcga.deri.ie/schema/bcr_drug_barcode @http://example.org/shapes/LinkedTCGA-A/Class_drug": 0,
+        "http://tcga.deri.ie/schema/bcr_followup_barcode @http://example.org/shapes/LinkedTCGA-A/Class_follow_up": 0,
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_radiation_barcode @http://example.org/shapes/LinkedTCGA-A/Class_radiation": 0,
+        "http://tcga.deri.ie/schema/bcr_sample_barcode @http://example.org/shapes/LinkedTCGA-A/Class_sample": 0,
+        "http://tcga.deri.ie/schema/bcr_shipment_barcode @http://example.org/shapes/LinkedTCGA-A/Class_shipment": 0,
+        "http://tcga.deri.ie/schema/bcr_slide_barcode @http://example.org/shapes/LinkedTCGA-A/Class_slide": 0
+      },
+      "endpoint_requests": 10,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-A/Authority_tcga.deri.ie",
+      "focus_nodes": 1760,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf": 0,
+        "http://tcga.deri.ie/schema/bcr_portion_barcode @http://example.org/shapes/LinkedTCGA-A/Class_portion": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [
+    {
+      "kept": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "merged": [
+        "http://example.org/shapes/LinkedTCGA-A/Class_patient"
+      ]
+    }
+  ],
+  "overlapping_entities": 4436,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_aliquot",
+      "predicate": "http://tcga.deri.ie/schema/biospecimen_barcode_bottom"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf",
+      "predicate": "http://dbpedia.org/ontology/country"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf",
+      "predicate": "http://dbpedia.org/ontology/ethnicity"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf",
+      "predicate": "http://dbpedia.org/ontology/race"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf",
+      "predicate": "http://tcga.deri.ie/schema/bcr_omf_barcode"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf",
+      "predicate": "http://tcga.deri.ie/schema/disease_acronym"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_biospecimen_cqcf",
+      "predicate": "http://tcga.deri.ie/schema/result"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "predicate": "http://dbpedia.org/ontology/country"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "predicate": "http://dbpedia.org/ontology/ethnicity"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "predicate": "http://dbpedia.org/ontology/race"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "predicate": "http://tcga.deri.ie/schema/bcr_omf_barcode"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "predicate": "http://tcga.deri.ie/schema/disease_acronym"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_cqcf",
+      "predicate": "http://tcga.deri.ie/schema/result"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_nte",
+      "predicate": "http://dbpedia.org/ontology/country"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_nte",
+      "predicate": "http://dbpedia.org/ontology/ethnicity"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_nte",
+      "predicate": "http://dbpedia.org/ontology/race"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_nte",
+      "predicate": "http://tcga.deri.ie/schema/bcr_omf_barcode"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_nte",
+      "predicate": "http://tcga.deri.ie/schema/disease_acronym"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_nte",
+      "predicate": "http://tcga.deri.ie/schema/result"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf",
+      "predicate": "http://dbpedia.org/ontology/country"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf",
+      "predicate": "http://dbpedia.org/ontology/ethnicity"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf",
+      "predicate": "http://dbpedia.org/ontology/race"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf",
+      "predicate": "http://tcga.deri.ie/schema/bcr_omf_barcode"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf",
+      "predicate": "http://tcga.deri.ie/schema/disease_acronym"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_clinical_omf",
+      "predicate": "http://tcga.deri.ie/schema/result"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_normal_control",
+      "predicate": "http://dbpedia.org/ontology/country"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_normal_control",
+      "predicate": "http://dbpedia.org/ontology/ethnicity"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_normal_control",
+      "predicate": "http://dbpedia.org/ontology/race"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_normal_control",
+      "predicate": "http://tcga.deri.ie/schema/bcr_omf_barcode"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_normal_control",
+      "predicate": "http://tcga.deri.ie/schema/disease_acronym"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_normal_control",
+      "predicate": "http://tcga.deri.ie/schema/result"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_tumor_sample",
+      "predicate": "http://dbpedia.org/ontology/country"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_tumor_sample",
+      "predicate": "http://dbpedia.org/ontology/ethnicity"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_tumor_sample",
+      "predicate": "http://dbpedia.org/ontology/race"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_tumor_sample",
+      "predicate": "http://tcga.deri.ie/schema/bcr_omf_barcode"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_tumor_sample",
+      "predicate": "http://tcga.deri.ie/schema/disease_acronym"
+    },
+    {
+      "shape": "http://example.org/shapes/LinkedTCGA-A/Class_tumor_sample",
+      "predicate": "http://tcga.deri.ie/schema/result"
+    }
+  ]
+}

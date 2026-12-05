@@ -1,0 +1,119 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/KEGG/Class_Compound",
+      "focus_nodes": 14071,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/KEGG/Class_Drug",
+      "focus_nodes": 8117,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/KEGG/Class_Enzyme",
+      "focus_nodes": 4245,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://bio2rdf.org/ns/kegg#xCofactor @http://example.org/shapes/KEGG/Class_Compound": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/KEGG/Class_Reaction",
+      "focus_nodes": 7827,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/2002/07/owl#sameAs @http://example.org/shapes/KEGG/Class_Reaction": 0
+      },
+      "endpoint_requests": 2
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Compound",
+      "stem": "http://bio2rdf.org/cpd:",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Drug",
+      "stem": "http://bio2rdf.org/dr:",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Enzyme",
+      "stem": "http://bio2rdf.org/ec:",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Reaction",
+      "stem": "http://bio2rdf.org/rn:",
+      "broad": false
+    }
+  ],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Compound",
+      "predicate": "http://bio2rdf.org/ns/bio2rdf#xRef"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Compound",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Drug",
+      "predicate": "http://bio2rdf.org/ns/bio2rdf#xRef"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Drug",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Enzyme",
+      "predicate": "http://bio2rdf.org/ns/bio2rdf#isA"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Enzyme",
+      "predicate": "http://bio2rdf.org/ns/kegg#xGene"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Enzyme",
+      "predicate": "http://bio2rdf.org/ns/kegg#xProduct"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Enzyme",
+      "predicate": "http://bio2rdf.org/ns/kegg#xSubstrate"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Reaction",
+      "predicate": "http://bio2rdf.org/ns/kegg#xEnzyme"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Reaction",
+      "predicate": "http://bio2rdf.org/ns/kegg#xPathway"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Reaction",
+      "predicate": "http://bio2rdf.org/ns/kegg#xProduct"
+    },
+    {
+      "shape": "http://example.org/shapes/KEGG/Class_Reaction",
+      "predicate": "http://bio2rdf.org/ns/kegg#xSubstrate"
+    }
+  ]
+}

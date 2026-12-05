@@ -1,0 +1,204 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "focus_nodes": 1421453,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://bio2rdf.org/dataset_vocabulary:has_predicate_literal_count @http://example.org/shapes/Affymetrix/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/dataset_vocabulary:has_predicate_object_count @http://example.org/shapes/Affymetrix/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/dataset_vocabulary:has_predicate_unique_subject_unique_literal_count @http://example.org/shapes/Affymetrix/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/dataset_vocabulary:has_predicate_unique_subject_unique_object_count @http://example.org/shapes/Affymetrix/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/dataset_vocabulary:has_type_count @http://example.org/shapes/Affymetrix/Authority_bio2rdf.org": 0,
+        "http://bio2rdf.org/dataset_vocabulary:has_type_relation_type_count @http://example.org/shapes/Affymetrix/Authority_bio2rdf.org": 0,
+        "http://rdfs.org/ns/void#inDataset @http://example.org/shapes/Affymetrix/Authority_bio2rdf.org": 0,
+        "http://www.w3.org/ns/prov#wasDerivedFrom @http://example.org/shapes/Affymetrix/Authority_bio2rdf.org": 0
+      },
+      "endpoint_requests": 9,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Affymetrix/Authority_bio2rdf_dataset_3Abio2rdf-affymetrix-20121004",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 0,
+      "reused_validation": true
+    },
+    {
+      "label": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+      "focus_nodes": 309,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://vocab.sindice.net/analytics#source @http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net": 0,
+        "http://vocab.sindice.net/analytics#type @http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "stem": "http://bio2rdf.org/",
+      "broad": true
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+      "stem": "http://vocab.sindice.net/analytics#",
+      "broad": false
+    }
+  ],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:function"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:genechip-array"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:location"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:process"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:transcript-assignment"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-agi"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-ec"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-ensembl"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-flybase"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-geneid"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-interpro"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-mgi"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-omim"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-refseq"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-rgd"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-sgd"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-symbol"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-unigene"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-uniprot"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/affymetrix_vocabulary:x-wormbase"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/dataset_vocabulary:has_object_type"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/dataset_vocabulary:has_predicate"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/dataset_vocabulary:has_subject_type"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/dataset_vocabulary:has_type"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://bio2rdf.org/dataset_vocabulary:has_url"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://purl.org/dc/terms/publisher"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://rdfs.org/ns/void#dataDump"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://rdfs.org/ns/void#sparqlEndpoint"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_bio2rdf.org",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+      "predicate": "http://vocab.sindice.net/analytics#label"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+      "predicate": "http://vocab.sindice.net/analytics#publishedIn"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+      "predicate": "http://vocab.sindice.net/analytics#target"
+    },
+    {
+      "shape": "http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net",
+      "predicate": "http://vocab.sindice.net/domain_uri"
+    }
+  ]
+}

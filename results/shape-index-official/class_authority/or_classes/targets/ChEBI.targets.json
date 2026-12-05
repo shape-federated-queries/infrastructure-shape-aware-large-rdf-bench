@@ -1,0 +1,9 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/ChEBI/Class_Compound",
+      "selector": "SELECT ?s WHERE { ?s a <http://bio2rdf.org/ns/chebi#Compound> FILTER(isIRI(?s)) }"
+    }
+  ]
+}

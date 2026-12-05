@@ -1,0 +1,137 @@
+<http://example.org/shapes/Affymetrix/Class_affymetrix_vocabulary_Probeset>  [
+        <http://bio2rdf.org/affymetrix:>~
+    ] AND {
+        <http://bio2rdf.org/affymetrix_vocabulary:alignments> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:annotation-date> <http://www.w3.org/2001/XMLSchema#string> +;
+        <http://bio2rdf.org/affymetrix_vocabulary:annotation-description> <http://www.w3.org/2001/XMLSchema#string> +;
+        <http://bio2rdf.org/affymetrix_vocabulary:annotation-notes> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:chromosomal-location> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:function> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:gene-title> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:genechip-array> IRI +;
+        <http://bio2rdf.org/affymetrix_vocabulary:genome-version> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:location> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:pathway> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:probe-set-id> <http://www.w3.org/2001/XMLSchema#string>;
+        <http://bio2rdf.org/affymetrix_vocabulary:process> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:qtl> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:representative-public-id> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:sequence-source> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:sequence-type> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:species-scientific-name> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:target-description> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:trans-membrane> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:transcript> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:transcript-assignment> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:unigene-cluster-type> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-agi> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-ec> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-ensembl> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-flybase> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-geneid> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-interpro> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-mgi> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-omim> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-refseq> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-rgd> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-sgd> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-symbol> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-unigene> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-uniprot> IRI *;
+        <http://bio2rdf.org/affymetrix_vocabulary:x-wormbase> IRI *;
+        <http://rdfs.org/ns/void#inDataset> @<http://example.org/shapes/Affymetrix/Class_Dataset>;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://bio2rdf.org/affymetrix_vocabulary:Probeset>
+        ];
+        <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/2001/XMLSchema#string> +
+    }
+<http://example.org/shapes/Affymetrix/Class_dataset_vocabulary_Endpoint>  [
+        <http://bio2rdf.org/dataset_resource:>~
+    ] AND {
+        <http://bio2rdf.org/dataset_vocabulary:has_predicate_literal_count> @<http://example.org/shapes/Affymetrix/Authority_bio2rdf.org> +;
+        <http://bio2rdf.org/dataset_vocabulary:has_predicate_object_count> @<http://example.org/shapes/Affymetrix/Authority_bio2rdf.org> +;
+        <http://bio2rdf.org/dataset_vocabulary:has_predicate_unique_subject_unique_literal_count> @<http://example.org/shapes/Affymetrix/Authority_bio2rdf.org> +;
+        <http://bio2rdf.org/dataset_vocabulary:has_predicate_unique_subject_unique_object_count> @<http://example.org/shapes/Affymetrix/Authority_bio2rdf.org> +;
+        <http://bio2rdf.org/dataset_vocabulary:has_triple_count> <http://www.w3.org/2001/XMLSchema#string>;
+        <http://bio2rdf.org/dataset_vocabulary:has_type_count> @<http://example.org/shapes/Affymetrix/Authority_bio2rdf.org> +;
+        <http://bio2rdf.org/dataset_vocabulary:has_type_relation_type_count> @<http://example.org/shapes/Affymetrix/Authority_bio2rdf.org> +;
+        <http://bio2rdf.org/dataset_vocabulary:has_unique_object_count> <http://www.w3.org/2001/XMLSchema#string>;
+        <http://bio2rdf.org/dataset_vocabulary:has_unique_predicate_count> <http://www.w3.org/2001/XMLSchema#string>;
+        <http://bio2rdf.org/dataset_vocabulary:has_unique_subject_count> <http://www.w3.org/2001/XMLSchema#string>;
+        <http://bio2rdf.org/dataset_vocabulary:has_url> IRI;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+            <http://bio2rdf.org/dataset_vocabulary:Endpoint>
+        ];
+        <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/2001/XMLSchema#string>
+    }
+<http://example.org/shapes/Affymetrix/Class_Dataset>  [
+        <http://bio2rdf.org/bio2rdf_dataset:>~
+    ] AND {
+        <http://purl.org/dc/terms/created> <http://www.w3.org/2001/XMLSchema#date> *;
+        <http://purl.org/dc/terms/creator> IRI *;
+        <http://purl.org/dc/terms/publisher> IRI *;
+        <http://purl.org/dc/terms/rights> <http://www.w3.org/2001/XMLSchema#string> +;
+        <http://rdfs.org/ns/void#dataDump> IRI *;
+        <http://rdfs.org/ns/void#sparqlEndpoint> IRI *;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://rdfs.org/ns/void#Dataset> ];
+        <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/2001/XMLSchema#string>;
+        <http://www.w3.org/2000/01/rdf-schema#seeAlso> IRI *;
+        <http://www.w3.org/ns/prov#wasDerivedFrom> @<http://example.org/shapes/Affymetrix/Class_Dataset> *;
+        <http://xmlns.com/foaf/0.1/homepage> IRI *
+    }
+<http://example.org/shapes/Affymetrix/Authority_bio2rdf.org>  [
+        <http://bio2rdf.org/dataset_resource:>~
+    ] AND {
+        <http://bio2rdf.org/dataset_vocabulary:has_count> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/dataset_vocabulary:has_literal_count> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/dataset_vocabulary:has_object_count> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/dataset_vocabulary:has_object_type> IRI *;
+        <http://bio2rdf.org/dataset_vocabulary:has_predicate> IRI *;
+        <http://bio2rdf.org/dataset_vocabulary:has_subject_count> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://bio2rdf.org/dataset_vocabulary:has_subject_type> IRI *;
+        <http://bio2rdf.org/dataset_vocabulary:has_type> IRI *
+    }
+<http://example.org/shapes/Affymetrix/Authority_bio2rdf_dataset_3Abio2rdf-affymetrix-20121004> {
+    <http://bio2rdf.org/affymetrix_vocabulary:chip_type> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:create_date> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:ensembl-date> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:ensembl-version> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:entrezgene-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:genbank-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:genbank-version> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:genome-species> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:genome-version> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:genome-version-create_date> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:genome-version-ncbi> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:genome-version-ucsc> <http://www.w3.org/2001/XMLSchema#string> +;
+    <http://bio2rdf.org/affymetrix_vocabulary:ipi-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:jgi-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:jgi-version> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:mirbase-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:mirbase-version> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-docgen-method> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-docgen-version> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-netaffx-build> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:netaffx-annotation-tabular-format-version> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:refseq-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:refseq-version> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:rgap-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:rgap-version> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:tair-date> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:tair-version> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://bio2rdf.org/affymetrix_vocabulary:unigene-date> <http://www.w3.org/2001/XMLSchema#string>
+}
+<http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net>  [
+        <http://vocab.sindice.net/analytics#>~
+    ] AND {
+        <http://vocab.sindice.net/analytics#cardinality> <http://www.w3.org/2001/XMLSchema#int> *;
+        <http://vocab.sindice.net/analytics#label> IRI +;
+        <http://vocab.sindice.net/analytics#publishedIn> IRI *;
+        <http://vocab.sindice.net/analytics#source> @<http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net> *;
+        <http://vocab.sindice.net/analytics#target> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://vocab.sindice.net/analytics#target> IRI *;
+        <http://vocab.sindice.net/analytics#type> @<http://example.org/shapes/Affymetrix/Authority_vocab.sindice.net> *;
+        <http://vocab.sindice.net/domain> <http://www.w3.org/2001/XMLSchema#string> *;
+        <http://vocab.sindice.net/domain_uri> IRI *
+    }

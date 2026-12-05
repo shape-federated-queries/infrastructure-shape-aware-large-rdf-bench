@@ -1,0 +1,1941 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_AcademicEvent",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_MeetingRoomPlace": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 5
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_BreakEvent",
+      "focus_nodes": 8,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_MeetingRoomPlace": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 5
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Chair",
+      "focus_nodes": 107,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_PanelEvent OR @http://example.org/shapes/SWDFood/Class_SessionEvent OR @http://example.org/shapes/SWDFood/Class_WorkshopEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferenceChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferenceDinner",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_Place": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Blank_Class_ConferenceDinner_dtend": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Class_ConferenceDinner_dtend": 0
+      },
+      "endpoint_requests": 5
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "focus_nodes": 16,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_ConferenceVenuePlace OR @http://example.org/shapes/SWDFood/Class_Place": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Class_Chair OR @http://example.org/shapes/SWDFood/Class_ConferenceChair OR @http://example.org/shapes/SWDFood/Class_ConferencePCO OR @http://example.org/shapes/SWDFood/Class_Delegate OR @http://example.org/shapes/SWDFood/Class_DemoChair OR @http://example.org/shapes/SWDFood/Class_DemoandPostersChair OR @http://example.org/shapes/SWDFood/Class_DevelopersTrackChair OR @http://example.org/shapes/SWDFood/Class_DoctoralConsortiumChair OR @http://example.org/shapes/SWDFood/Class_DogfoodTsar OR @http://example.org/shapes/SWDFood/Class_ExhibitionChair OR @http://example.org/shapes/SWDFood/Class_FellowshipChair OR @http://example.org/shapes/SWDFood/Class_GeneralChair OR @http://example.org/shapes/SWDFood/Class_GeneralViceChair OR @http://example.org/shapes/SWDFood/Class_IW3C2Liaison OR @http://example.org/shapes/SWDFood/Class_IndustryChair OR @http://example.org/shapes/SWDFood/Class_LocalChair OR @http://example.org/shapes/SWDFood/Class_LocalOrganiser OR @http://example.org/shapes/SWDFood/Class_LocalOrganisingCommittee OR @http://example.org/shapes/SWDFood/Class_MetadataChair OR @http://example.org/shapes/SWDFood/Class_PCMember OR @http://example.org/shapes/SWDFood/Class_PanelChair OR @http://example.org/shapes/SWDFood/Class_PanelsChair OR @http://example.org/shapes/SWDFood/Class_PhDSymposium OR @http://example.org/shapes/SWDFood/Class_PhDSymposiumChair OR @http://example.org/shapes/SWDFood/Class_PosterChair OR @http://example.org/shapes/SWDFood/Class_PosterandDemoChair OR @http://example.org/shapes/SWDFood/Class_PostersChair OR @http://example.org/shapes/SWDFood/Class_PrintedProceedingsChair OR @http://example.org/shapes/SWDFood/Class_ProceedingsChair OR @http://example.org/shapes/SWDFood/Class_ProgrammeChair OR @http://example.org/shapes/SWDFood/Class_ProgrammeCommitteeMember OR @http://example.org/shapes/SWDFood/Class_PublicityChair OR @http://example.org/shapes/SWDFood/Class_RefereedPaperTrackChair OR @http://example.org/shapes/SWDFood/Class_SWChallengeChair OR @http://example.org/shapes/SWDFood/Class_SemanticWebChallengeChair OR @http://example.org/shapes/SWDFood/Class_SemanticWebIn-UseChair OR @http://example.org/shapes/SWDFood/Class_SemanticWebTechnologiesCo-ordinator OR @http://example.org/shapes/SWDFood/Class_SemanticWebTechnologiesCoordinator OR @http://example.org/shapes/SWDFood/Class_SemanticWebinUseChairs OR @http://example.org/shapes/SWDFood/Class_SponsorChair OR @http://example.org/shapes/SWDFood/Class_SponsorshipChair OR @http://example.org/shapes/SWDFood/Class_SponsorshipManagers OR @http://example.org/shapes/SWDFood/Class_Treasurer OR @http://example.org/shapes/SWDFood/Class_TutorialChair OR @http://example.org/shapes/SWDFood/Class_TutorialsChair OR @http://example.org/shapes/SWDFood/Class_VolunteersChair OR @http://example.org/shapes/SWDFood/Class_WebmasterandConferenceAdministrator OR @http://example.org/shapes/SWDFood/Class_WorkshopChair OR @http://example.org/shapes/SWDFood/Class_WorkshopsChair": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasSponsorship @http://example.org/shapes/SWDFood/Class_Sponsorship": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org OR @http://example.org/shapes/SWDFood/Class_AcademicEvent OR @http://example.org/shapes/SWDFood/Class_BreakEvent OR @http://example.org/shapes/SWDFood/Class_ConferenceDinner OR @http://example.org/shapes/SWDFood/Class_ConferenceOpeningEvent OR @http://example.org/shapes/SWDFood/Class_KeynoteTalk OR @http://example.org/shapes/SWDFood/Class_MealEvent OR @http://example.org/shapes/SWDFood/Class_PanelEvent OR @http://example.org/shapes/SWDFood/Class_PaperSession OR @http://example.org/shapes/SWDFood/Class_PosterSession OR @http://example.org/shapes/SWDFood/Class_Reception OR @http://example.org/shapes/SWDFood/Class_SessionEvent OR @http://example.org/shapes/SWDFood/Class_SocialEvent OR @http://example.org/shapes/SWDFood/Class_TalkEvent OR @http://example.org/shapes/SWDFood/Class_TrackEvent OR @http://example.org/shapes/SWDFood/Class_TutorialEvent OR @http://example.org/shapes/SWDFood/Class_WorkshopEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend OR IRI": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/based_near @http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_based_near OR IRI": 0
+      },
+      "endpoint_requests": 8
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferenceOpeningEvent",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_Place": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Blank_Class_ConferenceOpeningEvent_hasRole": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Class_Thing": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Class_Thing": 0
+      },
+      "endpoint_requests": 6
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferencePCO",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferenceVenuePlace",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasPart @http://example.org/shapes/SWDFood/Class_MeetingRoomPlace": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isLocationFor @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Delegate",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DemoChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DemoandPostersChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DevelopersTrackChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DoctoralConsortiumChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DogfoodTsar",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ExhibitionChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_FellowshipChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_GeneralChair",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_GeneralViceChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_IW3C2Liaison",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_IndustryChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_KeynoteTalk",
+      "focus_nodes": 25,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_Place": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument @http://example.org/shapes/SWDFood/Class_InProceedings OR @http://example.org/shapes/SWDFood/Class_Paper": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_PaperSession OR @http://example.org/shapes/SWDFood/Class_WorkshopEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#speaker @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Class_Thing": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Class_KeynoteTalk_dtstart OR IRI": 0
+      },
+      "endpoint_requests": 7
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_LocalChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_LocalOrganiser",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_LocalOrganisingCommittee",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_MealEvent",
+      "focus_nodes": 12,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_MeetingRoomPlace": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 5
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_MeetingRoomPlace",
+      "focus_nodes": 14,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#isPartOf @http://example.org/shapes/SWDFood/Class_ConferenceVenuePlace": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_MetadataChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_OrganisingCommitteeMember",
+      "focus_nodes": 13,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_WorkshopEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PCMember",
+      "focus_nodes": 19,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_WorkshopEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PanelChair",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PanelEvent",
+      "focus_nodes": 14,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_MeetingRoomPlace": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Class_Chair OR @http://example.org/shapes/SWDFood/Class_Role OR @http://example.org/shapes/SWDFood/Class_SessionChair": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_SessionEvent OR @http://example.org/shapes/SWDFood/Class_TrackEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#moderator @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#panelist @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Class_KeynoteTalk_dtstart OR IRI": 0
+      },
+      "endpoint_requests": 8
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PanelsChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Paper",
+      "focus_nodes": 50,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://swrc.ontoware.org/ontology#author @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://swrc.ontoware.org/ontology#url @http://example.org/shapes/SWDFood/Class_Thing": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList": 0
+      },
+      "endpoint_requests": 4
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PaperPresentation",
+      "focus_nodes": 422,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_Place": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument @http://example.org/shapes/SWDFood/Class_InProceedings OR @http://example.org/shapes/SWDFood/Class_Paper": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_PaperSession OR @http://example.org/shapes/SWDFood/Class_SessionEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Class_Thing": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Class_KeynoteTalk_dtstart OR IRI": 0
+      },
+      "endpoint_requests": 6
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PaperSession",
+      "focus_nodes": 18,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_Place": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Blank_Class_ConferenceOpeningEvent_hasRole": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf @http://example.org/shapes/SWDFood/Class_KeynoteTalk OR @http://example.org/shapes/SWDFood/Class_PaperPresentation": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Class_Thing": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Class_Thing": 0
+      },
+      "endpoint_requests": 7
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PhDSymposium",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PhDSymposiumChair",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Place",
+      "focus_nodes": 14,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/based_near @http://example.org/shapes/SWDFood/Class_Thing": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Poster",
+      "focus_nodes": 79,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#partOf @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#relatedToEvent @http://example.org/shapes/SWDFood/Class_SessionEvent": 0,
+        "http://swrc.ontoware.org/ontology#author @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList": 0,
+        "http://xmlns.com/foaf/0.1/maker @http://example.org/shapes/SWDFood/Class_Person": 0
+      },
+      "endpoint_requests": 6
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PosterChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PosterSession",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PosterandDemoChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PostersChair",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Presenter",
+      "focus_nodes": 101,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_SessionEvent OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PrintedProceedingsChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_Proceedings",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://swrc.ontoware.org/ontology#editor @http://example.org/shapes/SWDFood/Class_Person": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ProceedingsChair",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Programme",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#relatedToEvent @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ProgrammeChair",
+      "focus_nodes": 5,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ProgrammeCommitteeMember",
+      "focus_nodes": 17,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_WorkshopEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PublicityChair",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Reception",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_Place": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Blank_Class_ConferenceDinner_dtend": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Class_ConferenceDinner_dtend": 0
+      },
+      "endpoint_requests": 5
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_RefereedPaperTrackChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Role",
+      "focus_nodes": 6,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_PanelEvent OR @http://example.org/shapes/SWDFood/Class_TutorialEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SWChallengeChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebChallengeChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebIn-UseChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebTechnologiesCo-ordinator",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebTechnologiesCoordinator",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebinUseChairs",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SessionChair",
+      "focus_nodes": 31,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_PanelEvent OR @http://example.org/shapes/SWDFood/Class_SessionEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SessionEvent",
+      "focus_nodes": 151,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_MeetingRoomPlace": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_TrackEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf @http://example.org/shapes/SWDFood/Class_PanelEvent OR @http://example.org/shapes/SWDFood/Class_PaperPresentation OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#paperList @http://example.org/shapes/SWDFood/Class_Seq": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://xmlns.com/foaf/0.1/topic @http://example.org/shapes/SWDFood/Class_ResearchTopic": 0
+      },
+      "endpoint_requests": 8
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SocialEvent",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_MeetingRoomPlace": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 5
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SponsorChair",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Sponsorship",
+      "focus_nodes": 10,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SponsorshipChair",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SponsorshipManagers",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SystemDemonstration",
+      "focus_nodes": 17,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://swrc.ontoware.org/ontology#author @http://example.org/shapes/SWDFood/Class_Person": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SystemDescription",
+      "focus_nodes": 10,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://swrc.ontoware.org/ontology#author @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://swrc.ontoware.org/ontology#url @http://example.org/shapes/SWDFood/Class_Thing": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Class_SystemDescription_authorList": 0
+      },
+      "endpoint_requests": 4
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TalkEvent",
+      "focus_nodes": 252,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument @http://example.org/shapes/SWDFood/Class_InProceedings": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Blank_Class_TalkEvent_hasRole OR IRI": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_SessionEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0
+      },
+      "endpoint_requests": 6
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TrackEvent",
+      "focus_nodes": 34,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf @http://example.org/shapes/SWDFood/Class_PanelEvent OR @http://example.org/shapes/SWDFood/Class_SessionEvent OR @http://example.org/shapes/SWDFood/Class_WorkshopEvent": 0
+      },
+      "endpoint_requests": 4
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Treasurer",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TutorialChair",
+      "focus_nodes": 3,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TutorialEvent",
+      "focus_nodes": 44,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasLocation @http://example.org/shapes/SWDFood/Class_Place": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Class_Role": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend OR IRI": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend OR IRI": 0
+      },
+      "endpoint_requests": 6
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TutorialsChair",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_VolunteersChair",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WebmasterandConferenceAdministrator",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WorkshopChair",
+      "focus_nodes": 6,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_WorkshopEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "focus_nodes": 120,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_Proceedings OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Class_Chair OR @http://example.org/shapes/SWDFood/Class_OrganisingCommitteeMember OR @http://example.org/shapes/SWDFood/Class_PCMember OR @http://example.org/shapes/SWDFood/Class_ProgrammeCommitteeMember OR @http://example.org/shapes/SWDFood/Class_WorkshopChair OR @http://example.org/shapes/SWDFood/Class_WorkshopOrganiser": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf @http://example.org/shapes/SWDFood/Class_BreakEvent OR @http://example.org/shapes/SWDFood/Class_KeynoteTalk OR @http://example.org/shapes/SWDFood/Class_MealEvent OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0,
+        "http://sw.deri.org/2005/08/conf/cfp.owl#involved @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtend @http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend OR IRI": 0,
+        "http://www.w3.org/2002/12/cal/ical#dtstart @http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/depiction @http://example.org/shapes/SWDFood/Class_Image": 0
+      },
+      "endpoint_requests": 9
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WorkshopOrganiser",
+      "focus_nodes": 6,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_WorkshopEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WorkshopsChair",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#heldBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isRoleAt @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_channel",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Site",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/SWDFood/Class_WorkshopEvent": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_CallForPapers",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://sw.deri.org/2005/08/conf/cfp.owl#for @http://example.org/shapes/SWDFood/Class_WorkshopEvent": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Class_Chair": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasSponsorship @http://example.org/shapes/SWDFood/Class_Sponsorship": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org OR @http://example.org/shapes/SWDFood/Class_AcademicEvent OR @http://example.org/shapes/SWDFood/Class_BreakEvent OR @http://example.org/shapes/SWDFood/Class_MealEvent OR @http://example.org/shapes/SWDFood/Class_PanelEvent OR @http://example.org/shapes/SWDFood/Class_SessionEvent OR @http://example.org/shapes/SWDFood/Class_SocialEvent OR @http://example.org/shapes/SWDFood/Class_TrackEvent OR @http://example.org/shapes/SWDFood/Class_TutorialEvent OR @http://example.org/shapes/SWDFood/Class_WorkshopEvent": 0
+      },
+      "endpoint_requests": 4
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_InProceedings",
+      "focus_nodes": 1755,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasRelatedEvent @http://example.org/shapes/SWDFood/Class_PaperPresentation": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isPartOf @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_Proceedings OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#partOf @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#relatedToEvent @http://example.org/shapes/SWDFood/Class_PaperPresentation OR @http://example.org/shapes/SWDFood/Class_SessionEvent OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0,
+        "http://purl.org/dc/elements/1.1/creator @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://purl.org/ontology/bibo/authorList @http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList OR IRI": 0,
+        "http://swrc.ontoware.org/ontology#author @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2 OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/maker @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://xmlns.com/foaf/0.1/topic @http://example.org/shapes/SWDFood/Authority_dbpedia.org OR @http://example.org/shapes/SWDFood/Class_ResearchTopic": 0
+      },
+      "endpoint_requests": 11
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings",
+      "focus_nodes": 42,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#editorList @http://example.org/shapes/SWDFood/Class_Seq": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasPart @http://example.org/shapes/SWDFood/Class_InProceedings OR @http://example.org/shapes/SWDFood/Class_Poster": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#relatedToEvent @http://example.org/shapes/SWDFood/Class_PosterSession OR @http://example.org/shapes/SWDFood/Class_TrackEvent OR @http://example.org/shapes/SWDFood/Class_WorkshopEvent OR @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://purl.org/dc/elements/1.1/creator @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://purl.org/ontology/bibo/editorList @http://example.org/shapes/SWDFood/Authority_data.semanticweb.org": 0,
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList @http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/maker @http://example.org/shapes/SWDFood/Class_Person": 0
+      },
+      "endpoint_requests": 8
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ResearchTopic",
+      "focus_nodes": 59,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/2004/02/skos/core#broader @http://example.org/shapes/SWDFood/Class_ResearchTopic": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Seq",
+      "focus_nodes": 206,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1 @http://example.org/shapes/SWDFood/Class_Person OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2 @http://example.org/shapes/SWDFood/Class_Person OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3 @http://example.org/shapes/SWDFood/Class_Person OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4 @http://example.org/shapes/SWDFood/Class_Person OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5 @http://example.org/shapes/SWDFood/Class_Person OR @http://example.org/shapes/SWDFood/Class_TalkEvent": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6 @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7 @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8 @http://example.org/shapes/SWDFood/Class_Person": 0
+      },
+      "endpoint_requests": 9
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Ontology",
+      "focus_nodes": 11,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.w3.org/2000/01/rdf-schema#isDefinedBy @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/2002/07/owl#imports @http://example.org/shapes/SWDFood/Class_Ontology": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Thing",
+      "focus_nodes": 354,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Point",
+      "focus_nodes": 207,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Document",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/SWDFood/Class_WorkshopEvent": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Group",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/member @http://example.org/shapes/SWDFood/Class_Person": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Image",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Organization",
+      "focus_nodes": 972,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/based_near @http://example.org/shapes/SWDFood/Blank_Class_Organization_based_near OR IRI": 0,
+        "http://xmlns.com/foaf/0.1/member @http://example.org/shapes/SWDFood/Class_Person": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Person",
+      "focus_nodes": 4078,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#givesKeynoteTalk @http://example.org/shapes/SWDFood/Class_KeynoteTalk": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#hasRole @http://example.org/shapes/SWDFood/Class_SessionChair": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#holdsRole @http://example.org/shapes/SWDFood/Blank_Class_Person_holdsRole OR IRI": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isPanelistAt @http://example.org/shapes/SWDFood/Class_PanelEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#moderates @http://example.org/shapes/SWDFood/Class_PanelEvent": 0,
+        "http://swrc.ontoware.org/ontology#affiliation @http://example.org/shapes/SWDFood/Class_Organization": 0,
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/SWDFood/Class_InProceedings OR @http://example.org/shapes/SWDFood/Class_Paper OR @http://example.org/shapes/SWDFood/Class_Poster OR @http://example.org/shapes/SWDFood/Class_SystemDemonstration OR @http://example.org/shapes/SWDFood/Class_SystemDescription OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings": 0
+      },
+      "endpoint_requests": 8
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "focus_nodes": 218,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.semanticweb.org/ns/swc/ontology#hasPart @http://example.org/shapes/SWDFood/Class_InProceedings": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#isSubEventOf @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent OR @http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent": 0,
+        "http://data.semanticweb.org/ns/swc/ontology#relatedToEvent @http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1 @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2 @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3 @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4 @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5 @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6 @http://example.org/shapes/SWDFood/Class_Person": 0,
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7 @http://example.org/shapes/SWDFood/Class_Person": 0
+      },
+      "endpoint_requests": 11
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dbpedia.org",
+      "focus_nodes": 79,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_tomheath.com",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_ConferenceDinner_dtend",
+      "focus_nodes": 4,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend",
+      "focus_nodes": 220,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_based_near",
+      "focus_nodes": 8,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_ConferenceOpeningEvent_hasRole",
+      "focus_nodes": 18,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_KeynoteTalk_dtstart",
+      "focus_nodes": 221,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "focus_nodes": 50,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "focus_nodes": 42,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList @http://example.org/shapes/SWDFood/Blank_Blank_Class_Poster_authorList_authorList": 0
+      },
+      "endpoint_requests": 2
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_SystemDescription_authorList",
+      "focus_nodes": 10,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_TalkEvent_hasRole",
+      "focus_nodes": 2,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList",
+      "focus_nodes": 10,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "focus_nodes": 1430,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "focus_nodes": 28,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_Organization_based_near",
+      "focus_nodes": 148,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_Person_holdsRole",
+      "focus_nodes": 219,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Blank_Class_Poster_authorList_authorList",
+      "focus_nodes": 1,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [
+    {
+      "kept": "http://example.org/shapes/SWDFood/Class_PosterSession",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Class_DemoSession"
+      ]
+    },
+    {
+      "kept": "http://example.org/shapes/SWDFood/Blank_Class_ConferenceDinner_dtend",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Blank_Class_ConferenceDinner_dtstart",
+        "http://example.org/shapes/SWDFood/Blank_Class_Reception_dtend",
+        "http://example.org/shapes/SWDFood/Blank_Class_Reception_dtstart"
+      ]
+    },
+    {
+      "kept": "http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtstart",
+        "http://example.org/shapes/SWDFood/Blank_Class_TutorialEvent_dtend",
+        "http://example.org/shapes/SWDFood/Blank_Class_TutorialEvent_dtstart",
+        "http://example.org/shapes/SWDFood/Blank_Class_WorkshopEvent_dtend",
+        "http://example.org/shapes/SWDFood/Blank_Class_WorkshopEvent_dtstart"
+      ]
+    },
+    {
+      "kept": "http://example.org/shapes/SWDFood/Blank_Class_ConferenceOpeningEvent_hasRole",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Blank_Class_PaperSession_hasRole"
+      ]
+    },
+    {
+      "kept": "http://example.org/shapes/SWDFood/Blank_Class_KeynoteTalk_dtstart",
+      "merged": [
+        "http://example.org/shapes/SWDFood/Blank_Class_PanelEvent_dtstart",
+        "http://example.org/shapes/SWDFood/Blank_Class_PaperPresentation_dtstart"
+      ]
+    }
+  ],
+  "overlapping_entities": 63,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "predicate": "http://swrc.ontoware.org/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Class_Poster_authorList_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Class_Poster_authorList_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Blank_Class_Poster_authorList_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_ConferenceOpeningEvent_hasRole",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#heldBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_10"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_11"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_12"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_13"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_9"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_10"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_11"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_9"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Person_holdsRole",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#isRoleAt"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_SystemDescription_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_SystemDescription_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_SystemDescription_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_SystemDescription_authorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_TalkEvent_hasRole",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#heldBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_based_near",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_1"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_10"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_11"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_2"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_3"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_4"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_5"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_6"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_7"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_8"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#_9"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_BreakEvent",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Chair",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#heldBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Chair",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_ConferenceVenuePlace",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Document",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Document",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#meta"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Group",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Image",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_InProceedings",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasTopic"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_InProceedings",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_InProceedings",
+      "predicate": "http://purl.org/ontology/bibo/authorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_InProceedings",
+      "predicate": "http://swrc.ontoware.org/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_InProceedings",
+      "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_InProceedings",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_KeynoteTalk",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_MealEvent",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Ontology",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Organization",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Organization",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Organization",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Organization",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Organization",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_PanelEvent",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_PanelEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_PaperPresentation",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Person",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#affiliation"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Person",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#holdsRole"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Person",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Person",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Person",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Person",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Person",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Person",
+      "predicate": "http://xmlns.com/foaf/0.1/workplaceHomepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Place",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Poster",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Poster",
+      "predicate": "http://swrc.ontoware.org/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_PosterSession",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Programme",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_ProgrammeCommitteeMember",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_SessionEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRole"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Site",
+      "predicate": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Site",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#alternate"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Site",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#icon"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Site",
+      "predicate": "http://www.w3.org/1999/xhtml/vocab#stylesheet"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_Sponsorship",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#isProvidedBy"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TalkEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRelatedArtefact"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TalkEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRole"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TalkEvent",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TrackEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TutorialEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtend"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TutorialEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TutorialEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TutorialEvent",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_TutorialEvent",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#completeGraph"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasLocation"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasLogo"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtend"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#completeGraph"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasLogo"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasProgramme"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtend"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_Proceedings",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#completeGraph"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasLogo"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent",
+      "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent",
+      "predicate": "http://www.w3.org/2002/12/cal/ical#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings",
+      "predicate": "http://swrc.ontoware.org/ontology#editor"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings",
+      "predicate": "http://swrc.ontoware.org/ontology#url"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings",
+      "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList"
+    },
+    {
+      "shape": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    }
+  ]
+}

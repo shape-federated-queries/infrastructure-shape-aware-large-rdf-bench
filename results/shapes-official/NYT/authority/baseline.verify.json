@@ -1,0 +1,93 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/NYT/Authority_data.nytimes.com",
+      "focus_nodes": 19886,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://creativecommons.org/ns#attributionURL @http://example.org/shapes/NYT/Authority_data.nytimes.com": 0,
+        "http://xmlns.com/foaf/0.1/primaryTopic @http://example.org/shapes/NYT/Authority_data.nytimes.com": 0
+      },
+      "endpoint_requests": 3
+    },
+    {
+      "label": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "focus_nodes": 1780,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_data.nytimes.com",
+      "predicate": "http://creativecommons.org/ns#license"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_data.nytimes.com",
+      "predicate": "http://data.nytimes.com/elements/mapping_strategy"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_data.nytimes.com",
+      "predicate": "http://data.nytimes.com/elements/topicPage"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_data.nytimes.com",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_data.nytimes.com",
+      "predicate": "http://www.w3.org/2004/02/skos/core#inScheme"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#childrenFeatures"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#featureClass"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#featureCode"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#inCountry"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#locationMap"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#nearbyFeatures"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#neighbouringFeatures"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#parentFeature"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.geonames.org/ontology#wikipediaArticle"
+    },
+    {
+      "shape": "http://example.org/shapes/NYT/Authority_sws.geonames.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    }
+  ]
+}

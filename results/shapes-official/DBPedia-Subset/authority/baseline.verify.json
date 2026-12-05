@@ -1,0 +1,1854 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "focus_nodes": 8027161,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://dbpedia.org/ontology/administrativeDistrict @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/aircraftBomber @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/aircraftElectronic @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/aircraftHelicopterAttack @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/aircraftHelicopterCargo @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/aircraftHelicopterMultirole @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/aircraftHelicopterObservation @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/aircraftHelicopterTransport @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/aircraftHelicopterUtility @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/americanComedyAward @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/areaOfSearch @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/associationOfLocalGovernment @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/beatifiedBy @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/beltwayCity @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/blockAlloy @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/bodyDiscovered @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/booster @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/border @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/borough @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/branchFrom @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/brand @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/building @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/canonizedPlace @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/capitalPosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/ceremonialCounty @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/chairperson @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/closingFilm @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/club @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/coachingTeam @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/comparable @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/connotation @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/countryOrigin @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/countryWithFirstAstronaut @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/crewMember @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/currentDomicile @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/daylightSavingTimeZone @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/debutTeam @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/department @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/domain @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/drainsFrom @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/drainsTo @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/engine @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/federalState @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/firstRace @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/firstWin @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/generalManager @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/goldenGlobeAward @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/goldenRaspberryAward @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/governmentPosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/governorGeneral @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/grammyAward @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/headAlloy @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/highestPosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/highestRegion @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/highestState @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/homeStadium @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/iftaAward @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/innervates @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/isPartOf @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/jointCommunity @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/landingvehicle @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/languageType @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/largestSettlement @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/lastRace @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/lastWin @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/launchvehicle @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/leaderFunction @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/lieutenancyArea @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/lowestPosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/lowestRegion @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/lowestState @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/lymph @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/mainOrgan @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/managementMountain @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/managementPlace @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/managementPosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/mouthCountry @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/mouthPosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/naacpImageAward @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/namedAfter @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/nationalOlympicCommittee @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/nationalOrigin @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/nominee @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/officerInCharge @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/oilSystem @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/olivierAward @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/organSystem @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/organisation @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/originalEndPoint @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/originalStartPoint @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/parish @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/partOfWineRegion @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/personFunction @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/port1 @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/port2 @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/previousInfrastructure @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/principalArea @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/prospectTeam @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/regionalLanguage @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/resolution @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/restingPlacePosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/riverBranchOf @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/rocket @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/rocketFunction @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/school @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/screenActorsGuildAward @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sheading @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/similar @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sisterCollege @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sourceConfluenceMountain @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sourceConfluencePlace @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sourceConfluencePosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sourceConfluenceRegion @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sourceConfluenceState @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sourceCountry @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/sourcePosition @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/startPoint @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/station @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/summerAppearances @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/supplies @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/teamOwner @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/thumbnail @http://example.org/shapes/DBPedia-Subset/Authority_upload.wikimedia.org": 0,
+        "http://dbpedia.org/ontology/timeZone @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/unitaryAuthority @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/variantOf @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/vehicle @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/whaDraftTeam @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/wineProduced @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://dbpedia.org/ontology/winterAppearances @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://www.w3.org/2000/01/rdf-schema#domain @http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org": 0,
+        "http://xmlns.com/foaf/0.1/depiction @http://example.org/shapes/DBPedia-Subset/Authority_upload.wikimedia.org": 0
+      },
+      "endpoint_requests": 132,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Authority_upload.wikimedia.org",
+      "focus_nodes": 1468704,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/thumbnail @http://example.org/shapes/DBPedia-Subset/Authority_upload.wikimedia.org": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/academicAdvisor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/academyAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/administrativeCollectivity"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/affiliation"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/afiAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/aircraftAttack"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/aircraftFighter"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/aircraftHelicopter"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/aircraftInterceptor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/aircraftPatrol"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/aircraftRecon"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/aircraftTrainer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/aircraftTransport"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/album"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/alliance"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/almaMater"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/alumni"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/animal"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/anthem"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/appointer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/archipelago"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/architect"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/architectualBureau"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/architecturalStyle"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/area"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/arielAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/arrondissement"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/artery"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/artist"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/assembly"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/associate"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/associateEditor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/associatedAct"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/associatedBand"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/associatedMusicalArtist"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/associatedRocket"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/athletics"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/author"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/automobilePlatform"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/award"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/awards"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/baftaAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/basedOn"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/battle"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/beatifiedPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/billed"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/binomial"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/binomialAuthority"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/biome"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/birthPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/board"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/bodyStyle"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/branchTo"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/britishComedyAwards"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/broadcastArea"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/campus"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/canonizedBy"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/capital"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/category"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/ceo"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/cesarAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/chairman"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/chancellor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/channel"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/chaplain"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/chiefEditor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/child"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/choreographer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/cinematography"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/citizenship"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/city"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/class"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/clubsRecordGoalscorer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/coach"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/coachedTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/college"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/commandStructure"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/commander"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/company"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/compiler"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/component"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/composer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/computingInput"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/computingMedia"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/computingPlatform"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/contractor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/coolingSystem"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/councilArea"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/country"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/county"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/coverArtist"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/cpu"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/creativeDirector"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/creator"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/crew"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/crosses"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/currentMember"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/currentPartner"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/custodian"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/dean"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/deathCause"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/deathPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/denomination"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/deputy"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/derivative"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/designCompany"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/designer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/destination"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/developer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/director"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/discoverer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/distributingCompany"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/distributingLabel"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/distributor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/district"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/division"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/doctoralAdvisor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/doctoralStudent"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/draftTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/editing"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/editor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/education"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/emmyAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/employer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/endPoint"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/endingTheme"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/engineer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/equipment"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/era"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/ethnicGroup"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/ethnicity"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/executiveProducer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/family"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/fastestDriver"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/fastestDriverTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/father"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/field"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/film"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/filmFareAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/firstDriver"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/firstDriverTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/firstFlight"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/firstLaunchRocket"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/firstWinner"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/flagBearer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/followingEvent"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/format"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/formerChoreographer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/formerCoach"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/formerHighschool"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/formerPartner"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/formerTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/foundationOrganisation"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/foundationPerson"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/foundationPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/foundingPerson"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/fourthCommander"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/frazioni"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/fuelSystem"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/gameEngine"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/garrison"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/geminiAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/genre"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/genus"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/goldenCalfAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/government"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/governmentType"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/governor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/goyaAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/ground"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/growingGrape"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/guest"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/hasJunctionWith"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/head"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/headquarter"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/headquarters"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/headteacher"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/heir"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/highestMountain"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/highestPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/highschool"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/highwaySystem"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/hometown"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/honours"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/house"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/hubAirport"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/illustrator"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/incumbent"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/industry"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/inflow"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/influenced"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/influencedBy"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/instrument"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/intercommunality"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/island"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/keyPerson"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/kingdom"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/knownFor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/language"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/largestCity"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/lastFlight"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/lastLaunchRocket"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/launchPad"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/launchSite"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/laurenceOlivierAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/layout"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/leader"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/leaderName"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/leaderParty"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/league"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/leftChild"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/leftTributary"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/license"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/lieutenant"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/locatedInArea"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/location"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/locationCity"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/locationCountry"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/lounge"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/lowestMountain"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/lowestPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/lyrics"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/maidenFlightRocket"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mainInterest"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/majorIsland"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/majorShrine"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/management"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/manager"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/managerClub"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/managingEditor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/manufacturer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/march"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mayor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mediaType"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/meetingBuilding"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/meetingCity"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/memberOfParliament"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/metropolitanBorough"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/militaryBranch"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/militaryRank"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/militaryUnit"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mission"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/monarch"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mostWinner"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mother"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mouthMountain"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mouthPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/mouthRegion"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/movement"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/municipality"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/musicBy"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/musicComposer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/musicFusionGenre"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/musicSubgenre"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/musicalArtist"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/musicalBand"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/narrator"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/nationalFilmAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/nationalTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/nationality"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/nearestCity"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/nerve"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/network"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/nextMission"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/nobelLaureates"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/notableCommander"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/notableIdea"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/notableStudent"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/notableWine"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/notableWork"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/occupation"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/openingFilm"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/openingTheme"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/operator"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/opponent"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/order"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/origin"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/orogeny"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/otherParty"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/outflow"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/owner"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/owningCompany"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/owningOrganisation"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/parent"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/parentCompany"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/parentOrganisation"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/part"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/partOf"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/partner"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/party"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/pastMember"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/patron"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/person"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/philosophicalSchool"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/photographer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/phylum"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/place"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/placeOfBurial"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/placeOfOrigin"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/plant"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/poleDriver"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/poleDriverTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/populationPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/precursor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/predecessor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/presenter"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/president"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/previousEditor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/previousEvent"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/previousMission"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/previousWork"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/primeMinister"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/principal"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/principalEngineer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/producer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/product"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/profession"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/promotion"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/province"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/provost"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/publisher"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/recentWinner"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/recordLabel"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/recordPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/rector"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/region"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/regionServed"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/related"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/relatedMeanOfTransportation"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/relation"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/relative"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/religion"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/residence"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/resides"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/restingPlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/retiredRocket"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/rightChild"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/rightTributary"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/rival"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/river"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/riverBranch"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/riverMouth"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/royalAnthem"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/runningMate"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/ruralMunicipality"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/saint"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sales"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/secondCommander"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/secondDriver"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/secondTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/selection"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/series"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/service"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/showJudge"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/significantBuilding"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/significantDesign"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/significantProject"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sisterNewspaper"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sisterStation"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/source"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sourceConfluence"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sourceMountain"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sourcePlace"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sourceRegion"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/spacecraft"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/species"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sport"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/sportGoverningBody"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/spouse"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/starring"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/state"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/stateOfOrigin"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/states"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/statisticLabel"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/storyEditor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/structuralSystem"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/style"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/stylisticOrigin"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/subject"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/subregion"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/subsequentInfrastructure"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/subsequentWork"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/subsidiary"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/successor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/superintendent"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/targetAirport"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/team"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/tenant"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/territory"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/thirdCommander"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/thirdDriver"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/thirdTeam"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/tonyAward"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/torchBearer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/trainer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/training"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/translator"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/trustee"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/twinCity"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/twinCountry"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/type"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/usingCountry"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/variant"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/varietals"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/vein"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/veneratedIn"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/viceChancellor"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/vicePresident"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/vicePrimeMinister"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/vicePrincipal"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/voice"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/voiceType"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/wars"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/wineRegion"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/writer"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://dbpedia.org/ontology/youthClub"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#range"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://www.w3.org/2004/02/skos/core#broader"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "predicate": "http://www.w3.org/2004/02/skos/core#subject"
+    },
+    {
+      "shape": "http://example.org/shapes/DBPedia-Subset/Authority_upload.wikimedia.org",
+      "predicate": "http://purl.org/dc/elements/1.1/rights"
+    }
+  ]
+}

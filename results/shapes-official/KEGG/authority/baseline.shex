@@ -1,0 +1,31 @@
+PREFIX : <http://example.org/shapes/KEGG/>
+
+:Authority_bio2rdf.org
+{
+   <http://bio2rdf.org/ns/bio2rdf#url>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://purl.org/dc/elements/1.1/identifier>  <http://www.w3.org/2001/XMLSchema#string>  ;
+   <http://purl.org/dc/elements/1.1/title>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/2000/01/rdf-schema#label>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/bio2rdf#urlImage>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/2002/07/owl#sameAs>  IRI  *;
+   <http://bio2rdf.org/ns/bio2rdf#xRef>  IRI  *;
+   <http://bio2rdf.org/ns/bio2rdf#formula>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/bio2rdf#synonym>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/bio2rdf#mass>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://bio2rdf.org/ns/kegg#Compound>]  *;
+   <http://bio2rdf.org/ns/kegg#xProduct>  IRI  *;
+   <http://bio2rdf.org/ns/kegg#xSubstrate>  IRI  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://bio2rdf.org/ns/kegg#Drug>]  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://bio2rdf.org/ns/kegg#Reaction>]  *;
+   <http://bio2rdf.org/ns/kegg#equation>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/kegg#xEnzyme>  IRI  *;
+   <http://www.w3.org/2000/01/rdf-schema#comment>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/kegg#xPathway>  IRI  *;
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [<http://bio2rdf.org/ns/kegg#Enzyme>]  *;
+   <http://bio2rdf.org/ns/bio2rdf#isA>  IRI  *;
+   <http://bio2rdf.org/ns/kegg#systematicName>  <http://www.w3.org/2001/XMLSchema#string>  *;
+   <http://bio2rdf.org/ns/kegg#xGene>  IRI  *;
+   <http://bio2rdf.org/ns/kegg#xCofactor>  @:Authority_bio2rdf.org  *
+}  
+
+

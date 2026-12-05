@@ -1,0 +1,229 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_ED2K",
+      "focus_nodes": 11572,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Lyrics",
+      "focus_nodes": 8823,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_MusicArtist",
+      "focus_nodes": 3505,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/Jamendo/Class_Record": 0
+      },
+      "endpoint_requests": 2,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Playlist",
+      "focus_nodes": 102804,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Record",
+      "focus_nodes": 5786,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://purl.org/ontology/mo/track @http://example.org/shapes/Jamendo/Class_Track": 0,
+        "http://www.holygoat.co.uk/owl/redwood/0.1/tags/taggedWithTag @http://example.org/shapes/Jamendo/Class_Tag": 0,
+        "http://xmlns.com/foaf/0.1/maker @http://example.org/shapes/Jamendo/Class_MusicArtist": 0
+      },
+      "endpoint_requests": 4,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Signal",
+      "focus_nodes": 45634,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://purl.org/ontology/mo/published_as @http://example.org/shapes/Jamendo/Class_Track": 0,
+        "http://purl.org/ontology/mo/time @http://example.org/shapes/Jamendo/Class_Interval": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Torrent",
+      "focus_nodes": 11572,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Track",
+      "focus_nodes": 45634,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://purl.org/ontology/mo/available_as @http://example.org/shapes/Jamendo/Class_Playlist": 0,
+        "http://purl.org/ontology/mo/license @http://example.org/shapes/Jamendo/Class_Document": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Tag",
+      "focus_nodes": 9235,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Interval",
+      "focus_nodes": 45634,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Class_Document",
+      "focus_nodes": 92,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 0,
+      "reused_validation": true
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "focus_nodes": 45634,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://purl.org/NET/c4dm/event.owl#factor @http://example.org/shapes/Jamendo/Class_Lyrics": 0,
+        "http://purl.org/ontology/mo/recorded_as @http://example.org/shapes/Jamendo/Class_Signal": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_ED2K",
+      "stem": "http://www.jamendo.com/get/album/id/album/p2p/redirect/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Lyrics",
+      "stem": "http://dbtune.org/jamendo/lyrics/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_MusicArtist",
+      "stem": "http://dbtune.org/jamendo/artist/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Playlist",
+      "stem": "http://www.jamendo.com/get/track/id/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Record",
+      "stem": "http://dbtune.org/jamendo/record/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Signal",
+      "stem": "http://dbtune.org/jamendo/signal/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Torrent",
+      "stem": "http://www.jamendo.com/get/album/id/album/p2p/redirect/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Track",
+      "stem": "http://dbtune.org/jamendo/track/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Tag",
+      "stem": "http://dbtune.org/jamendo/tag/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Interval",
+      "stem": "http://dbtune.org/jamendo/interval/",
+      "broad": false
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "stem": "http://dbtune.org/jamendo/performance/",
+      "broad": false
+    }
+  ],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Interval",
+      "predicate": "http://purl.org/NET/c4dm/timeline.owl#onTimeLine"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_MusicArtist",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_MusicArtist",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_MusicArtist",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_MusicArtist",
+      "predicate": "http://xmlns.com/foaf/0.1/img"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Record",
+      "predicate": "http://purl.org/ontology/mo/available_as"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Record",
+      "predicate": "http://purl.org/ontology/mo/image"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Record",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Class_Track",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    }
+  ]
+}

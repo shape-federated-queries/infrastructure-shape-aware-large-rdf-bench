@@ -1,0 +1,86 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/Jamendo/Authority_artlibre.org",
+      "focus_nodes": 92,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "focus_nodes": 209885,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://purl.org/NET/c4dm/event.owl#factor @http://example.org/shapes/Jamendo/Authority_dbtune.org": 0,
+        "http://purl.org/ontology/mo/available_as @http://example.org/shapes/Jamendo/Authority_www.jamendo.com": 0,
+        "http://purl.org/ontology/mo/published_as @http://example.org/shapes/Jamendo/Authority_dbtune.org": 0,
+        "http://purl.org/ontology/mo/recorded_as @http://example.org/shapes/Jamendo/Authority_dbtune.org": 0,
+        "http://purl.org/ontology/mo/time @http://example.org/shapes/Jamendo/Authority_dbtune.org": 0,
+        "http://purl.org/ontology/mo/track @http://example.org/shapes/Jamendo/Authority_dbtune.org": 0,
+        "http://www.holygoat.co.uk/owl/redwood/0.1/tags/taggedWithTag @http://example.org/shapes/Jamendo/Authority_dbtune.org": 0,
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/Jamendo/Authority_dbtune.org": 0,
+        "http://xmlns.com/foaf/0.1/maker @http://example.org/shapes/Jamendo/Authority_dbtune.org": 0
+      },
+      "endpoint_requests": 10,
+      "reused_validation": false
+    },
+    {
+      "label": "http://example.org/shapes/Jamendo/Authority_www.jamendo.com",
+      "focus_nodes": 125948,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {},
+      "endpoint_requests": 1,
+      "reused_validation": false
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [
+    {
+      "kept": "http://example.org/shapes/Jamendo/Authority_artlibre.org",
+      "merged": [
+        "http://example.org/shapes/Jamendo/Authority_creativecommons.org"
+      ]
+    }
+  ],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "predicate": "http://purl.org/NET/c4dm/timeline.owl#onTimeLine"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "predicate": "http://purl.org/ontology/mo/image"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "predicate": "http://purl.org/ontology/mo/license"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "predicate": "http://xmlns.com/foaf/0.1/homepage"
+    },
+    {
+      "shape": "http://example.org/shapes/Jamendo/Authority_dbtune.org",
+      "predicate": "http://xmlns.com/foaf/0.1/img"
+    }
+  ]
+}

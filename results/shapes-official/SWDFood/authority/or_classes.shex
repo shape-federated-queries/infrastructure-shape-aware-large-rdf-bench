@@ -1,0 +1,556 @@
+prefix : <http://example.org/shapes/SWDFood/>
+base <http://example.org/shapes/SWDFood/>
+:Authority {
+    <http://purl.org/dc/elements/1.1/creator> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://www.w3.org/2002/07/owl#Ontology> ];
+    <http://www.w3.org/2002/07/owl#imports> @:Authority_data.semanticweb.org
+}
+:Authority_ai-nlp.info.uniroma2.it {
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://www.w3.org/2002/07/owl#Thing> ]
+}
+:Authority_data.semanticweb.org {
+    <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://xmlns.com/foaf/0.1/name> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Person> ] *;
+    <http://xmlns.com/foaf/0.1/made> @:Authority_data.semanticweb.org *;
+    <http://swrc.ontoware.org/ontology#affiliation> @:Authority_data.semanticweb.org *;
+    <http://xmlns.com/foaf/0.1/mbox_sha1sum> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://xmlns.com/foaf/0.1/based_near> @:Blank_Authority_data.semanticweb.org_based_near OR IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://swrc.ontoware.org/ontology#InProceedings>
+    ] *;
+    <http://swrc.ontoware.org/ontology#abstract> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://xmlns.com/foaf/0.1/family_name> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://xmlns.com/foaf/0.1/firstName> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://data.semanticweb.org/ns/swc/ontology#isPartOf> @:Authority_data.semanticweb.org *;
+    <http://swrc.ontoware.org/ontology#month> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://swrc.ontoware.org/ontology#year> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> @:Blank_Authority_data.semanticweb.org_authorList_2 OR IRI *;
+    <http://purl.org/dc/elements/1.1/title> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://xmlns.com/foaf/0.1/maker> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/2002/07/owl#sameAs> IRI *;
+    <http://purl.org/dc/elements/1.1/creator> @:Authority_data.semanticweb.org *;
+    <http://swrc.ontoware.org/ontology#author> @:Authority_data.semanticweb.org *;
+    <http://swrc.ontoware.org/ontology#url> IRI *;
+    <http://xmlns.com/foaf/0.1/homepage> IRI *;
+    <http://data.semanticweb.org/ns/swc/ontology#holdsRole> @:Blank_Authority_data.semanticweb.org_holdsRole OR IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://xmlns.com/foaf/0.1/Organization>
+    ] *;
+    <http://xmlns.com/foaf/0.1/member> @:Authority_data.semanticweb.org *;
+    <http://data.semanticweb.org/ns/swc/ontology#isSubEventOf> @:Authority_data.semanticweb.org *;
+    <http://purl.org/dc/elements/1.1/subject> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2000/01/rdf-schema#seeAlso> IRI *;
+    <http://xmlns.com/foaf/0.1/page> IRI *;
+    <http://www.w3.org/2002/12/cal/ical#summary> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasRelatedDocument> IRI *;
+    <http://xmlns.com/foaf/0.1/status> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2002/12/cal/ical#dtstart> @:Blank_Authority_data.semanticweb.org_dtend OR IRI *;
+    <http://data.semanticweb.org/ns/swc/ontology#affiliation> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasTopic> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PaperPresentation>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#relatedToEvent> @:Authority_data.semanticweb.org *;
+    <http://data.semanticweb.org/ns/swc/ontology#isRoleAt> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/2002/12/cal/ical#dtend> @:Blank_Authority_data.semanticweb.org_dtend OR IRI *;
+    <http://swrc.ontoware.org/ontology#pages> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2002/12/cal/ical#duration> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> @:Authority_data.semanticweb.org *;
+    <http://data.semanticweb.org/ns/swc/ontology#heldBy> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#TalkEvent>
+    ] *;
+    <http://swrc.ontoware.org/ontology#keywords> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasRole> @:Blank_Authority_data.semanticweb.org_hasRole OR IRI *;
+    <http://data.semanticweb.org/ns/swc/ontology#uuid> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://purl.org/dc/terms/title> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://www.w3.org/2003/01/geo/wgs84_pos#Point>
+    ] *;
+    <http://www.w3.org/2003/01/geo/wgs84_pos#lat> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2003/01/geo/wgs84_pos#long> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq>
+    ] *;
+    <http://purl.org/ontology/bibo/authorList> @:Blank_Authority_data.semanticweb.org_authorList OR IRI *;
+    <http://data.semanticweb.org/ns/swc/ontology#isSuperEventOf> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/2002/12/cal/ical#url> IRI *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasRelatedEvent> @:Authority_data.semanticweb.org *;
+    <http://swrc.ontoware.org/ontology#title> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasLocation> IRI *;
+    <http://xmlns.com/foaf/0.1/workplaceHomepage> IRI *;
+    <http://xmlns.com/foaf/0.1/topic> @:Authority_dbpedia.org OR @:Authority_www.eswc2006.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SessionEvent>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasAcronym> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2002/12/cal/ical#dtstart> <http://www.w3.org/2001/XMLSchema#dateTime> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#WorkshopEvent>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_4> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Chair>
+    ] *;
+    <http://www.w3.org/2002/12/cal/ical#tzid> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Presenter>
+    ] *;
+    <http://www.w3.org/2002/12/cal/ical#dateTime> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Poster>
+    ] *;
+    <http://www.w3.org/2002/12/cal/ical#dtend> <http://www.w3.org/2001/XMLSchema#dateTime> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_5> @:Authority_data.semanticweb.org *;
+    <http://data.semanticweb.org/ns/swc/ontology#partOf> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Paper>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#TutorialEvent>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasPart> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://swrc.ontoware.org/ontology#Proceedings>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#completeGraph> IRI *;
+    <http://data.semanticweb.org/ns/swc/ontology#isPanelistAt> @:Authority_data.semanticweb.org *;
+    <http://swrc.ontoware.org/ontology#booktitle> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#TrackEvent>
+    ] *;
+    <http://swrc.ontoware.org/ontology#editor> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://www.w3.org/2002/07/owl#Thing> ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SessionChair>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#url> IRI *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasRelatedArtefact> IRI *;
+    <http://xmlns.com/foaf/0.1/name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://data.semanticweb.org/ns/swc/ontology#affiliation> IRI *;
+    <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList> @:Blank_Authority_data.semanticweb.org_editorList OR IRI *;
+    <http://www.w3.org/2002/12/cal/ical#description> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://data.semanticweb.org/ns/swc/ontology#paperList> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#KeynoteTalk>
+    ] *;
+    <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasLogo> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PCMember>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#givesKeynoteTalk> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PaperSession>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#speaker> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_6> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SystemDemonstration>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ProgrammeCommitteeMember>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ConferenceEvent>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#homepage> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PanelEvent>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#MeetingRoomPlace>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Place>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#OrganisingCommitteeMember>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#MealEvent>
+    ] *;
+    <http://www.w3.org/2002/12/cal/ical#dtstart> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://purl.org/dc/terms/creator> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SystemDescription>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Sponsorship>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#isProvidedBy> IRI *;
+    <http://data.semanticweb.org/ns/swc/ontology#moderator> @:Authority_data.semanticweb.org *;
+    <http://data.semanticweb.org/ns/swc/ontology#panelist> @:Authority_data.semanticweb.org *;
+    <http://data.semanticweb.org/ns/swc/ontology#moderates> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#BreakEvent>
+    ] *;
+    <http://www.w3.org/2000/01/rdf-schema#comment> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_7> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#WorkshopChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Role>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#WorkshopOrganiser>
+    ] *;
+    <http://www.w3.org/2002/12/cal/ical#date> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ProgrammeChair>
+    ] *;
+    <http://swrc.ontoware.org/ontology#address> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://swrc.ontoware.org/ontology#series> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#GeneralChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#TutorialChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ProceedingsChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PublicityChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SocialEvent>
+    ] *;
+    <http://swrc.ontoware.org/ontology#publisher> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_8> @:Authority_data.semanticweb.org *;
+    <http://data.semanticweb.org/ns/swc/ontology#editorList> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ConferenceVenuePlace>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#LocalOrganiser>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PanelChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PhDSymposiumChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SponsorChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SponsorshipChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PostersChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#WorkshopsChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#TutorialsChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://swrc.ontoware.org/ontology#ConferenceEvent>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#AcademicEvent>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://www.w3.org/2002/07/owl#Ontology>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasAcronym> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://swrc.ontoware.org/ontology#isbn> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Programme>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Delegate>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Group> ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ConferenceOpeningEvent>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ConferenceDinner>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Reception>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#DemoChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PosterChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SemanticWebTechnologiesCoordinator>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#WebmasterandConferenceAdministrator>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#DemoandPostersChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PhDSymposium>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SemanticWebinUseChairs>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SemanticWebTechnologiesCo-ordinator>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Treasurer>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ConferenceChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PrintedProceedingsChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#DogfoodTsar>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ExhibitionChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#IndustryChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SWChallengeChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PosterSession>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://www.w3.org/2002/12/cal/ical#DemoSession>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#DoctoralConsortiumChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#FellowshipChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#LocalChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#LocalOrganisingCommittee>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#MetadataChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PosterandDemoChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SemanticWebChallengeChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SemanticWebIn-UseChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ConferencePCO>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#DevelopersTrackChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#GeneralViceChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#IW3C2Liaison>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PanelsChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#RefereedPaperTrackChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SponsorshipManagers>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#VolunteersChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Proceedings>
+    ] *;
+    <http://data.semanticweb.org/ns/swc/ontology#isLocationFor> @:Authority_data.semanticweb.org *;
+    <http://xmlns.com/foaf/0.1/homepage> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2002/12/cal/ical#dtend> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasProgramme> IRI *;
+    <http://www.w3.org/2002/12/cal/ical#url> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://purl.org/ontology/bibo/editorList> @:Authority_data.semanticweb.org *;
+    <http://swrc.ontoware.org/ontology#volume> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> @:Authority_data.semanticweb.org *;
+    <http://data.semanticweb.org/ns/swc/ontology#hasSponsorship> @:Authority_data.semanticweb.org *;
+    <http://sw.deri.org/2005/08/conf/cfp.owl#involved> @:Authority_data.semanticweb.org *;
+    <http://sw.deri.org/2005/08/conf/cfp.owl#takesplace> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://xmlns.com/foaf/0.1/depiction> @:Authority_sdow2008.semanticweb.org *
+}
+:Authority_dbpedia.org {
+    <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://www.w3.org/2002/07/owl#Thing> ] *
+}
+:Authority_people.aifb.kit.edu {
+    <http://purl.org/dc/terms/creator> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Document> ];
+    <http://www.w3.org/1999/xhtml/vocab#meta> IRI;
+    <http://xmlns.com/foaf/0.1/primaryTopic> @:Authority_data.semanticweb.org
+}
+:Authority_sdow2008.semanticweb.org {
+    <http://purl.org/dc/terms/creator> IRI *;
+    <http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://rdfs.org/sioc/ns#topic> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://sw.deri.org/2005/08/conf/cfp.owl#deadline> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://sw.deri.org/2005/08/conf/cfp.owl#for> @:Authority_data.semanticweb.org *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://sw.deri.org/2005/08/conf/cfp.owl#CallForPapers>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://rdfs.org/sioc/ns#Site> ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://purl.org/rss/1.0/channel> ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://xmlns.com/foaf/0.1/Image> ] *;
+    <http://www.w3.org/1999/xhtml/vocab#alternate> IRI *;
+    <http://www.w3.org/1999/xhtml/vocab#icon> IRI *;
+    <http://www.w3.org/1999/xhtml/vocab#stylesheet> IRI *;
+    <http://xmlns.com/foaf/0.1/primaryTopic> @:Authority_data.semanticweb.org *;
+    <http://purl.org/dc/terms/format> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *
+}
+:Authority_swrc.ontoware.org { <http://www.w3.org/2000/01/rdf-schema#subClassOf> IRI }
+:Authority_tomheath.com {
+    <http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/2001/XMLSchema#string>
+}
+:Authority_www.eswc2006.org {
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://swrc.ontoware.org/ontology#ResearchTopic>
+    ];
+    <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://www.w3.org/2004/02/skos/core#broader> @:Authority_www.eswc2006.org *
+}
+:Blank_Authority_data.semanticweb.org_hasRole {
+    <http://data.semanticweb.org/ns/swc/ontology#heldBy> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SessionChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Presenter>
+    ] *
+}
+:Blank_Authority_data.semanticweb.org_holdsRole {
+    <http://data.semanticweb.org/ns/swc/ontology#isRoleAt> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ProgrammeCommitteeMember>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#WorkshopOrganiser>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#TutorialPresenter>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ProgrammeChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Administrator>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#LocalOrganiser>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#SponsorshipChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PhDSymposiumChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Treasurer>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#DemosChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#Webmaster>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#DogfoodTsar>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#PublicityChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#TutorialsChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#WorkshopsChair>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://data.semanticweb.org/ns/swc/ontology#ConferenceChair>
+    ] *
+}
+:Blank_Authority_data.semanticweb.org_authorList {
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq>
+    ];
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_4> IRI *
+}
+:Blank_Authority_data.semanticweb.org_authorList_2 {
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_4> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_5> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq>
+    ] *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_6> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_7> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_8> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_9> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_10> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_11> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_12> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_13> IRI *;
+    <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> @:Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList *
+}
+:Blank_Authority_data.semanticweb.org_editorList {
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_4> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_5> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_6> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_7> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_10> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_8> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_9> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_11> IRI *
+}
+:Blank_Authority_data.semanticweb.org_dtend {
+    <http://www.w3.org/2002/12/cal/ical#tzid> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://www.w3.org/2002/12/cal/ical#date> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2002/12/cal/ical#dateTime> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [ <http://www.w3.org/2002/07/owl#Thing> ] *
+}
+:Blank_Authority_data.semanticweb.org_based_near {
+    <http://www.w3.org/2003/01/geo/wgs84_pos#lat> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://www.w3.org/2003/01/geo/wgs84_pos#long> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://www.w3.org/2003/01/geo/wgs84_pos#Point>
+    ] *;
+    <http://xmlns.com/foaf/0.1/based_near> IRI *
+}
+:Blank_Blank_Authority_data.semanticweb.org_authorList_2_authorList {
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> IRI;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> IRI
+}

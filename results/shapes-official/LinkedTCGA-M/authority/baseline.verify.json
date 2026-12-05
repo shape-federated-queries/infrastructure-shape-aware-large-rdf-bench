@@ -1,0 +1,25 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LinkedTCGA-M/Authority_tcga.deri.ie",
+      "focus_nodes": 83006609,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://tcga.deri.ie/schema/bcr_patient_barcode @http://example.org/shapes/LinkedTCGA-M/Authority_tcga.deri.ie": 0,
+        "http://tcga.deri.ie/schema/result @http://example.org/shapes/LinkedTCGA-M/Authority_tcga.deri.ie": 0
+      },
+      "endpoint_requests": 3,
+      "reused_validation": false
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [],
+  "iri_options": []
+}

@@ -1,0 +1,159 @@
+{
+  "exact": true,
+  "targets": [
+    {
+      "label": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "focus_nodes": 694400,
+      "nonconformant": 0,
+      "nonconformant_sample": [],
+      "broken_references": {
+        "http://data.linkedmdb.org/resource/movie/actor @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/cinematographer @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/content_rating_system @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/costume_designer @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/country @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/director @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/dubbing_performance @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/editor @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/executive_producer @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/featured_film_location @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_art_director @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_casting_director @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_character @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_collection @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_company @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_crew_gig_film @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_crew_gig_film_job @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_crewmember @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_cut @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_distribution_medium @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_distributor @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_featured_song @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_festival_event @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_film_company_relationship @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_format @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_of_distributor @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_production_designer @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_regional_release_date @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_series @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_set_designer @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_story_contributor @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/film_subject @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/genre @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/location @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/music_contributor @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/performance @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/performance_special_performance_type @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/personal_film_appearance @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/personal_film_appearance_type @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/prequel @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/producer @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/production_company @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/rating @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/sequel @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/story_contributor @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/movie/writer @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://data.linkedmdb.org/resource/oddlinker/linkage_run @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://www.w3.org/2004/02/skos/core#subject @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0,
+        "http://xmlns.com/foaf/0.1/made @http://example.org/shapes/LMDB/Authority_data.linkedmdb.org": 0
+      },
+      "endpoint_requests": 49,
+      "reused_validation": true
+    }
+  ],
+  "coverage": {
+    "uncovered_triples": 0,
+    "uncovered_blank_triples": 0
+  },
+  "merged": [],
+  "overlapping_entities": 0,
+  "iri_regexes": [
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "stem": "http://data.linkedmdb.org/resource/",
+      "broad": false
+    }
+  ],
+  "iri_options": [
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_casting_director_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_distributor_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_featured_song_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_focus_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_festival_sponsor_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_film_company_relationship_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_film_distributor_relationship_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_production_designer_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_regional_release_date_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_screening_venue_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/film_set_designer_freebase_url"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/language"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/movie/relatedBook"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/oddlinker/link_source"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://data.linkedmdb.org/resource/oddlinker/link_target"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://dbpedia.org/property/hasPhotoCollection"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#SeeAlso"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://www.w3.org/2002/07/owl#sameAs"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/based_near"
+    },
+    {
+      "shape": "http://example.org/shapes/LMDB/Authority_data.linkedmdb.org",
+      "predicate": "http://xmlns.com/foaf/0.1/page"
+    }
+  ]
+}

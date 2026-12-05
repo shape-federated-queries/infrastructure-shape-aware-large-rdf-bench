@@ -1,0 +1,32 @@
+<http://example.org/shapes/GeoNames/Authority_sws.geonames.org> {
+    <http://www.geonames.org/ontology#alternateName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://www.geonames.org/ontology#alternateName> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.geonames.org/ontology#childrenFeatures> IRI *;
+    <http://www.geonames.org/ontology#countryCode> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.geonames.org/ontology#featureClass> IRI;
+    <http://www.geonames.org/ontology#featureCode> IRI *;
+    <http://www.geonames.org/ontology#locationMap> IRI;
+    <http://www.geonames.org/ontology#name> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://www.geonames.org/ontology#nearbyFeatures> IRI *;
+    <http://www.geonames.org/ontology#neighbouringFeatures> IRI *;
+    <http://www.geonames.org/ontology#officialName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> *;
+    <http://www.geonames.org/ontology#officialName> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.geonames.org/ontology#parentADM1> @<http://example.org/shapes/GeoNames/Authority_sws.geonames.org> *;
+    <http://www.geonames.org/ontology#parentADM2> @<http://example.org/shapes/GeoNames/Authority_sws.geonames.org> *;
+    <http://www.geonames.org/ontology#parentADM3> @<http://example.org/shapes/GeoNames/Authority_sws.geonames.org> *;
+    <http://www.geonames.org/ontology#parentADM4> @<http://example.org/shapes/GeoNames/Authority_sws.geonames.org> *;
+    <http://www.geonames.org/ontology#parentCountry> @<http://example.org/shapes/GeoNames/Authority_sws.geonames.org> *;
+    <http://www.geonames.org/ontology#parentFeature> @<http://example.org/shapes/GeoNames/Authority_sws.geonames.org> *;
+    <http://www.geonames.org/ontology#population> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.geonames.org/ontology#postalCode> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.geonames.org/ontology#wikipediaArticle> IRI *;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
+        <http://www.geonames.org/ontology#Feature>
+    ];
+    <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://www.w3.org/2002/07/owl#sameAs> IRI *;
+    <http://www.w3.org/2003/01/geo/wgs84_pos#alt> <http://www.w3.org/2001/XMLSchema#string> *;
+    <http://www.w3.org/2003/01/geo/wgs84_pos#lat> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://www.w3.org/2003/01/geo/wgs84_pos#long> <http://www.w3.org/2001/XMLSchema#string>;
+    <http://xmlns.com/foaf/0.1/page> IRI *
+}

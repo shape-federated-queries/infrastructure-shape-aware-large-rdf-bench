@@ -1,0 +1,1001 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Activity",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Activity> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Actor",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Actor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AdministrativeRegion",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AdministrativeRegion> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AdultActor",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AdultActor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Aircraft",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Aircraft> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Airline",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Airline> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Airport",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Airport> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Album",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Album> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Ambassador",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Ambassador> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AmericanFootballLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AmericanFootballLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AmericanFootballPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AmericanFootballPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AmericanFootballTeam",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AmericanFootballTeam> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Amphibian",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Amphibian> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AnatomicalStructure",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AnatomicalStructure> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Animal",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Animal> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Arachnid",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Arachnid> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Archaea",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Archaea> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Architect",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Architect> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Artery",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Artery> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Artist",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Artist> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Astronaut",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Astronaut> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Athlete",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Athlete> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AustralianFootballLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AustralianFootballLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AutoRacingLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AutoRacingLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Automobile",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Automobile> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_AutomobileEngine",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/AutomobileEngine> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Award",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Award> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Bacteria",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Bacteria> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_BadmintonPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/BadmintonPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Band",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Band> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_BaseballLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/BaseballLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_BaseballPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/BaseballPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_BasketballLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/BasketballLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_BasketballPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/BasketballPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Beverage",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Beverage> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Bird",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Bird> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_BodyOfWater",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/BodyOfWater> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Bone",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Bone> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Book",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Book> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Boxer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Boxer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Brain",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Brain> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Bridge",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Bridge> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_BritishRoyalty",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/BritishRoyalty> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Broadcast",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Broadcast> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Building",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Building> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_CanadianFootballLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/CanadianFootballLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_CanadianFootballTeam",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/CanadianFootballTeam> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Canal",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Canal> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Cardinal",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Cardinal> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Cave",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Cave> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Chancellor",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Chancellor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_ChemicalCompound",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/ChemicalCompound> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_ChristianBishop",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/ChristianBishop> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_City",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/City> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Cleric",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Cleric> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_ClubMoss",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/ClubMoss> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_College",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/College> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_CollegeCoach",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/CollegeCoach> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Colour",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Colour> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Comedian",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Comedian> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_ComicsCharacter",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/ComicsCharacter> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_ComicsCreator",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/ComicsCreator> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Company",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Company> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Congressman",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Congressman> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Conifer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Conifer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Continent",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Continent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Convention",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Convention> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Country",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Country> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_CricketLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/CricketLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Cricketer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Cricketer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Criminal",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Criminal> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Crustacean",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Crustacean> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Currency",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Currency> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Cycad",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Cycad> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Cyclist",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Cyclist> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Device",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Device> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Disease",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Disease> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Drug",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Drug> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_EducationalInstitution",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/EducationalInstitution> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Embryology",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Embryology> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_EthnicGroup",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/EthnicGroup> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Eukaryote",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Eukaryote> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_EurovisionSongContestEntry",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/EurovisionSongContestEntry> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Event",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Event> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Fern",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Fern> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_FictionalCharacter",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/FictionalCharacter> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_FieldHockeyLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/FieldHockeyLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_FigureSkater",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/FigureSkater> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Film",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Film> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_FilmFestival",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/FilmFestival> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Fish",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Fish> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_FloweringPlant",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/FloweringPlant> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_FormulaOneRacer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/FormulaOneRacer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Fungus",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Fungus> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_GaelicGamesPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/GaelicGamesPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Game",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Game> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Ginkgo",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Ginkgo> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Gnetophytes",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Gnetophytes> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Governor",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Governor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_GrandPrix",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/GrandPrix> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Grape",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Grape> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_GreenAlga",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/GreenAlga> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_GridironFootballPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/GridironFootballPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_HandballLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/HandballLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_HistoricPlace",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/HistoricPlace> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_HockeyTeam",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/HockeyTeam> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Hospital",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Hospital> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_IceHockeyLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/IceHockeyLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_IceHockeyPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/IceHockeyPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Infrastructure",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Infrastructure> FILTER(isIRI(?s)) } } UNION { SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Road> FILTER(isIRI(?s)) } } }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_InlineHockeyLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/InlineHockeyLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Insect",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Insect> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Island",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Island> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Journalist",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Journalist> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Judge",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Judge> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_LacrosseLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/LacrosseLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Lake",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Lake> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Language",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Language> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_LaunchPad",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/LaunchPad> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Legislature",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Legislature> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Lighthouse",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Lighthouse> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_LunarCrater",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/LunarCrater> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Lymph",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Lymph> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Magazine",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Magazine> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Mammal",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Mammal> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Mayor",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Mayor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MeanOfTransportation",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MeanOfTransportation> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MemberOfParliament",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MemberOfParliament> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MilitaryConflict",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MilitaryConflict> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MilitaryPerson",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MilitaryPerson> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MilitaryUnit",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MilitaryUnit> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MixedMartialArtsEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MixedMartialArtsEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MixedMartialArtsLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MixedMartialArtsLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Model",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Model> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Mollusca",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Mollusca> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Monarch",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Monarch> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Monument",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Monument> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Moss",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Moss> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MotorcycleRacingLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MotorcycleRacingLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Mountain",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Mountain> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MountainRange",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MountainRange> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Muscle",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Muscle> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MusicFestival",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MusicFestival> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MusicGenre",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MusicGenre> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Musical",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Musical> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MusicalArtist",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MusicalArtist> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_MusicalWork",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/MusicalWork> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_NascarDriver",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/NascarDriver> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_NationalCollegiateAthleticAssociationAthlete",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/NationalCollegiateAthleticAssociationAthlete> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Nerve",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Nerve> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Newspaper",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Newspaper> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Non-ProfitOrganisation",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Non-ProfitOrganisation> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_OfficeHolder",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/OfficeHolder> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_OlympicResult",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/OlympicResult> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Olympics",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Olympics> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Organisation",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Organisation> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Park",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Park> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_dbpedia.org_Person",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Person> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_PersonFunction",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/PersonFunction> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Philosopher",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Philosopher> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Place",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Place> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Planet",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Planet> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Plant",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Plant> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_PlayboyPlaymate",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/PlayboyPlaymate> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_PokerPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/PokerPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Politician",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Politician> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_PoloLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/PoloLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Pope",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Pope> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_PopulatedPlace",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/PopulatedPlace> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_President",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/President> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_PrimeMinister",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/PrimeMinister> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_ProtectedArea",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/ProtectedArea> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Protein",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Protein> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Race",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Race> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_RadioStation",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/RadioStation> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_RecordLabel",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/RecordLabel> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Reptile",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Reptile> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_River",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/River> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Rocket",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Rocket> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_RugbyLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/RugbyLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_RugbyPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/RugbyPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Saint",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Saint> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Sales",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Sales> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_School",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/School> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Scientist",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Scientist> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Senator",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Senator> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Settlement",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Settlement> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Ship",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Ship> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_ShoppingMall",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/ShoppingMall> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Single",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Single> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SiteOfSpecialScientificInterest",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SiteOfSpecialScientificInterest> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SkiArea",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SkiArea> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Skyscraper",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Skyscraper> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SoccerClub",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SoccerClub> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SoccerLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SoccerLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SoccerManager",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SoccerManager> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SoccerPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SoccerPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SoftballLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SoftballLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Software",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Software> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Song",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Song> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SpaceMission",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SpaceMission> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SpaceShuttle",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SpaceShuttle> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SpaceStation",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SpaceStation> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Spacecraft",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Spacecraft> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Species",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Species> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SpeedwayLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SpeedwayLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Sport",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Sport> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SportsEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SportsEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SportsLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SportsLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SportsTeam",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SportsTeam> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Stadium",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Stadium> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Station",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Station> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Stream",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Stream> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_SupremeCourtOfTheUnitedStatesCase",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/SupremeCourtOfTheUnitedStatesCase> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_TelevisionEpisode",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/TelevisionEpisode> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_TelevisionShow",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/TelevisionShow> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_TennisLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/TennisLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_TennisPlayer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/TennisPlayer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Town",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Town> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_TradeUnion",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/TradeUnion> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_University",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/University> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Valley",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Valley> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Vein",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Vein> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_VideoGame",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/VideoGame> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_VideogamesLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/VideogamesLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Village",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Village> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_VoiceActor",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/VoiceActor> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_VolleyballLeague",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/VolleyballLeague> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Weapon",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Weapon> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Website",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Website> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_WineRegion",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/WineRegion> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_WomensTennisAssociationTournament",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/WomensTennisAssociationTournament> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Work",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Work> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_WorldHeritageSite",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/WorldHeritageSite> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Wrestler",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Wrestler> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_WrestlingEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/WrestlingEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Writer",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/Writer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_YearInSpaceflight",
+      "selector": "SELECT ?s WHERE { ?s a <http://dbpedia.org/ontology/YearInSpaceflight> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class__Feature",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.opengis.net/gml/_Feature> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Class",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2002/07/owl#Class> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_DatatypeProperty",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2002/07/owl#DatatypeProperty> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_FunctionalProperty",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2002/07/owl#FunctionalProperty> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_ObjectProperty",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2002/07/owl#ObjectProperty> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Ontology",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2002/07/owl#Ontology> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Thing",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2002/07/owl#Thing> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_Concept",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2004/02/skos/core#Concept> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Class_xmlns.com_Person",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Person> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Authority_dbpedia.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) MINUS { ?s a ?c FILTER(isIRI(?c)) } } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dbpedia.org\") }"
+    },
+    {
+      "label": "http://example.org/shapes/DBPedia-Subset/Authority_upload.wikimedia.org",
+      "selector": "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) MINUS { ?s a ?c FILTER(isIRI(?c)) } } } FILTER(REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://upload.wikimedia.org\") }"
+    }
+  ]
+}

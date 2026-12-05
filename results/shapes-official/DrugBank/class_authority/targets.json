@@ -1,0 +1,37 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_Property",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_Class",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2000/01/rdf-schema#Class> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_drug_interactions",
+      "selector": "SELECT ?s WHERE { ?s a <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drug_interactions> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_drugs",
+      "selector": "SELECT ?s WHERE { ?s a <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugs> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_enzymes",
+      "selector": "SELECT ?s WHERE { ?s a <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/enzymes> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_references",
+      "selector": "SELECT ?s WHERE { ?s a <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/references> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_targets",
+      "selector": "SELECT ?s WHERE { ?s a <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/targets> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/DrugBank/Class_Offer",
+      "selector": "SELECT ?s WHERE { ?s a <http://www4.wiwiss.fu-berlin.de/drugbank/vocab/resource/class/Offer> FILTER(isIRI(?s)) }"
+    }
+  ]
+}

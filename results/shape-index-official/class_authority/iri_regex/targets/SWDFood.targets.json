@@ -1,0 +1,533 @@
+{
+  "family": "class_authority",
+  "targets": [
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_AcademicEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#AcademicEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_BreakEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#BreakEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Chair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Chair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferenceChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferenceDinner",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceDinner> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferenceOpeningEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceOpeningEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferencePCO",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferencePCO> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ConferenceVenuePlace",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceVenuePlace> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Delegate",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Delegate> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DemoChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#DemoChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DemoandPostersChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#DemoandPostersChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DevelopersTrackChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#DevelopersTrackChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DoctoralConsortiumChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#DoctoralConsortiumChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_DogfoodTsar",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#DogfoodTsar> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ExhibitionChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ExhibitionChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_FellowshipChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#FellowshipChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_GeneralChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#GeneralChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_GeneralViceChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#GeneralViceChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_IW3C2Liaison",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#IW3C2Liaison> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_IndustryChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#IndustryChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_KeynoteTalk",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#KeynoteTalk> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_LocalChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#LocalChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_LocalOrganiser",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#LocalOrganiser> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_LocalOrganisingCommittee",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#LocalOrganisingCommittee> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_MealEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#MealEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_MeetingRoomPlace",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#MeetingRoomPlace> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_MetadataChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#MetadataChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_OrganisingCommitteeMember",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#OrganisingCommitteeMember> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PCMember",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PCMember> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PanelChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PanelChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PanelEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PanelEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PanelsChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PanelsChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Paper",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Paper> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PaperPresentation",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PaperPresentation> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PaperSession",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PaperSession> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PhDSymposium",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PhDSymposium> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PhDSymposiumChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PhDSymposiumChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Place",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Place> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Poster",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Poster> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PosterChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PosterChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PosterSession",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PosterSession> FILTER(isIRI(?s)) } } UNION { SELECT ?s WHERE { ?s a <http://www.w3.org/2002/12/cal/ical#DemoSession> FILTER(isIRI(?s)) } } }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PosterandDemoChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PosterandDemoChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PostersChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PostersChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Presenter",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Presenter> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PrintedProceedingsChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PrintedProceedingsChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_Proceedings",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Proceedings> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ProceedingsChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ProceedingsChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Programme",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Programme> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ProgrammeChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ProgrammeChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ProgrammeCommitteeMember",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ProgrammeCommitteeMember> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_PublicityChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PublicityChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Reception",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Reception> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_RefereedPaperTrackChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#RefereedPaperTrackChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Role",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Role> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SWChallengeChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SWChallengeChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebChallengeChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SemanticWebChallengeChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebIn-UseChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SemanticWebIn-UseChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebTechnologiesCo-ordinator",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SemanticWebTechnologiesCo-ordinator> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebTechnologiesCoordinator",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SemanticWebTechnologiesCoordinator> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SemanticWebinUseChairs",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SemanticWebinUseChairs> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SessionChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SessionChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SessionEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SessionEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SocialEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SocialEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SponsorChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SponsorChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Sponsorship",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Sponsorship> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SponsorshipChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SponsorshipChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SponsorshipManagers",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SponsorshipManagers> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SystemDemonstration",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SystemDemonstration> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_SystemDescription",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SystemDescription> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TalkEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#TalkEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TrackEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#TrackEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Treasurer",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Treasurer> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TutorialChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#TutorialChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TutorialEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#TutorialEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_TutorialsChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#TutorialsChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_VolunteersChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#VolunteersChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WebmasterandConferenceAdministrator",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#WebmasterandConferenceAdministrator> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WorkshopChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#WorkshopChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WorkshopEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#WorkshopEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WorkshopOrganiser",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#WorkshopOrganiser> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_WorkshopsChair",
+      "selector": "SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#WorkshopsChair> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_channel",
+      "selector": "SELECT ?s WHERE { ?s a <http://purl.org/rss/1.0/channel> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Site",
+      "selector": "SELECT ?s WHERE { ?s a <http://rdfs.org/sioc/ns#Site> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_CallForPapers",
+      "selector": "SELECT ?s WHERE { ?s a <http://sw.deri.org/2005/08/conf/cfp.owl#CallForPapers> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_ConferenceEvent",
+      "selector": "SELECT ?s WHERE { ?s a <http://swrc.ontoware.org/ontology#ConferenceEvent> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_InProceedings",
+      "selector": "SELECT ?s WHERE { ?s a <http://swrc.ontoware.org/ontology#InProceedings> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings",
+      "selector": "SELECT ?s WHERE { ?s a <http://swrc.ontoware.org/ontology#Proceedings> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_ResearchTopic",
+      "selector": "SELECT ?s WHERE { ?s a <http://swrc.ontoware.org/ontology#ResearchTopic> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Seq",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Ontology",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2002/07/owl#Ontology> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Thing",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2002/07/owl#Thing> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Point",
+      "selector": "SELECT ?s WHERE { ?s a <http://www.w3.org/2003/01/geo/wgs84_pos#Point> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Document",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Document> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Group",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Group> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Image",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Image> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Organization",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Organization> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Class_Person",
+      "selector": "SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Person> FILTER(isIRI(?s)) }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_data.semanticweb.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://data.semanticweb.org\") MINUS { ?s a ?c FILTER(isIRI(?c)) } }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_dbpedia.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://dbpedia.org\") MINUS { ?s a ?c FILTER(isIRI(?c)) } }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_swrc.ontoware.org",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://swrc.ontoware.org\") MINUS { ?s a ?c FILTER(isIRI(?c)) } }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Authority_tomheath.com",
+      "selector": "SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s) && REPLACE(STR(?s), \"^([^:/?#]+:(//[^/?#]*)?).*$\", \"$1\") = \"http://tomheath.com\") MINUS { ?s a ?c FILTER(isIRI(?c)) } }"
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_ConferenceDinner_dtend",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceDinner> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtend> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceDinner> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Reception> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtend> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Reception> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_ConferenceDinner",
+        "predicate": "http://www.w3.org/2002/12/cal/ical#dtend"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_dtend",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtend> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#TutorialEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtend> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#TutorialEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#WorkshopEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtend> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#WorkshopEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+        "predicate": "http://www.w3.org/2002/12/cal/ical#dtend"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_data.semanticweb.org_ConferenceEvent_based_near",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://xmlns.com/foaf/0.1/based_near> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_data.semanticweb.org_ConferenceEvent",
+        "predicate": "http://xmlns.com/foaf/0.1/based_near"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_ConferenceOpeningEvent_hasRole",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#ConferenceOpeningEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://data.semanticweb.org/ns/swc/ontology#hasRole> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PaperSession> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://data.semanticweb.org/ns/swc/ontology#hasRole> ?s FILTER(isBlank(?s)) } } }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_ConferenceOpeningEvent",
+        "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRole"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_KeynoteTalk_dtstart",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#KeynoteTalk> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PanelEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } UNION { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#PaperPresentation> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.w3.org/2002/12/cal/ical#dtstart> ?s FILTER(isBlank(?s)) } } }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_KeynoteTalk",
+        "predicate": "http://www.w3.org/2002/12/cal/ical#dtstart"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_Paper_authorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Paper> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_Paper",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Poster> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_Poster",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_SystemDescription_authorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#SystemDescription> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_SystemDescription",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_TalkEvent_hasRole",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#TalkEvent> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://data.semanticweb.org/ns/swc/ontology#hasRole> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_TalkEvent",
+        "predicate": "http://data.semanticweb.org/ns/swc/ontology#hasRole"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://swrc.ontoware.org/ontology#InProceedings> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://purl.org/ontology/bibo/authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_InProceedings",
+        "predicate": "http://purl.org/ontology/bibo/authorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_InProceedings_authorList_2",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://swrc.ontoware.org/ontology#InProceedings> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_InProceedings",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_swrc.ontoware.org_Proceedings_editorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://swrc.ontoware.org/ontology#Proceedings> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_swrc.ontoware.org_Proceedings",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#editorList"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_Organization_based_near",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Organization> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://xmlns.com/foaf/0.1/based_near> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_Organization",
+        "predicate": "http://xmlns.com/foaf/0.1/based_near"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Class_Person_holdsRole",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Person> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://data.semanticweb.org/ns/swc/ontology#holdsRole> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Class_Person",
+        "predicate": "http://data.semanticweb.org/ns/swc/ontology#holdsRole"
+      }
+    },
+    {
+      "label": "http://example.org/shapes/SWDFood/Blank_Blank_Class_Poster_authorList_authorList",
+      "selector": "SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT DISTINCT ?s WHERE { { SELECT ?r WHERE { { SELECT ?s WHERE { ?s a <http://data.semanticweb.org/ns/swc/ontology#Poster> FILTER(isIRI(?s)) } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) } } BIND(?s AS ?r) } } ?r <http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList> ?s FILTER(isBlank(?s)) }",
+      "origin": {
+        "referrer": "http://example.org/shapes/SWDFood/Blank_Class_Poster_authorList",
+        "predicate": "http://www.cs.vu.nl/~mcaklein/onto/swrc_ext/2005/05#authorList"
+      }
+    }
+  ]
+}
