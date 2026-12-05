@@ -23,6 +23,8 @@
         repo: "{{ comunica_repo }}"
         dest: "{{ client_dir }}/comunica"
         version: "{{ comunica_commit }}"
+        # The submodule is fetched by the next task, over HTTPS: the git module would use its SSH URL.
+        recursive: false
       register: comunica
 
     # The submodule URL is SSH (git@github.com:); the client has no GitHub key, and the repository is
@@ -46,21 +48,42 @@
         fail_msg: "shex-to-summary is at {{ submodule.stdout }}, expected {{ shex_to_summary_commit }}"
         quiet: true
 
+    # The commits of the last completed build: a provisioning interrupted before the end of the build builds again
+    # on the next run, although the clone is then unchanged.
+    - name: Read the commits of the last build
+      ansible.builtin.command:
+        cmd: cat "{{ client_dir }}/comunica.built"
+      register: built
+      changed_when: false
+      failed_when: false
+
+    - name: Decide whether to build
+      ansible.builtin.set_fact:
+        build_commits: "{{ comunica_commit }} {{ shex_to_summary_commit }}"
+        build_needed: "{{ comunica.changed or built.stdout != comunica_commit ~ ' ' ~ shex_to_summary_commit }}"
+
     # Comunica depends on the built submodule (a file: dependency), so it is built first.
     - name: Build shex-to-summary
       ansible.builtin.shell:
         cmd: bun install --frozen-lockfile && bun run build
         chdir: "{{ client_dir }}/comunica/external/shex-to-summary"
-      when: comunica.changed
+      when: build_needed | bool
 
     # Its postinstall builds the TypeScript, the components and the engines.
     - name: Install and build Comunica
       ansible.builtin.shell:
-        cmd: corepack enable --install-directory /tmp/corepack && /tmp/corepack/yarn install --frozen-lockfile
+        cmd: mkdir -p "{{ client_dir }}/corepack" && corepack enable --install-directory "{{ client_dir }}/corepack" && "{{ client_dir }}/corepack/yarn" install --frozen-lockfile
         chdir: "{{ client_dir }}/comunica"
       environment:
         COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
-      when: comunica.changed
+      when: build_needed | bool
+
+    - name: Record the commits of the build
+      ansible.builtin.copy:
+        dest: "{{ client_dir }}/comunica.built"
+        content: "{{ build_commits }}"
+        mode: "0644"
+      when: build_needed | bool
 
     - name: Copy fedbench
       ansible.posix.synchronize:
