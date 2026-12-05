@@ -1,0 +1,34 @@
+# Fetch the LargeRDFBench queries and their official results on the laptop (make inputs), from the Zenodo record of
+# the data the endpoints serve, md5-checked, into inputs/queries/ and inputs/results/. Rerunning does nothing when the
+# archives are already there with the right md5.
+- name: Fetch the queries and the official results
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Create the folders
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/{{ inputs_dir }}/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: "{{ zenodo_inputs.keys() | list }}"
+
+    - name: Download the archives
+      ansible.builtin.get_url:
+        url: "{{ item.value.url }}"
+        dest: "{{ playbook_dir }}/{{ inputs_dir }}/{{ item.key }}.zip"
+        checksum: "md5:{{ item.value.md5 }}"
+        mode: "0644"
+      loop: "{{ zenodo_inputs | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+      register: archives
+
+    - name: Unpack them
+      ansible.builtin.unarchive:
+        src: "{{ playbook_dir }}/{{ inputs_dir }}/{{ item.item.key }}.zip"
+        dest: "{{ playbook_dir }}/{{ inputs_dir }}/{{ item.item.key }}"
+      loop: "{{ archives.results }}"
+      loop_control:
+        label: "{{ item.item.key }}"
+      when: item.changed

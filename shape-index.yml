@@ -2,8 +2,8 @@
 # closed and written as ShExJ, the targets, and shape-index.ttl naming the endpoints by placeholder,
 # in results/shape-index-official/<family>/<profile>/. The result is committed and shipped by bench.yml,
 # so a benchmark run never parses the ShExC again (the parser is quadratic in the file size:
-# DBPedia-Subset's class_authority shapes take minutes). Rerun only when the shapes change. Needs
-# shex-to-summary at shex_to_summary_commit in shape_index_tool_dir. Run with `make shape-index`.
+# DBPedia-Subset's class_authority shapes take minutes). Rerun only when the shapes change. It clones
+# shex-to-summary at shex_to_summary_commit into shape_index_tool_dir. Needs Bun. Run with `make shape-index`.
 - name: Build the shape indexes of the experiments
   hosts: localhost
   connection: local
@@ -21,6 +21,18 @@
           unknown experiments {{ bench_experiments | difference(bench_all_experiments) | join(', ') }};
           known: {{ bench_all_experiments | join(', ') }}
         quiet: true
+
+    - name: Clone shex-to-summary at its commit
+      ansible.builtin.git:
+        repo: "{{ shex_to_summary_repo }}"
+        dest: "{{ tool }}"
+        version: "{{ shex_to_summary_commit }}"
+
+    - name: Install its dependencies
+      ansible.builtin.command:
+        cmd: bun install --frozen-lockfile
+        chdir: "{{ tool }}"
+      changed_when: false
 
     - name: Read the commit of shex-to-summary
       ansible.builtin.command: git -C {{ tool | quote }} rev-parse HEAD

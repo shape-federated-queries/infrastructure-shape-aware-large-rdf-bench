@@ -11,6 +11,10 @@ results/*
 results/**/*.log
 results/**/*.tar.gz
 
+# The queries and official results (make inputs), and the shex-to-summary of make shape-index
+/inputs/
+/tools/
+
 # Ansible artifacts
 *.retry
 

@@ -21,7 +21,7 @@ DRY_REPETITIONS := 1
 PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.yml \
 	bench-check.yml shape-index.yml fedup-summary.yml fedup-progress.yml fedup-results.yml \
 	client.yml bench.yml bench-progress.yml bench-results.yml bench-partial.yml endpoints-check.yml endpoints-restart.yml \
-	ask-reach.yml ask-reach-progress.yml ask-reach-results.yml
+	ask-reach.yml ask-reach-progress.yml ask-reach-results.yml inputs.yml
 
 # Ansible runs from this repo's uv project (pyproject.toml, uv.lock), pinned to the
 # ansible-core that still manages the wall's Python 3.8 nodes.
@@ -29,7 +29,7 @@ UV_RUN := uv run --frozen
 
 .PHONY: deps ping check deploy serve health stop shapes shapes-progress shapes-results \
 	bench-check shape-index fedup-summary fedup-progress fedup-results client bench bench-progress bench-results \
-	endpoints-check endpoints-restart dry-run bench-partial ask-reach ask-reach-progress ask-reach-results
+	endpoints-check endpoints-restart dry-run bench-partial ask-reach ask-reach-progress ask-reach-results inputs
 
 deps:        # Install the Ansible collections this repo needs
 	$(UV_RUN) ansible-galaxy collection install -r requirements.yml
@@ -61,7 +61,10 @@ shapes-progress: # Per node: DONE, FAILED (exit code), running or not started, a
 shapes-results:  # Fetch the shapes of every DONE node into results/shapes/ and serve it in experiment mode again
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(LIMIT_ARG) shapes-results.yml
 
-bench-check:     # Preflight on the laptop: every experiment has the official shapes of every dataset, none NOT exact
+inputs:          # Fetch the queries and the official results from Zenodo into inputs/ (md5-checked)
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) inputs.yml
+
+bench-check: inputs # Preflight on the laptop: every experiment has the official shapes of every dataset, none NOT exact
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) bench-check.yml
 
 shape-index:     # Build the committed shape index of every experiment from the official shapes, on the laptop (once)
@@ -76,7 +79,7 @@ fedup-progress:  # Per node: DONE, FAILED (exit code), running or not started, a
 fedup-results:   # Fetch the FedUP summaries into results/summaries/fedup/ and merge them into fedup-h0.nq
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) fedup-results.yml
 
-ask-reach: endpoints-check # Compute the ASK reach of every experiment's shape index on the client, detached
+ask-reach: inputs endpoints-check # Compute the ASK reach of every experiment's shape index on the client, detached
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) ask-reach.yml
 
 ask-reach-progress: # The client's ASK reach: DONE, FAILED, running or not started, the experiments done and their time

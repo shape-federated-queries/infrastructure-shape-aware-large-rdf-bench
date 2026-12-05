@@ -25,6 +25,11 @@ enable_nat: true
 # --- Data (LargeRDFBench Interoperable Edition, Zenodo record 22140177) -------
 zenodo_zip_url: https://zenodo.org/api/records/22140177/files/rdf_datasets.zip/content
 zenodo_zip_md5: d3b1dcedf94af4114d7a75f8f0fa141b
+# The queries and their official results, from the same record, fetched on the laptop by make inputs.
+zenodo_inputs:
+  queries: { url: "https://zenodo.org/api/records/22140177/files/queries.zip/content", md5: 10a2e5fb7a69ff9da66d9d5bf977a77e }
+  results: { url: "https://zenodo.org/api/records/22140177/files/results.zip/content", md5: e8218af0cafdc1e7e168cdbd9ac1d9bb }
+inputs_dir: inputs                                    # queries/ and results/, git-ignored
 data_dir: "{{ ansible_env.HOME }}/data"
 # Zip member for each dataset (flat at the zip root; extensions differ).
 rdf_files:
@@ -98,15 +103,15 @@ bench_endpoint_placeholder: "urn:dataset:"
 # only ships inputs and fetches results.
 bench_shapes_dir: results/shapes-official
 bench_shape_index_dir: results/shape-index-official   # <family>/<profile>/: built once by make shape-index, committed
-# The shex-to-summary checkout that make shape-index runs, on the laptop (at shex_to_summary_commit).
-shape_index_tool_dir: ../../coding/comunica/external/shex-to-summary
+# The shex-to-summary checkout that make shape-index runs, on the laptop, cloned at shex_to_summary_commit (git-ignored).
+shape_index_tool_dir: tools/shex-to-summary
 bench_summaries_dir: results/summaries                # fedup/<Dataset>.nq and fedup-h0.nq: fetched by fedup-results
 bench_results_dir: results/bench                      # <stamp>/: fetched by bench-results
-bench_queries_dir: ../../coding/benchmark/queries     # the 32 LargeRDFBench queries, unchanged
+bench_queries_dir: "{{ inputs_dir }}/queries"         # the 32 LargeRDFBench queries, unchanged (make inputs)
 # The queries of the benchmark, by the prefix of their name: the simple (S1-S14) and complex (C1-C10) ones. The large
 # data queries (B1-B8) are left out.
 bench_query_prefixes: [S, C]
-bench_expected_dir: ../../coding/benchmark/results    # the official results (.srj)
+bench_expected_dir: "{{ inputs_dir }}/results"        # the official results (.srj) (make inputs)
 # bench-results fetches the report, the run.json files, the timings and the shape indexes, and with this the raw
 # outputs too: per (engine, query) every answer, every run with the time of every answer, and the peak memory.
 bench_fetch_raw: true
