@@ -122,8 +122,8 @@ fedup_marker_dir: "{{ ansible_env.HOME }}/fedup-status"
 # its shex-to-summary submodule (both repositories are public). client.yml checks that the
 # submodule is at shex_to_summary_commit.
 comunica_repo: https://github.com/constraintAutomaton/comunica.git
-comunica_commit: b61d92fc590c7912c5e24c5a1d634f2f8ad16787
-shex_to_summary_commit: 06c3bffbd7541976c46f0139d99aec5e2565d2f0
+comunica_commit: 1c93b858f542312c532f28c308b43af2efbcc48e
+shex_to_summary_commit: 95ffe860ef8522245922dfea54cfca9be88a8ec6
 node_version: 24.17.0
 bun_version: 1.3.14
 # The client node (inventory group `client`).
