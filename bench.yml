@@ -83,10 +83,15 @@
         src: "{{ playbook_dir }}/{{ item.src }}"
         dest: "{{ inputs }}/{{ item.dest }}"
         delete: true
-        rsync_opts: ["--exclude=*.log"]
+        rsync_opts: "{{ ['--exclude=*.log'] + item.filter | default([]) }}"
       loop:
         - { src: "{{ bench_shape_index_dir }}/", dest: shape-index-official/ }
-        - { src: "{{ bench_queries_dir }}/", dest: queries/ }
+        # Only the queries of bench_query_prefixes; --delete-excluded removes the others shipped by an earlier run.
+        - src: "{{ bench_queries_dir }}/"
+          dest: queries/
+          filter: >-
+            {{ bench_query_prefixes | map('regex_replace', '^(.*)$', '--include=\1*.sparql') | list
+               + ['--exclude=*', '--delete-excluded'] }}
         - { src: "{{ bench_expected_dir }}/", dest: expected/ }
         - { src: "{{ bench_summaries_dir }}/fedup-h0.nq", dest: summaries/fedup-h0.nq }
       loop_control:

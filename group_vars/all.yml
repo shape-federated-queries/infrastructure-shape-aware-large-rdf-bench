@@ -103,6 +103,9 @@ shape_index_tool_dir: ../../coding/comunica/external/shex-to-summary
 bench_summaries_dir: results/summaries                # fedup/<Dataset>.nq and fedup-h0.nq: fetched by fedup-results
 bench_results_dir: results/bench                      # <stamp>/: fetched by bench-results
 bench_queries_dir: ../../coding/benchmark/queries     # the 32 LargeRDFBench queries, unchanged
+# The queries of the benchmark, by the prefix of their name: the simple (S1-S14) and complex (C1-C10) ones. The large
+# data queries (B1-B8) are left out.
+bench_query_prefixes: [S, C]
 bench_expected_dir: ../../coding/benchmark/results    # the official results (.srj)
 # bench-results fetches the report, the run.json files, the timings and the shape indexes, and with this the raw
 # outputs too: per (engine, query) every answer, every run with the time of every answer, and the peak memory.

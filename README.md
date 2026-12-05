@@ -302,8 +302,9 @@ holds the output tree above plus `run.log`.
 
 ## 6. Benchmark
 
-Runs the 32 LargeRDFBench queries, unchanged, with stock Comunica, FedUP and SASS (with its stages)
-over the 13 endpoints, and checks the answers against the official results. Every heavy step runs on
+Runs the simple and complex LargeRDFBench queries (S1–S14, C1–C10, `bench_query_prefixes`), unchanged, with
+stock Comunica, FedUP and SASS (with its stages) over the 13 endpoints, and checks the answers against the official
+results. The large data queries (B1–B8) are left out. Every heavy step runs on
 the wall, detached in `screen` with `DONE` / `FAILED` markers, so the laptop can be closed between
 starting a run and fetching it.
 
