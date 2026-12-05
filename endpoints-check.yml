@@ -1,7 +1,7 @@
 # Check that every endpoint is ready for the benchmark (make endpoints-check), before a dry run or a run:
 #   1. on its node, the QLever container runs in experiment mode (cache off);
-#   2. from the client, as the benchmark queries it, it answers ASK { ?s ?p ?o } with true and a SELECT with
-#      LIMIT 10 with 10 rows, each within endpoints_check_timeout seconds.
+#   2. from the client, by its IPv4 address as the benchmark queries it, it answers ASK { ?s ?p ?o } with true and a
+#      SELECT with LIMIT 10 with 10 rows, each within endpoints_check_timeout seconds.
 # An endpoint left in shapes mode, or hung on an earlier query, fails the check. make endpoints-restart restarts
 # them all.
 - name: Check the cache mode of every endpoint
@@ -26,8 +26,20 @@
   gather_facts: false
   vars:
     endpoints: "{{ groups['qlever'] | sort }}"
-    url: "http://{{ hostvars[item].ansible_host }}:{{ hostvars[item].endpoint_port }}/sparql"
+    # By IPv4 address, as the benchmark queries them (bench.yml).
+    url: "http://{{ (ipv4.results | selectattr('item', '==', item) | first).stdout }}:{{ hostvars[item].endpoint_port }}/sparql"
   tasks:
+    - name: Resolve the IPv4 address of every endpoint, on the client
+      ansible.builtin.shell: >-
+        set -o pipefail &&
+        getent ahostsv4 {{ hostvars[item].ansible_host }} | awk 'NR == 1 { print $1 }'
+      args:
+        executable: /bin/bash
+      loop: "{{ endpoints }}"
+      register: ipv4
+      changed_when: false
+      failed_when: ipv4.rc != 0 or ipv4.stdout is not match('^[0-9]+(\\.[0-9]+){3}$')
+
     - name: Ask every endpoint
       ansible.builtin.uri:
         url: "{{ url }}?query=ASK%7B%3Fs%20%3Fp%20%3Fo%7D"

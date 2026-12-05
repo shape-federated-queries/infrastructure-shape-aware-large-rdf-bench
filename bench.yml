@@ -26,11 +26,24 @@
   vars:
     inputs: "{{ client_dir }}/inputs"
     stamp: "{{ ansible_date_time.iso8601_basic_short }}"
+    # By IPv4 address: the wall names also resolve to IPv6 addresses the client cannot reach, and Node.js tries
+    # IPv6 first, waiting 250 ms before each fallback to IPv4 (autoSelectFamily).
     endpoints: >-
-      {{ rdf_files.keys() | map('extract', hostvars) | map(attribute='ansible_host')
+      {{ ipv4.results | map(attribute='stdout')
          | zip(rdf_files.keys() | map('extract', hostvars) | map(attribute='endpoint_port'))
          | map('join', ':') | map('regex_replace', '^(.*)$', 'http://\1/sparql') | list }}
   tasks:
+    - name: Resolve the IPv4 address of every endpoint, on the client
+      ansible.builtin.shell: >-
+        set -o pipefail &&
+        getent ahostsv4 {{ hostvars[item].ansible_host }} | awk 'NR == 1 { print $1 }'
+      args:
+        executable: /bin/bash
+      loop: "{{ rdf_files.keys() | list }}"
+      register: ipv4
+      changed_when: false
+      failed_when: ipv4.rc != 0 or ipv4.stdout is not match('^[0-9]+(\\.[0-9]+){3}$')
+
     - name: Check the FedUP summary is fetched and merged
       ansible.builtin.stat:
         path: "{{ playbook_dir }}/{{ bench_summaries_dir }}/fedup-h0.nq"
