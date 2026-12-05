@@ -141,3 +141,5 @@ reach_timeout_ms: 600000
 # The heap limit of every Node.js process of the run (engine, fedbench), in MB: a margin over the default of about
 # 2 GB, on a 15 GB client where one query process runs at a time.
 bench_node_heap_mb: 8192
+# The queries of the run, comma-separated (make bench ONLY=...); empty for all of them.
+bench_only: ""

@@ -14,7 +14,7 @@ set -uo pipefail
 source "$1"
 : "${DIR:?}" "${RESULTS:?}" "${MARKERS:?}" "${STAMP:?}" "${EXPERIMENTS:?}"
 : "${REPETITIONS:?}" "${TIMEOUT:?}" "${TRACE:?}" "${REFERENCE_ENGINES:?}" "${SHAPE_ENGINES:?}" "${REACH_TIMEOUT_MS:?}"
-: "${NODE_HEAP_MB:?}"
+: "${NODE_HEAP_MB:?}" "${ONLY?}"
 # Inherited by every Node.js process: the query processes of fedbench run with this heap limit.
 export NODE_OPTIONS="--max-old-space-size=$NODE_HEAP_MB"
 
@@ -50,6 +50,8 @@ fedbench() { node "$DIR/runner/lib/cli.ts" "$@"; }
 common=(--comunica "$DIR/comunica" --endpoints "$inputs/endpoints.json" --queries "$inputs/queries"
   --repetitions "$REPETITIONS" --timeout "$TIMEOUT")
 if [ "$TRACE" = true ]; then common+=(--trace); fi
+# A dry run restricts the queries; the report then lists the others as not run.
+if [ -n "$ONLY" ]; then common+=(--only "$ONLY"); fi
 
 # 1. The reference engines, with the FedUP summary bound to the endpoints.
 sed -f "$inputs/bind.sed" "$inputs/summaries/fedup-h0.nq" > "$work/fedup-h0.nq"

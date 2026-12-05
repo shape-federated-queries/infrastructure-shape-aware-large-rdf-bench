@@ -27,6 +27,8 @@ const measured = (statistics: unknown): unknown => ({
   firstAnswerTime: expect.any(Number) as number,
   answerTimes: [ expect.any(Number), expect.any(Number), expect.any(Number) ] as number[],
   results: 3,
+  // The SHA-256 of the three answers, each with its variables sorted, the answers sorted and joined by newlines.
+  answersDigest: '624a7f7c2ceb770b6ffeefdf4765c786e4a8d1a90f9b9d3b5416006ea86488f8',
   requests: { 'data:': 1 },
   statistics,
 });
@@ -62,7 +64,6 @@ describe('runQuery', () => {
     const output = await runQuery(stock, join(FIXTURES, 'queries/S1.sparql'), SETTINGS);
     const statistics = { strategy: 'sass', planningTime: 2, assignments: 1, patternSources: 2 };
     expect(output).toEqual({
-      engineCreationTime: expect.any(Number) as number,
       peakMemory: expect.any(Number) as number,
       answers: ANSWERS,
       warmup: measured(statistics),
@@ -128,7 +129,7 @@ describe('runQuery', () => {
     const answers = [{ x: '<http://a>' }];
     // Three executions of 300 ms: 900 ms in all, but none exceeds the timeout of 500 ms.
     expect(await run('steady', 0.5))
-      .toEqual({ engineCreationTime: 7, peakMemory: 42, answers, warmup: measure, runs: [ measure, measure ] });
+      .toEqual({ peakMemory: 42, answers, warmup: measure, runs: [ measure, measure ] });
     expect(await run('slow-run', 0.5)).toEqual({
       error: 'timeout after 0.5 s', timedOutExecution: 2, answers, warmup: measure, runs: [ measure ],
     });

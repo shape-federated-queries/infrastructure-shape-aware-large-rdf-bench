@@ -11,7 +11,10 @@
  *   {"start": "warmup" | k}                       an execution starts (the runner times each one);
  *   {"warmup": <run, with its answers>}           the warmup ended;
  *   {"run": <run>}                                the k-th measured run ended;
- *   {"done": {"engineCreationTime", "peakMemory"}} or {"error", "peakMemory"}  the process ends.
+ *   {"done": {"peakMemory"}} or {"error", "peakMemory"}  the process ends.
+ *
+ * Every execution records the digest of its answers (`answersDigest`, the SHA-256 of their sorted canonical form),
+ * so that the runs, whose answers are not kept, can be compared with the warmup, whose answers are.
  *
  * Usage: node run-query.cjs <comunica folder> <config file> <summary path or -> <query file> <endpoints json>
  *          <repetitions> [trace]
@@ -23,6 +26,7 @@
  *
  */
 const { Buffer } = require('node:buffer');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -89,6 +93,12 @@ function reportFirstSelection(statistics) {
   return statistics;
 }
 
+/** The SHA-256 of a multiset of answers: of each answer with its variables sorted, the answers sorted. */
+function answersDigest(answers) {
+  const lines = answers.map(answer => JSON.stringify(Object.keys(answer).sort().map(name => [ name, answer[name] ])));
+  return createHash('sha256').update(lines.sort().join('\n')).digest('hex');
+}
+
 async function run(engine, query, endpoints, traced) {
   const statistics = reportFirstSelection([]);
   const requests = {};
@@ -128,6 +138,7 @@ async function run(engine, query, endpoints, traced) {
     firstAnswerTime: answerTimes[0] ?? null,
     answerTimes,
     results: answers.length,
+    answersDigest: answersDigest(answers),
     requests,
     statistics: record,
     answers,
@@ -135,12 +146,10 @@ async function run(engine, query, endpoints, traced) {
 }
 
 (async() => {
-  const created = performance.now();
   const engine = await new QueryEngineFactory().create({
     configPath,
     mainModulePath: path.join(comunica, 'engines/query-sparql'),
   });
-  const engineCreationTime = performance.now() - created;
   const query = fs.readFileSync(queryFile, 'utf8');
   const endpoints = JSON.parse(fs.readFileSync(endpointsFile, 'utf8'));
   emit({ start: 'warmup' });
@@ -150,7 +159,7 @@ async function run(engine, query, endpoints, traced) {
     const { answers: _answers, ...measured } = await run(engine, query, endpoints, false);
     emit({ run: measured });
   }
-  emit({ done: { engineCreationTime, peakMemory: peakMemory() } });
+  emit({ done: { peakMemory: peakMemory() } });
   process.exit(0);
 })().catch((error) => {
   emit({ error: String(error?.stack ?? error), peakMemory: peakMemory() });

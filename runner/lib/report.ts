@@ -41,7 +41,6 @@ export interface QueryRow {
   readonly requestsPerEndpoint: Readonly<Record<string, number>> | null;
   /** The median planning time (the source selection) of the measured runs. */
   readonly planningTime: number | null;
-  readonly engineCreationTime: number | null;
   /** The time of loading the summary, in the warmup (for a shape index, building the LCGs). */
   readonly summaryLoadTime: number | null;
   /** The execution time of the warmup, which loads the summary and is not measured. */
@@ -63,8 +62,12 @@ export interface QueryRow {
 export interface RunMeasure {
   readonly executionTime: number;
   readonly firstAnswerTime: number | null;
+  /** The time of every answer, from the start of the run, in order. */
+  readonly answerTimes: readonly number[];
   readonly requests: number;
   readonly planningTime: number | null;
+  /** Whether the run gave the same multiset of answers as the warmup (by digest), or null without digests. */
+  readonly sameAnswersAsWarmup: boolean | null;
 }
 
 interface PruningStage {
@@ -96,13 +99,13 @@ interface Measured {
   readonly executionTime: number;
   readonly firstAnswerTime: number | null;
   readonly answerTimes: readonly number[];
+  readonly answersDigest?: string;
   readonly requests: Readonly<Record<string, number>>;
   readonly statistics: Statistics | null;
 }
 
 /** The output of a query process that succeeded. */
 interface Output {
-  readonly engineCreationTime: number;
   readonly peakMemory: number;
   readonly answers: readonly Answer[];
   readonly warmup: Measured;
@@ -185,13 +188,20 @@ function selectionFields(statistics: Statistics, expected: Expected | undefined)
   };
 }
 
-/** The measures of measured runs. */
-function measuresOf(runs: readonly Measured[]): RunMeasure[] {
+/**
+ * The measures of measured runs, their answers compared with those of the warmup; not for a query with a LIMIT,
+ * whose runs may return different answers among the same complete set.
+ */
+function measuresOf(runs: readonly Measured[], warmup: Measured | undefined, limited: boolean): RunMeasure[] {
   return runs.map(run => ({
     executionTime: run.executionTime,
     firstAnswerTime: run.firstAnswerTime,
+    answerTimes: run.answerTimes,
     requests: Object.values(run.requests).reduce((sum, count) => sum + count, 0),
     planningTime: run.statistics?.planningTime ?? null,
+    sameAnswersAsWarmup: limited || run.answersDigest === undefined || warmup?.answersDigest === undefined ?
+      null :
+      run.answersDigest === warmup.answersDigest,
   }));
 }
 
@@ -211,7 +221,7 @@ export function queryRow(
   const empty = {
     results: null, expected: null, reference: null, correct: null, missing: null, extra: null, sameBagAsStock: null,
     soundSelection: null, missingSources: [], executionTime: null, firstAnswerTime: null, requests: null,
-    requestsPerEndpoint: null, planningTime: null, engineCreationTime: null, summaryLoadTime: null,
+    requestsPerEndpoint: null, planningTime: null, summaryLoadTime: null,
     warmupTime: null, peakMemory: null, runs: [], assignments: null,
     patternSources: null, askQueries: null, stages: {}, pruning: null,
   };
@@ -228,7 +238,7 @@ export function queryRow(
       ...selection === undefined ? {} : selectionFields(selection, expected),
       peakMemory: typeof output?.peakMemory === 'number' ? output.peakMemory : null,
       warmupTime: warmup?.executionTime ?? null,
-      runs: measuresOf((output?.runs ?? []) as Measured[]),
+      runs: measuresOf((output?.runs ?? []) as Measured[], warmup, hasLimit(queryText)),
     };
   }
   const { answers, runs, warmup } = output;
@@ -244,7 +254,7 @@ export function queryRow(
         { expected: stock.length, reference: 'stock', correct: sameBag(answers, stock), missing: null, extra: null };
   }
   const limited = hasLimit(queryText);
-  const measures = measuresOf(runs);
+  const measures = measuresOf(runs, warmup, limited);
   return {
     query,
     status: 'ok',
@@ -257,7 +267,6 @@ export function queryRow(
     requests: median(measures.map(run => run.requests)),
     requestsPerEndpoint: runs[0]?.requests ?? null,
     planningTime: median(measures.flatMap(run => run.planningTime === null ? [] : [ run.planningTime ])),
-    engineCreationTime: output.engineCreationTime,
     ...selectionFields(statistics, expected),
     warmupTime: warmup.executionTime,
     peakMemory: output.peakMemory,
@@ -294,6 +303,8 @@ export interface EngineSummary {
   readonly unchecked: number;
   readonly sameBagAsStock: number;
   readonly differentBagFromStock: number;
+  /** The measured runs whose answers differ from those of the warmup of their query. */
+  readonly runsWithDifferentAnswers: number;
   readonly unsoundSelections: number;
   /** The queries every engine of the experiment completed, over which the totals and means are taken. */
   readonly commonQueries: number;
@@ -331,6 +342,7 @@ EngineSummary {
     unchecked: rows.filter(row => row.status === 'ok' && row.correct === null).length,
     sameBagAsStock: rows.filter(row => row.sameBagAsStock === true).length,
     differentBagFromStock: rows.filter(row => row.sameBagAsStock === false).length,
+    runsWithDifferentAnswers: rows.reduce((sum, row) => sum + row.runs.filter(run => run.sameAnswersAsWarmup === false).length, 0),
     unsoundSelections: rows.filter(row => row.soundSelection === false).length,
     commonQueries: shared.length,
     requestsTotal: shared.reduce((sum, row) => sum + (row.requests ?? 0), 0),

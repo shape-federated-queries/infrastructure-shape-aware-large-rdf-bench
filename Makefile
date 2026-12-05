@@ -10,6 +10,9 @@ LIMIT_ARG := $(if $(LIMIT),--limit $(LIMIT))
 # Restrict the benchmark to some experiments, e.g. EXPERIMENTS=authority/iri_regex,class_authority/baseline
 EXPERIMENTS ?=
 EXPERIMENTS_ARG := $(if $(EXPERIMENTS),-e experiments=$(EXPERIMENTS))
+# Restrict the benchmark to some queries (a dry run), e.g. ONLY=B4,S1
+ONLY ?=
+ONLY_ARG := $(if $(ONLY),-e bench_only=$(ONLY))
 PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.yml \
 	bench-check.yml shape-index.yml fedup-summary.yml fedup-progress.yml fedup-results.yml \
 	client.yml bench.yml bench-progress.yml bench-results.yml
@@ -70,7 +73,7 @@ client:          # Provision the benchmark client: Node.js, Bun, Comunica at its
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) client.yml
 
 bench: bench-check # Start the benchmark on the client, detached: ASK reach, runs, report
-	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) bench.yml
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) $(ONLY_ARG) bench.yml
 
 bench-progress:  # The client's run: DONE, FAILED, running or not started, the last log lines and the steps done
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-progress.yml

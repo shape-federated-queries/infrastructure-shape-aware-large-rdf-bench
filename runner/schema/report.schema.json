@@ -39,12 +39,21 @@
       "description": "The measures of one measured run.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["executionTime", "firstAnswerTime", "requests", "planningTime"],
+      "required": ["executionTime", "firstAnswerTime", "answerTimes", "requests", "planningTime", "sameAnswersAsWarmup"],
       "properties": {
         "executionTime": { "type": "number" },
         "firstAnswerTime": { "$ref": "#/definitions/nullableNumber" },
+        "answerTimes": {
+          "description": "The time of every answer, from the start of the run, in order.",
+          "type": "array",
+          "items": { "type": "number" }
+        },
         "requests": { "type": "integer", "minimum": 0 },
-        "planningTime": { "$ref": "#/definitions/nullableNumber" }
+        "planningTime": { "$ref": "#/definitions/nullableNumber" },
+        "sameAnswersAsWarmup": {
+          "description": "Whether the run gave the same multiset of answers as the warmup, by the digest of their answers; null for a query with a LIMIT.",
+          "$ref": "#/definitions/nullableBoolean"
+        }
       }
     },
     "pruning": {
@@ -63,7 +72,7 @@
       "required": [
         "query", "status", "error", "results", "expected", "reference", "correct", "missing", "extra",
         "sameBagAsStock", "soundSelection", "missingSources", "executionTime", "firstAnswerTime", "requests",
-        "requestsPerEndpoint", "planningTime", "engineCreationTime", "summaryLoadTime", "warmupTime", "peakMemory",
+        "requestsPerEndpoint", "planningTime", "summaryLoadTime", "warmupTime", "peakMemory",
         "runs", "assignments", "patternSources",
         "askQueries", "stages", "pruning"
       ],
@@ -97,7 +106,6 @@
           "oneOf": [{ "$ref": "#/definitions/counts" }, { "type": "null" }]
         },
         "planningTime": { "description": "The median over the measured runs.", "$ref": "#/definitions/nullableNumber" },
-        "engineCreationTime": { "$ref": "#/definitions/nullableNumber" },
         "summaryLoadTime": {
           "description": "The time of loading the summary in the warmup; for a shape index, building the LCGs.",
           "$ref": "#/definitions/nullableNumber"
@@ -123,7 +131,7 @@
       "additionalProperties": false,
       "required": [
         "experiment", "engine", "queries", "ok", "timeouts", "errors", "correct", "incorrect", "unchecked",
-        "sameBagAsStock", "differentBagFromStock", "unsoundSelections", "commonQueries", "requestsTotal",
+        "sameBagAsStock", "differentBagFromStock", "runsWithDifferentAnswers", "unsoundSelections", "commonQueries", "requestsTotal",
         "executionTimeGeometricMean", "planningTimeGeometricMean", "summaryLoadTimeMedian", "patternSourcesTotal", "pruning"
       ],
       "properties": {
@@ -138,6 +146,7 @@
         "unchecked": { "type": "integer", "minimum": 0 },
         "sameBagAsStock": { "type": "integer", "minimum": 0 },
         "differentBagFromStock": { "type": "integer", "minimum": 0 },
+        "runsWithDifferentAnswers": { "type": "integer", "minimum": 0 },
         "unsoundSelections": { "type": "integer", "minimum": 0 },
         "commonQueries": { "type": "integer", "minimum": 0 },
         "requestsTotal": { "type": "number", "minimum": 0 },

@@ -25,13 +25,14 @@ node lib/cli.ts run --comunica <comunica> --endpoints endpoints.json --queries <
 
 `endpoints.json` is the list of the endpoint URLs. Every (engine, query) runs in its own Node process
 (`lib/run-query.cjs`), which loads Comunica from `<comunica>/engines/query-sparql`. The process:
-- builds the engine (`engineCreationTime`);
+- builds the engine;
 - runs the query once to warm up, which loads the summary, and keeps the answers of that run; with `--trace`,
   only this run records what each stage of the source selection pruned, so that tracing never slows down a
   measured run;
 - runs it `--repetitions` more times, measuring the execution time, the time of every answer (`answerTimes`,
   from the start of the run), the time to the first answer and the HTTP requests per endpoint, after clearing the
-  HTTP cache;
+  HTTP cache; every execution records the digest of its answers (`answersDigest`), so that the answers of the runs,
+  which are not kept, are compared with those of the warmup, which are;
 - prints the statistics of its first source selection as soon as it ends, so that a run killed by its timeout,
   or that crashes, still reports its source selection;
 - reports its peak memory (`peakMemory`, the resident set size in bytes).
@@ -91,7 +92,8 @@ queries have a LIMIT, so they are only checked by count.
 - `experiments`: one entry per (experiment, engine), with one row per query:
   - the status and the check;
   - the medians of the execution time, of the time to the first answer, of the planning time and of the requests,
-    the requests per endpoint, and every measured run (`runs`);
+    the requests per endpoint, and every measured run (`runs`, with the time of every answer, and whether it gave the
+    same answers as the warmup);
   - the time of the warmup, the peak memory of the process;
   - the assignments, the (pattern, source) pairs, the ASK queries and the stage counters, also for a run that
     failed after its source selection;

@@ -29,7 +29,7 @@ if (config === 'slow-run') {
       await sleep();
       emit({ run: RUN });
     }
-    emit({ done: { engineCreationTime: 7, peakMemory: 42 } });
+    emit({ done: { peakMemory: 42 } });
   })();
 } else if (config.endsWith('sleep')) {
   setTimeout(() => undefined, 60_000);

@@ -12,34 +12,33 @@ const A: Answer = { x: '<http://a>' };
 const B: Answer = { x: '<http://b>' };
 const SELECT = 'SELECT * WHERE { ?x ?p ?o }';
 
-/** The output of a query process with two measured runs. */
+/** The output of a query process with two measured runs, the first with the answers of the warmup, not the second. */
 function output(answers: Answer[], statistics: Record<string, unknown> | null = null): Record<string, unknown> {
-  const run = (executionTime: number, first: number | null, requests: Record<string, number>): unknown =>
-    ({ executionTime, firstAnswerTime: first, answerTimes: first === null ? [] : [ first ], results: answers.length,
-      requests, statistics });
+  const run = (executionTime: number, first: number | null, requests: Record<string, number>, digest: string): unknown =>
+    ({ executionTime, firstAnswerTime: first, answerTimes: first === null ? [] : [ first, first + 1 ],
+      results: answers.length, answersDigest: digest, requests, statistics });
   return {
-    engineCreationTime: 50,
     peakMemory: 123_456_789,
     answers,
-    warmup: run(9, 1, { e1: 9 }),
-    runs: [ run(10, 2, { e1: 2, e2: 1 }), run(30, null, { e1: 4, e2: 1 }) ],
+    warmup: run(9, 1, { e1: 9 }, 'd0'),
+    runs: [ run(10, 2, { e1: 2, e2: 1 }, 'd0'), run(30, null, { e1: 4, e2: 1 }, 'd1') ],
   };
 }
 
 const NOTHING = {
   results: null, expected: null, reference: null, correct: null, missing: null, extra: null, sameBagAsStock: null,
   soundSelection: null, missingSources: [], executionTime: null, firstAnswerTime: null, requests: null,
-  requestsPerEndpoint: null, planningTime: null, engineCreationTime: null, summaryLoadTime: null, warmupTime: null,
+  requestsPerEndpoint: null, planningTime: null, summaryLoadTime: null, warmupTime: null,
   peakMemory: null, runs: [], assignments: null, patternSources: null, askQueries: null, stages: {}, pruning: null,
 };
 /** The measures of `output`, whose runs have the planning time `planningTime`. */
 function measures(planningTime: number | null): Record<string, unknown> {
   return {
     executionTime: 20, firstAnswerTime: 2, requests: 4, requestsPerEndpoint: { e1: 2, e2: 1 }, planningTime,
-    engineCreationTime: 50, warmupTime: 9, peakMemory: 123_456_789,
+    warmupTime: 9, peakMemory: 123_456_789,
     runs: [
-      { executionTime: 10, firstAnswerTime: 2, requests: 3, planningTime },
-      { executionTime: 30, firstAnswerTime: null, requests: 5, planningTime },
+      { executionTime: 10, firstAnswerTime: 2, answerTimes: [ 2, 3 ], requests: 3, planningTime, sameAnswersAsWarmup: true },
+      { executionTime: 30, firstAnswerTime: null, answerTimes: [], requests: 5, planningTime, sameAnswersAsWarmup: false },
     ],
   };
 }
@@ -109,8 +108,21 @@ describe('queryRow', () => {
       ...NOTHING,
       peakMemory: 2_000_000,
       warmupTime: 9,
-      runs: [{ executionTime: 10, firstAnswerTime: 2, requests: 3, planningTime: 6 }],
+      runs: [{ executionTime: 10, firstAnswerTime: 2, answerTimes: [ 2, 3 ], requests: 3, planningTime: 6, sameAnswersAsWarmup: true }],
     });
+  });
+
+  it('compares the answers of a run with the warmup only when both have a digest', () => {
+    const run = { executionTime: 10, firstAnswerTime: null, answerTimes: [], requests: {}, statistics: null };
+    const row = queryRow('S1', SELECT, {
+      peakMemory: 1, answers: [], warmup: run, runs: [ run, { ...run, answersDigest: 'd0' }],
+    }, undefined, undefined);
+    expect(row.runs.map(measure => measure.sameAnswersAsWarmup)).toEqual([ null, null ]);
+  });
+
+  it('does not compare the answers of the runs of a query with a LIMIT, which may differ', () => {
+    const limited = queryRow('C4', `${SELECT} LIMIT 1`, output([ A ]), undefined, undefined);
+    expect(limited.runs.map(measure => measure.sameAnswersAsWarmup)).toEqual([ null, null ]);
   });
 
   it('checks the answers against an official result, and reads the statistics of the warmup', () => {
@@ -208,6 +220,8 @@ describe('summaries', () => {
       unchecked: 1,
       sameBagAsStock: 0,
       differentBagFromStock: 0,
+      // The second run of S1 and of S2; S3 timed out and S4 has no measured run.
+      runsWithDifferentAnswers: 2,
       unsoundSelections: 0,
       commonQueries: 2,
       requestsTotal: 4,
