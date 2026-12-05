@@ -18,20 +18,26 @@
     - name: Install Node.js and Bun
       ansible.builtin.include_tasks: tasks/install_js.yml
 
+    # The submodule URL is SSH (git@github.com:); the client has no GitHub key, and the repositories are public, so
+    # every git command of the client fetches them over HTTPS, the fetch of an existing clone, which also fetches the
+    # submodule, included.
+    - name: Fetch GitHub over HTTPS
+      ansible.builtin.command:
+        cmd: "git config --global url.https://github.com/.insteadOf git@github.com:"
+      changed_when: false
+
     - name: Clone Comunica at its commit
       ansible.builtin.git:
         repo: "{{ comunica_repo }}"
         dest: "{{ client_dir }}/comunica"
         version: "{{ comunica_commit }}"
-        # The submodule is fetched by the next task, over HTTPS: the git module would use its SSH URL.
+        # The submodule is updated by the next task.
         recursive: false
       register: comunica
 
-    # The submodule URL is SSH (git@github.com:); the client has no GitHub key, and the repository is
-    # public, so it is fetched over HTTPS.
     - name: Fetch the shex-to-summary submodule
       ansible.builtin.command:
-        cmd: git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init
+        cmd: git submodule update --init
         chdir: "{{ client_dir }}/comunica"
       changed_when: comunica.changed
 
