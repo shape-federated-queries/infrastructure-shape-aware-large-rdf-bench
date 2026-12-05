@@ -1,0 +1,71 @@
+# Ship the inputs of the benchmark to the client (in `inputs`): the committed shape indexes, the queries of
+# bench_query_prefixes, the official results and the FedUP summary; and write the endpoints, by IPv4 address, with the
+# bindings of the endpoint placeholders to them and back. Used by bench.yml and ask-reach.yml, so that the ASK reach
+# and the runs use the same endpoints and inputs.
+#
+# By IPv4 address: the wall names also resolve to IPv6 addresses the client cannot reach, and Node.js tries IPv6
+# first, waiting 250 ms before each fallback to IPv4 (autoSelectFamily).
+- name: Resolve the IPv4 address of every endpoint, on the client
+  ansible.builtin.shell: >-
+    set -o pipefail &&
+    getent ahostsv4 {{ hostvars[item].ansible_host }} | awk 'NR == 1 { print $1 }'
+  args:
+    executable: /bin/bash
+  loop: "{{ rdf_files.keys() | list }}"
+  register: ipv4
+  changed_when: false
+  failed_when: ipv4.rc != 0 or ipv4.stdout is not match('^[0-9]+(\\.[0-9]+){3}$')
+
+- name: List the endpoints
+  ansible.builtin.set_fact:
+    endpoints: >-
+      {{ ipv4.results | map(attribute='stdout')
+         | zip(rdf_files.keys() | map('extract', hostvars) | map(attribute='endpoint_port'))
+         | map('join', ':') | map('regex_replace', '^(.*)$', 'http://\1/sparql') | list }}
+
+- name: Create the input folders
+  ansible.builtin.file:
+    path: "{{ inputs }}/{{ item }}"
+    state: directory
+    mode: "0755"
+  loop: [summaries, queries, expected, shape-index-official]
+
+- name: Copy the inputs
+  ansible.posix.synchronize:
+    src: "{{ playbook_dir }}/{{ item.src }}"
+    dest: "{{ inputs }}/{{ item.dest }}"
+    delete: true
+    rsync_opts: "{{ ['--exclude=*.log'] + item.filter | default([]) }}"
+  loop:
+    - { src: "{{ bench_shape_index_dir }}/", dest: shape-index-official/ }
+    # Only the queries of bench_query_prefixes; --delete-excluded removes the others shipped by an earlier run.
+    - src: "{{ bench_queries_dir }}/"
+      dest: queries/
+      filter: >-
+        {{ bench_query_prefixes | map('regex_replace', '^(.*)$', '--include=\1*.sparql') | list
+           + ['--exclude=*', '--delete-excluded'] }}
+    - { src: "{{ bench_expected_dir }}/", dest: expected/ }
+    - { src: "{{ bench_summaries_dir }}/fedup-h0.nq", dest: summaries/fedup-h0.nq }
+  loop_control:
+    label: "{{ item.dest }}"
+
+- name: Write the endpoints, and the bindings of the placeholders to them and back
+  ansible.builtin.copy:
+    dest: "{{ inputs }}/{{ item.name }}"
+    content: "{{ item.content }}"
+    mode: "0644"
+  loop:
+    - name: endpoints.json
+      content: "{{ endpoints | to_nice_json }}\n"
+    - name: bind.sed
+      content: |
+        {% for dataset, url in rdf_files.keys() | zip(endpoints) %}
+        s|<{{ bench_endpoint_placeholder }}{{ dataset }}>|<{{ url }}>|g
+        {% endfor %}
+    - name: unbind.sed
+      content: |
+        {% for dataset, url in rdf_files.keys() | zip(endpoints) %}
+        s|<{{ url }}>|<{{ bench_endpoint_placeholder }}{{ dataset }}>|g
+        {% endfor %}
+  loop_control:
+    label: "{{ item.name }}"

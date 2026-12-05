@@ -319,22 +319,45 @@ once; the SASS engines (`sass-s1`, `sass-s12`, `sass`, `sass-noask`) run per exp
 | Shape index of every experiment: the official shapes closed and written as ShExJ, the targets, and `shape-index.ttl`, in `results/shape-index-official/<family>/<profile>/`. Committed; rerun only when the shapes change | laptop, once (minutes) | `make shape-index` |
 | FedUP summary of the data each node serves, in parallel | the 13 endpoint nodes, detached | `make fedup-summary`, `make fedup-progress` |
 | Fetch and merge it into `results/summaries/fedup-h0.nq` (+ `.sha256`, `fedup-h0.timings.json`) | laptop | `make fedup-results` |
-| Provision the client: Node.js, Bun, Comunica at `comunica_commit` with its shex-to-summary submodule (checked against `shex_to_summary_commit`), built, and fedbench | the client node | `make client` |
-| Run: the ASK reach of every experiment's shape index against the endpoints, the engines, and the report | the client, detached | `make bench`, `make bench-progress` |
+| Provision the client: Node.js, Bun, Comunica at `comunica_commit` with its shex-to-summary submodule (checked against `shex_to_summary_commit`), built, fedbench, and the key that restarts the endpoints | the client node | `make client` |
+| Restart every endpoint and check each answers from the client | the endpoint nodes | `make endpoints-restart` (`make endpoints-check` only checks) |
+| ASK reach of every experiment's shape index against the endpoints, then fetch it into `results/shape-index-official/`. Committed; rerun only when the shapes or the data change | the client, detached (once) | `make ask-reach`, `make ask-reach-progress`, `make ask-reach-results` |
+| Dry run: 2 experiments, S1 and C4, 1 measured run | the client, detached | `make dry-run` |
+| Run: the engines, with the committed shape indexes and their ASK reach, and the report | the client, detached | `make bench` |
+| Follow it: the pairs done, the timeouts, the errors and a rough end time; fetch what it has produced so far, with a report of it | laptop | `make bench-progress`, `make bench-partial` |
 | Fetch the report, the `run.json` files, the timings, the log and the ASK reach | laptop | `make bench-results` |
 
 The shape index is built once and committed because reading the ShExC is slow: the parser of
 @shexjs is quadratic in the size of the file (its lexer copies the rest of the input after every
 token), and DBPedia-Subset's `class_authority` shapes are 1 MB. The engines read the ShExJ, which
-is fast. The ASK reach depends on the endpoints of a swap-in, so it is a result of each run.
+is fast.
+
+The ASK reach is computed once and committed in the same way, like the shapes: it depends on the data the endpoints
+serve, not on a run, and the endpoints are named by placeholders. `make ask-reach` computes it for every experiment
+on the client, one experiment after the other, with at most `reach_concurrency` queries at once, and `make
+ask-reach-results` fetches `<family>/<profile>/shape-index-reach.ttl` next to each `shape-index.ttl`, with
+`ask-reach/timings.jsonl` (the time, exit code and failed queries of each experiment, a cost of building the summary
+to report next to the shape generation and the FedUP summary), `ask-reach/run.json` (the shex-to-summary commit, the
+endpoints and the settings) and `ask-reach/run.log`. The run refuses to start without the reach of every experiment.
 
 The client is the 14th node of the slice (`n084-11`), the `client` group of `inventory.yml`. `make
-ping LIMIT=bench-client` checks it is reachable. `make bench` first checks that every endpoint
-serves in experiment mode (`make serve MODE=experiment`).
+ping LIMIT=bench-client` checks it is reachable. `make bench` and `make dry-run` first check that
+every endpoint serves in experiment mode (`make serve MODE=experiment`) and answers from the client
+(`make endpoints-check`), then restart every endpoint before the run starts.
+
+A query that exceeds its timeout is killed, and QLever may go on evaluating the requests of the killed
+process, slowing down the next queries. After every timed-out query, the run therefore restarts every
+endpoint and waits until each answers (`files/restart_endpoints.sh`, fedbench `--after-timeout`), and
+stops if it cannot. The client restarts them with its own key (`~/.ssh/bench_restart`, made by `make
+client`), which every endpoint node authorizes for one forced command only, the restart of its QLever
+container.
+
+The endpoints are queried by their IPv4 address: the wall names also resolve to IPv6 addresses the
+client cannot reach, and Node.js tries IPv6 first, waiting 250 ms before each fallback to IPv4.
 
 The summaries name each endpoint by the placeholder `urn:dataset:<Dataset>`, so the versioned files
 do not depend on a swap-in. On the client, `bench.yml` writes `bind.sed` and `unbind.sed` from the
-inventory, which rewrite the placeholders to `http://<ansible_host>:<endpoint_port>/sparql` and back.
+inventory, which rewrite the placeholders to `http://<IPv4 address>:<endpoint_port>/sparql` and back.
 
 On the client:
 - `~/bench/comunica/`, `~/bench/runner/` (fedbench), `~/bench/inputs/` (the committed shape
@@ -342,14 +365,15 @@ On the client:
   `~/bench/bench.env` (the settings of the run);
 - `~/bench-results/<stamp>/`:
   - `reference/` (stock, FedUP);
-  - `<family>/<profile>/` (the SASS engines, and `shape-index/shape-index-reach.ttl`, the shape
-    index with its ASK reach, with the placeholders);
+  - `<family>/<profile>/` (the SASS engines);
   - `report.json`;
-  - `timings.jsonl`: one JSON line per step, with its time and exit code (ASK reach, each set of
-    runs, the report);
+  - `timings.jsonl`: one JSON line per step, with its time and exit code (each set of runs, the
+    report);
 - `~/bench.log` and the `DONE` / `FAILED` marker (the number of failed steps) in `~/bench-status/`.
 
-`make bench-results` fetches the latest run into `results/bench/<stamp>/`, without the raw outputs
+`make bench-partial` fetches what the running run has produced so far into
+`results/bench/<stamp>-partial/`, replaced at every call, with a report of the pairs done. `make
+bench-results` fetches the latest run into `results/bench/<stamp>/`, without the raw outputs
 (every answer of every run), which stay on the client unless `bench_fetch_raw: true`.
 
 `results/shapes-official/`, `results/shape-index-official/` and `results/summaries/` can be

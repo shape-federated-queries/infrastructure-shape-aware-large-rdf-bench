@@ -13,12 +13,15 @@ EXPERIMENTS_ARG := $(if $(EXPERIMENTS),-e experiments=$(EXPERIMENTS))
 # Restrict the benchmark to some queries (a dry run), e.g. ONLY=B4,S1
 ONLY ?=
 ONLY_ARG := $(if $(ONLY),-e bench_only=$(ONLY))
-# The dry run (make dry-run): a few experiments and queries, overridable with EXPERIMENTS= and ONLY=
+# The dry run (make dry-run): a few experiments, quick queries and one measured run, overridable with EXPERIMENTS=,
+# ONLY= and REPETITIONS=
 DRY_EXPERIMENTS := authority/baseline,class_authority/baseline
-DRY_ONLY := S1,C4,C8
+DRY_ONLY := S1,C4
+DRY_REPETITIONS := 1
 PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.yml \
 	bench-check.yml shape-index.yml fedup-summary.yml fedup-progress.yml fedup-results.yml \
-	client.yml bench.yml bench-progress.yml bench-results.yml endpoints-check.yml endpoints-restart.yml
+	client.yml bench.yml bench-progress.yml bench-results.yml bench-partial.yml endpoints-check.yml endpoints-restart.yml \
+	ask-reach.yml ask-reach-progress.yml ask-reach-results.yml
 
 # Ansible runs from this repo's uv project (pyproject.toml, uv.lock), pinned to the
 # ansible-core that still manages the wall's Python 3.8 nodes.
@@ -26,7 +29,7 @@ UV_RUN := uv run --frozen
 
 .PHONY: deps ping check deploy serve health stop shapes shapes-progress shapes-results \
 	bench-check shape-index fedup-summary fedup-progress fedup-results client bench bench-progress bench-results \
-	endpoints-check endpoints-restart dry-run
+	endpoints-check endpoints-restart dry-run bench-partial ask-reach ask-reach-progress ask-reach-results
 
 deps:        # Install the Ansible collections this repo needs
 	$(UV_RUN) ansible-galaxy collection install -r requirements.yml
@@ -73,6 +76,15 @@ fedup-progress:  # Per node: DONE, FAILED (exit code), running or not started, a
 fedup-results:   # Fetch the FedUP summaries into results/summaries/fedup/ and merge them into fedup-h0.nq
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) fedup-results.yml
 
+ask-reach: endpoints-check # Compute the ASK reach of every experiment's shape index on the client, detached
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) ask-reach.yml
+
+ask-reach-progress: # The client's ASK reach: DONE, FAILED, running or not started, the experiments done and their time
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) ask-reach-progress.yml
+
+ask-reach-results:  # Fetch the ASK reach into results/shape-index-official/ (to commit), once it is DONE
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) ask-reach-results.yml
+
 client:          # Provision the benchmark client: Node.js, Bun, Comunica at its commit (built) and fedbench
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) client.yml
 
@@ -87,10 +99,14 @@ bench: bench-check endpoints-check # Start the benchmark on the client, detached
 
 dry-run: bench-check endpoints-check # The benchmark on DRY_EXPERIMENTS and DRY_ONLY, detached; then bench-progress
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) -e experiments=$(or $(EXPERIMENTS),$(DRY_EXPERIMENTS)) \
-		-e bench_only=$(or $(ONLY),$(DRY_ONLY)) bench.yml
+		-e bench_only=$(or $(ONLY),$(DRY_ONLY)) -e bench_repetitions=$(or $(REPETITIONS),$(DRY_REPETITIONS)) bench.yml
 
-bench-progress:  # The client's run: DONE, FAILED, running or not started, the last log lines and the steps done
+bench-progress:  # The client's run: DONE, FAILED, running or not started, the last log lines, the steps done, and the
+                 # (engine, query) pairs done of all, timeouts, errors, rough end time
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-progress.yml
+
+bench-partial:   # Fetch what the running run has produced so far, with a report of it, into results/bench/<stamp>-partial/
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-partial.yml
 
 bench-results:   # Fetch the latest run into results/bench/<stamp>/: report, run.json, timings, log, ASK reach
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-results.yml

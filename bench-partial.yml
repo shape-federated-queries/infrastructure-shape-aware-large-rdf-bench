@@ -1,0 +1,60 @@
+# Fetch what the running (or last) benchmark run of the client has produced so far into
+# results/bench/<stamp>-partial/, replaced at every call, without touching the run: its results (the raw outputs
+# only with bench_fetch_raw), timings.jsonl, the log so far (run.log), and a report of the pairs done (report.json,
+# where the others are not run). Run with `make bench-partial`.
+- name: Fetch the results of the run so far
+  hosts: client
+  gather_facts: true
+  vars:
+    partial: "{{ ansible_env.HOME }}/bench-partial"
+  tasks:
+    - name: Read the stamp of the latest run
+      ansible.builtin.command: cat "{{ client_results_dir }}/latest"
+      register: latest
+      changed_when: false
+
+    - name: Copy its results so far, the log and a report of them into a fresh folder
+      ansible.builtin.shell:
+        cmd: >-
+          set -o pipefail &&
+          rm -rf "{{ partial }}" && mkdir -p "{{ partial }}" &&
+          cd "{{ client_results_dir }}/{{ latest.stdout }}" &&
+          {% if bench_fetch_raw | bool %}find . -type f -print0
+          {% else %}find . -type f \( -name run.json -o -name timings.jsonl \) -print0{% endif %}
+          | tar cf - --null -T - | tar xf - -C "{{ partial }}" &&
+          cp "{{ client_log }}" "{{ partial }}/run.log" &&
+          node "{{ client_dir }}/runner/lib/cli.ts" report --results "{{ client_results_dir }}/{{ latest.stdout }}"
+          --queries "{{ client_dir }}/inputs/queries" --expected "{{ client_dir }}/inputs/expected"
+          --out "{{ partial }}/report.json" > "{{ partial }}/report.log" 2>&1 &&
+          tar czf "{{ partial }}.tar.gz" -C "{{ partial }}" .
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Fetch the archive
+      ansible.builtin.fetch:
+        src: "{{ partial }}.tar.gz"
+        dest: "{{ playbook_dir }}/{{ bench_results_dir }}/bench-{{ latest.stdout }}-partial.tar.gz"
+        flat: true
+
+    - name: Replace the partial folder of the run
+      ansible.builtin.shell:
+        cmd: >-
+          rm -rf "{{ folder }}" && mkdir -p "{{ folder }}" &&
+          tar xzf "{{ archive }}" -C "{{ folder }}" && rm "{{ archive }}"
+      vars:
+        folder: "{{ playbook_dir }}/{{ bench_results_dir }}/{{ latest.stdout }}-partial"
+        archive: "{{ playbook_dir }}/{{ bench_results_dir }}/bench-{{ latest.stdout }}-partial.tar.gz"
+      delegate_to: localhost
+      changed_when: true
+
+    - name: Show where it is, and the report of the pairs done
+      ansible.builtin.shell: >-
+        echo "{{ bench_results_dir }}/{{ latest.stdout }}-partial/" &&
+        cat "{{ playbook_dir }}/{{ bench_results_dir }}/{{ latest.stdout }}-partial/report.log"
+      delegate_to: localhost
+      register: shown
+      changed_when: false
+
+    - name: Show it
+      ansible.builtin.debug:
+        msg: "{{ shown.stdout_lines }}"

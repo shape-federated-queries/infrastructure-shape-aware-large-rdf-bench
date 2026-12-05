@@ -20,7 +20,7 @@ node lib/cli.ts                 # the usage
 node lib/cli.ts run --comunica <comunica> --endpoints endpoints.json --queries <folder> --out <experiment> \
   [--engines stock,fedup,sass-s1,sass-s12,sass,sass-noask] \
   [--fedup-summary fedup-h0.nq] [--shape-index shape-index-reach.ttl] [--shape-index-noask shape-index.ttl] \
-  [--only S1,C2] [--repetitions 5] [--timeout 1200] [--trace]
+  [--only S1,C2] [--repetitions 5] [--timeout 1200] [--trace] [--after-timeout <command>]
 ```
 
 `endpoints.json` is the list of the endpoint URLs. Every (engine, query) runs in its own Node process
@@ -45,6 +45,12 @@ Every execution (the warmup, which also creates the engine, and each measured ru
 `--timeout` seconds. The first execution that exceeds it is killed with its process, and the remaining
 executions are skipped: the query is a timeout (`timedOutExecution` says which execution), and keeps what ended
 before as raw data.
+
+A killed query process may leave the endpoints evaluating its requests, which would slow down the next queries. With
+`--after-timeout <command>`, fedbench runs the command in a shell after every query that timed out, and waits for it
+before the next query; the benchmark on the Virtual Wall restarts the endpoints with it. Its exit code and time are
+recorded in the output of the query (`afterTimeout`), and in `run.json` the command. When it fails, the run stops
+with the exit code 1, so that no query runs on endpoints that are not ready.
 
 | Engine | Config of the actor | Summary |
 |--------|---------------------|---------|

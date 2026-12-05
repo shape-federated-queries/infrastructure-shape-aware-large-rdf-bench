@@ -13,13 +13,12 @@ set -uo pipefail
 # shellcheck source=/dev/null
 source "$1"
 : "${DIR:?}" "${RESULTS:?}" "${MARKERS:?}" "${STAMP:?}" "${EXPERIMENTS:?}"
-: "${REPETITIONS:?}" "${TIMEOUT:?}" "${TRACE:?}" "${REFERENCE_ENGINES:?}" "${SHAPE_ENGINES:?}" "${REACH_TIMEOUT_MS:?}"
-: "${NODE_HEAP_MB:?}" "${ONLY?}"
+: "${REPETITIONS:?}" "${TIMEOUT:?}" "${TRACE:?}" "${REFERENCE_ENGINES:?}" "${SHAPE_ENGINES:?}"
+: "${NODE_HEAP_MB:?}" "${ONLY?}" "${RESTART_KEY:?}"
 # Inherited by every Node.js process: the query processes of fedbench run with this heap limit.
 export NODE_OPTIONS="--max-old-space-size=$NODE_HEAP_MB"
 
 inputs=$DIR/inputs
-tool=$DIR/comunica/external/shex-to-summary
 out=$RESULTS/$STAMP
 work=$DIR/work/$STAMP
 mkdir -p "$MARKERS" "$out" "$work"
@@ -45,10 +44,11 @@ step() {
   fi
   return "$status"
 }
-summary() { (cd "$tool" && SHEX_TO_SUMMARY_TIMEOUT=$REACH_TIMEOUT_MS bun lib/cli.ts "$@"); }
 fedbench() { node "$DIR/runner/lib/cli.ts" "$@"; }
+# After a timed-out query, the endpoints are restarted: its killed process may leave them evaluating its requests.
 common=(--comunica "$DIR/comunica" --endpoints "$inputs/endpoints.json" --queries "$inputs/queries"
-  --repetitions "$REPETITIONS" --timeout "$TIMEOUT")
+  --repetitions "$REPETITIONS" --timeout "$TIMEOUT"
+  --after-timeout "$DIR/restart_endpoints.sh $inputs/endpoints.json $RESTART_KEY")
 if [ "$TRACE" = true ]; then common+=(--trace); fi
 # A dry run restricts the queries; the report then lists the others as not run.
 if [ -n "$ONLY" ]; then common+=(--only "$ONLY"); fi
@@ -60,21 +60,18 @@ step reference fedbench run "${common[@]}" --engines "$REFERENCE_ENGINES" --fedu
 
 # 2. The experiments.
 for experiment in $EXPERIMENTS; do
-  index=$out/$experiment/shape-index
   bound=$work/$experiment/shape-index
-  mkdir -p "$work/$experiment" "$index"
-  # The committed shape index of the experiment (results/shape-index-official). The bound copy keeps the
-  # documents next to the index, which refers to them relatively.
+  mkdir -p "$work/$experiment"
+  # The committed shape index of the experiment, with and without its ASK reach (results/shape-index-official, made
+  # by make shape-index and make ask-reach). The bound copy keeps the documents next to the index, which refers to
+  # them relatively.
   rm -rf "$bound"
   if ! cp -r "$inputs/shape-index-official/$experiment" "$bound"; then
     echo "no shape index for $experiment"
     failed=$((failed + 1))
     continue
   fi
-  sed -i -f "$inputs/bind.sed" "$bound/shape-index.ttl"
-  cp "$bound/shape-index.ttl" "$bound/shape-index-reach.ttl"
-  step "$experiment ask-reach" summary ask-reach --shape-index "$bound/shape-index-reach.ttl"
-  sed -f "$inputs/unbind.sed" "$bound/shape-index-reach.ttl" > "$index/shape-index-reach.ttl"
+  sed -i -f "$inputs/bind.sed" "$bound/shape-index.ttl" "$bound/shape-index-reach.ttl"
   step "$experiment sass" fedbench run "${common[@]}" --engines "$SHAPE_ENGINES" \
     --shape-index "$bound/shape-index-reach.ttl" --shape-index-noask "$bound/shape-index.ttl" --out "$out/$experiment"
 done

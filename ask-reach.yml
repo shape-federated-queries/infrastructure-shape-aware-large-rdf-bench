@@ -1,0 +1,47 @@
+# Compute the ASK reach of the shape index of every experiment on the client, detached (make ask-reach): ship the
+# inputs and the endpoints as the benchmark does (tasks/bench_inputs.yml), then start run_ask_reach.sh in screen and
+# return. Follow with make ask-reach-progress; fetch and commit with make ask-reach-results. Needs make client and the
+# committed shape indexes (make shape-index); make endpoints-check runs first.
+- name: Start the ASK reach, detached
+  hosts: client
+  gather_facts: true
+  vars:
+    inputs: "{{ client_dir }}/inputs"
+  tasks:
+    - name: Check that neither a benchmark run nor an ASK reach is running
+      ansible.builtin.command: screen -ls
+      register: screen_ls
+      changed_when: false
+      failed_when: false
+
+    - name: Stop if one is, since both query the endpoints
+      ansible.builtin.assert:
+        that: "'.bench' not in screen_ls.stdout and '.reach' not in screen_ls.stdout"
+        fail_msg: "a bench or reach screen is running on the client (make bench-progress, make ask-reach-progress)"
+        quiet: true
+
+    - name: Ship the inputs and the endpoints
+      ansible.builtin.include_tasks: tasks/bench_inputs.yml
+
+    - name: Write the settings of the ASK reach
+      ansible.builtin.copy:
+        dest: "{{ client_dir }}/reach.env"
+        content: |
+          DIR={{ client_dir | quote }}
+          OUT={{ client_reach_dir | quote }}
+          MARKERS={{ client_reach_marker_dir | quote }}
+          EXPERIMENTS={{ bench_experiments | join(' ') | quote }}
+          REACH_TIMEOUT_MS={{ reach_timeout_ms }}
+          REACH_CONCURRENCY={{ reach_concurrency }}
+        mode: "0644"
+
+    - name: Copy the script
+      ansible.builtin.copy:
+        src: files/run_ask_reach.sh
+        dest: "{{ client_dir }}/run_ask_reach.sh"
+        mode: "0755"
+
+    - name: Start it detached
+      ansible.builtin.shell:
+        cmd: >-
+          screen -dmS reach bash -c '{{ client_dir }}/run_ask_reach.sh {{ client_dir }}/reach.env > {{ client_reach_log }} 2>&1'

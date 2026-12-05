@@ -1,0 +1,49 @@
+# Fetch the ASK reach of the client into the committed shape indexes (make ask-reach-results), once it is DONE:
+#   results/shape-index-official/<family>/<profile>/shape-index-reach.ttl
+#   results/shape-index-official/ask-reach/{timings.jsonl,run.json,run.log}
+# A reach that is not DONE stops here.
+- name: Fetch the ASK reach
+  hosts: client
+  gather_facts: true
+  tasks:
+    - name: Read the DONE marker
+      ansible.builtin.stat:
+        path: "{{ client_reach_marker_dir }}/DONE"
+      register: done
+
+    - name: Stop unless it is done
+      ansible.builtin.assert:
+        that: done.stat.exists
+        fail_msg: "no DONE marker: the reach is still going or has failed, see {{ client_reach_log }} (make ask-reach-progress)"
+        quiet: true
+
+    - name: Pack the reach, its timings, settings and log
+      ansible.builtin.shell:
+        cmd: >-
+          cp "{{ client_reach_log }}" ask-reach/run.log &&
+          tar czf "{{ ansible_env.HOME }}/reach.tar.gz" ask-reach $(find . -name shape-index-reach.ttl)
+        chdir: "{{ client_reach_dir }}"
+      changed_when: true
+
+    - name: Fetch the archive
+      ansible.builtin.fetch:
+        src: "{{ ansible_env.HOME }}/reach.tar.gz"
+        dest: "{{ playbook_dir }}/{{ bench_shape_index_dir }}/reach.tar.gz"
+        flat: true
+
+    - name: Unpack it into the shape indexes, replacing the reach of the same experiments
+      ansible.builtin.shell:
+        cmd: rm -rf ask-reach && tar xzf reach.tar.gz && rm reach.tar.gz
+        chdir: "{{ playbook_dir }}/{{ bench_shape_index_dir }}"
+      delegate_to: localhost
+      changed_when: true
+
+    - name: Show the timings
+      ansible.builtin.command: cat "{{ playbook_dir }}/{{ bench_shape_index_dir }}/ask-reach/timings.jsonl"
+      delegate_to: localhost
+      register: timings
+      changed_when: false
+
+    - name: Show them
+      ansible.builtin.debug:
+        msg: "{{ timings.stdout_lines }}"

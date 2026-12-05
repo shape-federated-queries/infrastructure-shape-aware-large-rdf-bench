@@ -24,6 +24,10 @@ class QueryEngineFactory {
         if (query.includes('THROW')) {
           throw new Error('boom');
         }
+        // HANG: a query that never ends, as one that exceeds the timeout.
+        if (query.includes('HANG')) {
+          await new Promise(() => require('node:timers').setInterval(() => undefined, 1000));
+        }
         context[`${ACTOR}:statistics`]?.push(query.includes('FALLBACK') ?
           { strategy: 'sass', fallback: 'no summary' } :
           {

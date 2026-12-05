@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Ajv } from 'ajv';
@@ -68,6 +68,7 @@ describe('fedbench run and report', () => {
       repetitions: 1,
       timeoutSeconds: 1200,
       trace: true,
+      afterTimeout: null,
       engines: [ 'sass', 'sass-noask' ].map(name => ({
         name,
         config: join(COMUNICA, 'packages/actor-optimize-query-operation-result-aware-source-selection/config/config-sass.json'),
@@ -151,6 +152,60 @@ describe('fedbench run and report', () => {
     write.mockRestore();
     expect(calls).toEqual([ [ 'stock C1: 0 answers\n' ] ]);
     expect((JSON.parse(readFileSync(join(out, 'results', 'run.json'), 'utf8')) as { comunica: unknown }).comunica).toBeNull();
+  });
+
+  describe('after a query that timed out', () => {
+    /** A run of S1, which never ends, then C1, with a timeout of 0.5 s and the given options. */
+    async function timedOut(...options: string[]): Promise<{ code: number; lines: string[]; out: string }> {
+      const root = mkdtempSync(join(tmpdir(), 'fedbench-'));
+      const queries = join(root, 'queries');
+      mkdirSync(queries);
+      writeFileSync(join(queries, 'S1.sparql'), 'SELECT * WHERE { ?x ?p ?n } # HANG');
+      writeFileSync(join(queries, 'C1.sparql'), readFileSync(join(QUERIES, 'S1.sparql'), 'utf8'));
+      const out = join(root, 'results');
+      const { code, lines } = await cli('run', '--comunica', COMUNICA, '--endpoints', join(FIXTURES, 'endpoints.json'),
+        '--queries', queries, '--out', out, '--engines', 'stock', '--repetitions', '0', '--timeout', '0.5', ...options);
+      return { code, lines, out };
+    }
+    const read = (path: string): Record<string, unknown> => JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+
+    it('runs the command, records it, and goes on with the next query', async() => {
+      const marker = join(mkdtempSync(join(tmpdir(), 'fedbench-')), 'marker');
+      const command = `printf restarted > '${marker}'`;
+      const { code, lines, out } = await timedOut('--after-timeout', command);
+      expect({ code, lines }).toEqual({ code: 0, lines: [
+        'stock S1: timeout after 0.5 s',
+        expect.stringMatching(/^after timeout: exit 0 in \d+\.\d s$/u) as string,
+        'stock C1: 3 answers',
+      ]});
+      expect(readFileSync(marker, 'utf8')).toBe('restarted');
+      expect(read(join(out, 'stock', 'S1.json'))).toEqual({
+        error: 'timeout after 0.5 s',
+        timedOutExecution: 'warmup',
+        // The query hangs before its source selection, so the process reported nothing.
+        afterTimeout: { command, exit: 0, time: expect.any(Number) as number },
+      });
+      expect(read(join(out, 'stock', 'C1.json')).afterTimeout).toBeUndefined();
+      expect(read(join(out, 'run.json')).afterTimeout).toBe(command);
+    }, 30_000);
+
+    it('stops the run when the command fails', async() => {
+      const { code, lines, out } = await timedOut('--after-timeout', 'exit 3');
+      expect({ code, lines }).toEqual({ code: 1, lines: [
+        'stock S1: timeout after 0.5 s',
+        expect.stringMatching(/^after timeout: exit 3 in \d+\.\d s$/u) as string,
+        'the command after the timeout failed: the run stops',
+      ]});
+      expect((read(join(out, 'stock', 'S1.json')).afterTimeout as Record<string, unknown>).exit).toBe(3);
+      expect(existsSync(join(out, 'stock', 'C1.json'))).toBe(false);
+    }, 30_000);
+
+    it('runs nothing without the option', async() => {
+      const { code, lines, out } = await timedOut();
+      expect({ code, lines }).toEqual({ code: 0, lines: [ 'stock S1: timeout after 0.5 s', 'stock C1: 3 answers' ]});
+      expect(read(join(out, 'stock', 'S1.json')).afterTimeout).toBeUndefined();
+      expect(read(join(out, 'run.json')).afterTimeout).toBeNull();
+    }, 30_000);
   });
 
   it('runs as a process, exiting with the code of the command', () => {

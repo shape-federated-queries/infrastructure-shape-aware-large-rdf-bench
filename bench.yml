@@ -26,24 +26,7 @@
   vars:
     inputs: "{{ client_dir }}/inputs"
     stamp: "{{ ansible_date_time.iso8601_basic_short }}"
-    # By IPv4 address: the wall names also resolve to IPv6 addresses the client cannot reach, and Node.js tries
-    # IPv6 first, waiting 250 ms before each fallback to IPv4 (autoSelectFamily).
-    endpoints: >-
-      {{ ipv4.results | map(attribute='stdout')
-         | zip(rdf_files.keys() | map('extract', hostvars) | map(attribute='endpoint_port'))
-         | map('join', ':') | map('regex_replace', '^(.*)$', 'http://\1/sparql') | list }}
   tasks:
-    - name: Resolve the IPv4 address of every endpoint, on the client
-      ansible.builtin.shell: >-
-        set -o pipefail &&
-        getent ahostsv4 {{ hostvars[item].ansible_host }} | awk 'NR == 1 { print $1 }'
-      args:
-        executable: /bin/bash
-      loop: "{{ rdf_files.keys() | list }}"
-      register: ipv4
-      changed_when: false
-      failed_when: ipv4.rc != 0 or ipv4.stdout is not match('^[0-9]+(\\.[0-9]+){3}$')
-
     - name: Check the FedUP summary is fetched and merged
       ansible.builtin.stat:
         path: "{{ playbook_dir }}/{{ bench_summaries_dir }}/fedup-h0.nq"
@@ -71,52 +54,23 @@
       vars:
         missing: "{{ shape_indexes.results | rejectattr('stat.exists') | map(attribute='item') | list }}"
 
-    - name: Create the input folders
-      ansible.builtin.file:
-        path: "{{ inputs }}/{{ item }}"
-        state: directory
-        mode: "0755"
-      loop: [summaries, queries, expected, shape-index-official]
+    - name: Check the ASK reach of every experiment is committed
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/{{ bench_shape_index_dir }}/{{ item }}/shape-index-reach.ttl"
+      delegate_to: localhost
+      register: reaches
+      loop: "{{ bench_experiments }}"
 
-    - name: Copy the inputs
-      ansible.posix.synchronize:
-        src: "{{ playbook_dir }}/{{ item.src }}"
-        dest: "{{ inputs }}/{{ item.dest }}"
-        delete: true
-        rsync_opts: "{{ ['--exclude=*.log'] + item.filter | default([]) }}"
-      loop:
-        - { src: "{{ bench_shape_index_dir }}/", dest: shape-index-official/ }
-        # Only the queries of bench_query_prefixes; --delete-excluded removes the others shipped by an earlier run.
-        - src: "{{ bench_queries_dir }}/"
-          dest: queries/
-          filter: >-
-            {{ bench_query_prefixes | map('regex_replace', '^(.*)$', '--include=\1*.sparql') | list
-               + ['--exclude=*', '--delete-excluded'] }}
-        - { src: "{{ bench_expected_dir }}/", dest: expected/ }
-        - { src: "{{ bench_summaries_dir }}/fedup-h0.nq", dest: summaries/fedup-h0.nq }
-      loop_control:
-        label: "{{ item.dest }}"
+    - name: Stop without them
+      ansible.builtin.assert:
+        that: missing | length == 0
+        fail_msg: "no ASK reach for {{ missing | join(', ') }} in {{ bench_shape_index_dir }}: run make ask-reach"
+        quiet: true
+      vars:
+        missing: "{{ reaches.results | rejectattr('stat.exists') | map(attribute='item') | list }}"
 
-    - name: Write the endpoints, and the bindings of the placeholders to them and back
-      ansible.builtin.copy:
-        dest: "{{ inputs }}/{{ item.name }}"
-        content: "{{ item.content }}"
-        mode: "0644"
-      loop:
-        - name: endpoints.json
-          content: "{{ endpoints | to_nice_json }}\n"
-        - name: bind.sed
-          content: |
-            {% for dataset, url in rdf_files.keys() | zip(endpoints) %}
-            s|<{{ bench_endpoint_placeholder }}{{ dataset }}>|<{{ url }}>|g
-            {% endfor %}
-        - name: unbind.sed
-          content: |
-            {% for dataset, url in rdf_files.keys() | zip(endpoints) %}
-            s|<{{ url }}>|<{{ bench_endpoint_placeholder }}{{ dataset }}>|g
-            {% endfor %}
-      loop_control:
-        label: "{{ item.name }}"
+    - name: Ship the inputs and the endpoints
+      ansible.builtin.include_tasks: tasks/bench_inputs.yml
 
     - name: Write the settings of the run
       ansible.builtin.copy:
@@ -132,16 +86,29 @@
           TRACE={{ bench_trace | bool | lower }}
           REFERENCE_ENGINES={{ bench_reference_engines | join(',') }}
           SHAPE_ENGINES={{ bench_shape_engines | join(',') }}
-          REACH_TIMEOUT_MS={{ reach_timeout_ms }}
           NODE_HEAP_MB={{ bench_node_heap_mb }}
           ONLY={{ bench_only | quote }}
+          RESTART_KEY={{ client_restart_key | quote }}
         mode: "0644"
 
-    - name: Copy the run wrapper
+    - name: Copy the run wrapper and the restart of the endpoints
       ansible.builtin.copy:
-        src: files/run_bench.sh
-        dest: "{{ client_dir }}/run_bench.sh"
+        src: "files/{{ item }}"
+        dest: "{{ client_dir }}/{{ item }}"
         mode: "0755"
+      loop: [run_bench.sh, restart_endpoints.sh]
+
+    # The run restarts the endpoints after every timed-out query: this checks it can, before it starts, and starts it
+    # on freshly restarted endpoints.
+    - name: Restart every endpoint with the key of the client
+      ansible.builtin.command:
+        cmd: "{{ client_dir }}/restart_endpoints.sh {{ inputs }}/endpoints.json {{ client_restart_key }}"
+      register: restart
+      changed_when: true
+
+    - name: Show the restart
+      ansible.builtin.debug:
+        msg: "{{ restart.stdout_lines }}"
 
     - name: Check whether a bench screen is already running
       ansible.builtin.command: screen -ls

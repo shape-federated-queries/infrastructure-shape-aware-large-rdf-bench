@@ -1,0 +1,23 @@
+# Report the ASK reach of the client: DONE, FAILED, running or not started, the last log lines, and the experiments
+# done with their time. Read-only; run with make ask-reach-progress.
+- name: Report the ASK reach
+  hosts: client
+  gather_facts: true
+  gather_subset: [min]
+  vars:
+    run_screen: reach
+    run_marker_dir: "{{ client_reach_marker_dir }}"
+    run_log: "{{ client_reach_log }}"
+  tasks:
+    - name: Report the run
+      ansible.builtin.include_tasks: tasks/run_progress.yml
+
+    - name: Read the experiments done, with their time, exit code and failed queries
+      ansible.builtin.command: cat "{{ client_reach_dir }}/ask-reach/timings.jsonl"
+      register: timings
+      changed_when: false
+      failed_when: false
+
+    - name: Show them
+      ansible.builtin.debug:
+        msg: "{{ timings.stdout_lines }}"

@@ -97,3 +97,26 @@
         cmd: bun install --frozen-lockfile --production
         chdir: "{{ client_dir }}/runner"
       changed_when: false
+
+    # The key with which the run restarts the endpoints after a timed-out query (files/restart_endpoints.sh). Every
+    # endpoint node authorizes it for one command only, the restart of its QLever container (next play).
+    - name: Create the key that restarts the endpoints
+      ansible.builtin.command:
+        cmd: ssh-keygen -q -t ed25519 -N "" -C bench-restart -f "{{ client_restart_key }}"
+        creates: "{{ client_restart_key }}"
+
+    - name: Read its public key
+      ansible.builtin.slurp:
+        src: "{{ client_restart_key }}.pub"
+      register: restart_key
+
+- name: Let the client restart the endpoints, and nothing else
+  hosts: qlever
+  gather_facts: false
+  tasks:
+    # The forced command runs whatever the client asks; restrict forbids forwarding, a terminal and the rest.
+    - name: Authorize the key of the client for the restart of the QLever container only
+      ansible.posix.authorized_key:
+        user: "{{ ansible_user }}"
+        key: "{{ hostvars[groups['client'][0]].restart_key.content | b64decode }}"
+        key_options: 'command="docker restart qlever-{{ inventory_hostname }}",restrict'

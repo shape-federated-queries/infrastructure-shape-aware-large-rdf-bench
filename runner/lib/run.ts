@@ -176,6 +176,26 @@ export function runQuery(engine: Engine, query: string, settings: RunSettings): 
   });
 }
 
+/** What the command run after a timed-out query did: its exit code (null when killed by a signal) and its time. */
+export interface AfterTimeout {
+  readonly command: string;
+  readonly exit: number | null;
+  readonly time: number;
+}
+
+/**
+ * Runs `command` in a shell after a query timed out, and waits for it: a killed query process may leave the endpoints
+ * evaluating its requests, so the command makes them ready again before the next query. Its output goes to the output
+ * of fedbench. It never rejects.
+ */
+export function afterTimeout(command: string): Promise<AfterTimeout> {
+  const start = performance.now();
+  return new Promise((resolve) => {
+    spawn(command, { shell: true, stdio: [ 'ignore', 'inherit', 'inherit' ]})
+      .on('close', code => resolve({ command, exit: code, time: performance.now() - start }));
+  });
+}
+
 /** The commit of a git folder, marked when it has uncommitted changes, or null outside git. */
 export function gitCommit(folder: string): string | null {
   const head = spawnSync('git', [ '-C', folder, 'rev-parse', 'HEAD' ], { encoding: 'utf8' });

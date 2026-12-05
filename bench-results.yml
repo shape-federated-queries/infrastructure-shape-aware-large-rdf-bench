@@ -1,9 +1,6 @@
 # Fetch the latest benchmark run of the client into results/bench/<stamp>/: the report, the run.json of
-# every experiment, the timings and the log, and the ASK reach of every experiment
-# (<family>/<profile>/shape-index/shape-index-reach.ttl, with the endpoint placeholders): a result of
-# the run against these endpoints, while results/shape-index-official/ stays the committed input. The
-# raw outputs stay on the client unless bench_fetch_raw. A run that is not DONE stops here. Run with
-# `make bench-results`.
+# every experiment, the timings and the log. The raw outputs stay on the client unless bench_fetch_raw. A run
+# that is not DONE stops here. Run with `make bench-results`.
 - name: Fetch the benchmark results
   hosts: client
   gather_facts: true
@@ -32,7 +29,7 @@
         cmd: >-
           {% if bench_fetch_raw | bool %}find . -type f -print0
           {% else %}find . -type f \( -name report.json -o -name run.json -o -name timings.jsonl -o -name run.log
-          -o -path '*/shape-index/*' \) -print0{% endif %}
+          \) -print0{% endif %}
           | tar czf {{ ansible_env.HOME }}/bench-{{ latest.stdout }}.tar.gz --null -T -
         chdir: "{{ client_results_dir }}/{{ latest.stdout }}"
       changed_when: true

@@ -21,3 +21,14 @@
     - name: Show them
       ansible.builtin.debug:
         msg: "{{ timings.stdout_lines }}"
+
+    - name: Count the (engine, query) pairs done, the timeouts and the errors, with a rough end time
+      ansible.builtin.script:
+        cmd: files/bench_counts.sh "{{ client_dir }}/bench.env"
+      register: counts
+      changed_when: false
+      failed_when: false
+
+    - name: Show the counts
+      ansible.builtin.debug:
+        msg: "{{ counts.stdout_lines }}"
