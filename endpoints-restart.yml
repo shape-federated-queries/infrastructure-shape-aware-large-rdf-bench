@@ -1,0 +1,25 @@
+# Restart every QLever endpoint (make endpoints-restart): the same container, so the same cache mode and index, then
+# wait until it answers ASK, and check them all from the client (endpoints-check.yml). It frees an endpoint hung on
+# an earlier query, which no longer answers anything. Run it when nothing queries the endpoints.
+- name: Restart every endpoint
+  hosts: qlever
+  gather_facts: false
+  tasks:
+    - name: Restart the QLever container
+      ansible.builtin.command: docker restart qlever-{{ inventory_hostname }}
+      changed_when: true
+
+    - name: Wait until it answers ASK
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ endpoint_port }}/sparql?query=ASK%7B%3Fs%20%3Fp%20%3Fo%7D"
+        headers:
+          Accept: application/sparql-results+json
+        timeout: 10
+        return_content: true
+      register: ask
+      until: ask.json is defined and ask.json.boolean is true
+      retries: 60
+      delay: 10
+
+- name: Check every endpoint
+  ansible.builtin.import_playbook: endpoints-check.yml

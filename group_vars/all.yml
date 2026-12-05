@@ -143,3 +143,5 @@ reach_timeout_ms: 600000
 bench_node_heap_mb: 8192
 # The queries of the run, comma-separated (make bench ONLY=...); empty for all of them.
 bench_only: ""
+# make endpoints-check: the time each endpoint has to answer ASK and a SELECT with LIMIT 10, in seconds.
+endpoints_check_timeout: 30

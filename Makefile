@@ -13,16 +13,20 @@ EXPERIMENTS_ARG := $(if $(EXPERIMENTS),-e experiments=$(EXPERIMENTS))
 # Restrict the benchmark to some queries (a dry run), e.g. ONLY=B4,S1
 ONLY ?=
 ONLY_ARG := $(if $(ONLY),-e bench_only=$(ONLY))
+# The dry run (make dry-run): a few experiments and queries, overridable with EXPERIMENTS= and ONLY=
+DRY_EXPERIMENTS := authority/baseline,class_authority/baseline
+DRY_ONLY := S1,C4,B4
 PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.yml \
 	bench-check.yml shape-index.yml fedup-summary.yml fedup-progress.yml fedup-results.yml \
-	client.yml bench.yml bench-progress.yml bench-results.yml
+	client.yml bench.yml bench-progress.yml bench-results.yml endpoints-check.yml endpoints-restart.yml
 
 # Ansible runs from this repo's uv project (pyproject.toml, uv.lock), pinned to the
 # ansible-core that still manages the wall's Python 3.8 nodes.
 UV_RUN := uv run --frozen
 
 .PHONY: deps ping check deploy serve health stop shapes shapes-progress shapes-results \
-	bench-check shape-index fedup-summary fedup-progress fedup-results client bench bench-progress bench-results
+	bench-check shape-index fedup-summary fedup-progress fedup-results client bench bench-progress bench-results \
+	endpoints-check endpoints-restart dry-run
 
 deps:        # Install the Ansible collections this repo needs
 	$(UV_RUN) ansible-galaxy collection install -r requirements.yml
@@ -72,8 +76,18 @@ fedup-results:   # Fetch the FedUP summaries into results/summaries/fedup/ and m
 client:          # Provision the benchmark client: Node.js, Bun, Comunica at its commit (built) and fedbench
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) client.yml
 
-bench: bench-check # Start the benchmark on the client, detached: ASK reach, runs, report
+endpoints-check:   # Every endpoint in experiment mode, answering ASK and a SELECT from the client, with its times
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) endpoints-check.yml
+
+endpoints-restart: # Restart every endpoint (same mode and index), wait until it answers, then endpoints-check
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) endpoints-restart.yml
+
+bench: bench-check endpoints-check # Start the benchmark on the client, detached: ASK reach, runs, report
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) $(EXPERIMENTS_ARG) $(ONLY_ARG) bench.yml
+
+dry-run: bench-check endpoints-check # The benchmark on DRY_EXPERIMENTS and DRY_ONLY, detached; then bench-progress
+	$(UV_RUN) ansible-playbook -i $(INVENTORY) -e experiments=$(or $(EXPERIMENTS),$(DRY_EXPERIMENTS)) \
+		-e bench_only=$(or $(ONLY),$(DRY_ONLY)) bench.yml
 
 bench-progress:  # The client's run: DONE, FAILED, running or not started, the last log lines and the steps done
 	$(UV_RUN) ansible-playbook -i $(INVENTORY) bench-progress.yml
