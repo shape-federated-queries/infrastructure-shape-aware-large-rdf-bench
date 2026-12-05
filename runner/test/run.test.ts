@@ -23,8 +23,9 @@ const ANSWERS = [
   { x: '<http://b>', n: String.raw`"say \"hi\""` },
 ];
 const measured = (statistics: unknown): unknown => ({
-  milliseconds: expect.any(Number) as number,
-  firstMilliseconds: expect.any(Number) as number,
+  executionTime: expect.any(Number) as number,
+  firstAnswerTime: expect.any(Number) as number,
+  answerTimes: [ expect.any(Number), expect.any(Number), expect.any(Number) ] as number[],
   results: 3,
   requests: { 'data:': 1 },
   statistics,
@@ -59,23 +60,39 @@ describe('runQuery', () => {
 
   it('runs the query process with the stock engine: the answers of the warmup, and the measured runs', async() => {
     const output = await runQuery(stock, join(FIXTURES, 'queries/S1.sparql'), SETTINGS);
-    const statistics = { strategy: 'sass', planningMilliseconds: 2, assignments: 1, patternSources: 2 };
+    const statistics = { strategy: 'sass', planningTime: 2, assignments: 1, patternSources: 2 };
     expect(output).toEqual({
-      engineMilliseconds: expect.any(Number) as number,
+      engineCreationTime: expect.any(Number) as number,
+      peakMemory: expect.any(Number) as number,
       answers: ANSWERS,
       warmup: measured(statistics),
       runs: [ measured(statistics), measured(statistics) ],
     });
+    // The time of every answer, from the start of the run, in order; the first is the time to the first answer.
+    const warmup = output.warmup as { answerTimes: number[]; firstAnswerTime: number; executionTime: number };
+    expect(warmup.answerTimes[0]).toBe(warmup.firstAnswerTime);
+    expect([ ...warmup.answerTimes ].sort((left, right) => left - right)).toEqual(warmup.answerTimes);
+    expect(warmup.answerTimes[2]! <= warmup.executionTime).toBe(true);
+    // The peak resident memory of the process, in bytes: more than the 10 MB of an empty Node.js process.
+    expect(output.peakMemory as number > 10_000_000).toBe(true);
   });
 
-  it('gives a summary and the trace switch to the engine', async() => {
-    const output = await runQuery(sass, join(FIXTURES, 'queries/S1.sparql'), { ...SETTINGS, trace: true, repetitions: 0 });
-    expect(output.warmup).toEqual(measured({
-      strategy: 'sass', planningMilliseconds: 2, assignments: 1, patternSources: 2, summary: sass.summary, trace: true,
-    }));
-    expect(output.runs).toEqual([]);
+  it('gives a summary to the engine, and the trace switch to its warmup only', async() => {
+    const output = await runQuery(sass, join(FIXTURES, 'queries/S1.sparql'), { ...SETTINGS, trace: true, repetitions: 1 });
+    const statistics = { strategy: 'sass', planningTime: 2, assignments: 1, patternSources: 2, summary: sass.summary };
+    expect(output.warmup).toEqual(measured({ ...statistics, trace: true }));
+    expect(output.runs).toEqual([ measured({ ...statistics, trace: false }) ]);
     const untraced = await runQuery(sass, join(FIXTURES, 'queries/S1.sparql'), { ...SETTINGS, repetitions: 0 });
     expect((untraced.warmup as { statistics: { trace: boolean } }).statistics.trace).toBe(false);
+  });
+
+  it('reads lines of output larger than a pipe holds, whole', async() => {
+    const query = join(mkdtempSync(join(tmpdir(), 'fedbench-many-')), 'many.sparql');
+    writeFileSync(query, '# MANY\nSELECT * WHERE { ?x ?p ?n }');
+    const output = await runQuery(stock, query, { ...SETTINGS, repetitions: 1 });
+    expect(output.answers).toEqual(Array.from({ length: 30_000 }, () => ANSWERS[0]));
+    expect((output.runs as { answerTimes: number[]; results: number }[]).map(run => [ run.answerTimes.length, run.results ]))
+      .toEqual([[ 30_000, 30_000 ]]);
   });
 
   it('fails a run that fell back to the exhaustive assignment, but not a stock run', async() => {
@@ -90,16 +107,42 @@ describe('runQuery', () => {
     expect(String(failed.error)).toMatch(/^Error: boom\n/u);
     const empty = await runQuery(stock, join(FIXTURES, 'queries/C1.sparql'), { ...SETTINGS, repetitions: 0 });
     expect(empty.answers).toEqual([]);
-    expect((empty.warmup as { firstMilliseconds: unknown }).firstMilliseconds).toBeNull();
+    expect((empty.warmup as { firstAnswerTime: unknown }).firstAnswerTime).toBeNull();
+    expect((empty.warmup as { answerTimes: unknown }).answerTimes).toEqual([]);
   });
 
   it('reports a timeout, a process without output, and an invalid output', async() => {
     const process_ = join(FIXTURES, 'process.cjs');
     const run = (config: string, timeoutSeconds = 30): ReturnType<typeof runQuery> =>
       runQuery({ name: 'stock', config }, 'q.sparql', { ...SETTINGS, process: process_, timeoutSeconds });
-    expect(await run('sleep', 0.5)).toEqual({ error: 'timeout after 0.5 s' });
+    expect(await run('sleep', 0.5)).toEqual({ error: 'timeout after 0.5 s', timedOutExecution: 'warmup' });
     expect(await run('silent')).toEqual({ error: 'no output (exit 3): crashed' });
     expect(await run('garbage')).toEqual({ error: 'invalid output (exit 0): not json' });
+  });
+
+  it('times every execution apart, and stops at the first that exceeds the timeout, keeping the ended ones', async() => {
+    const process_ = join(FIXTURES, 'process.cjs');
+    const run = (config: string, timeoutSeconds: number): ReturnType<typeof runQuery> =>
+      runQuery({ name: 'sass', config }, 'q.sparql', { ...SETTINGS, process: process_, timeoutSeconds });
+    const measure = { executionTime: 300, firstAnswerTime: 100, answerTimes: [ 100 ], results: 1, requests: { e1: 2 }, statistics: null };
+    const answers = [{ x: '<http://a>' }];
+    // Three executions of 300 ms: 900 ms in all, but none exceeds the timeout of 500 ms.
+    expect(await run('steady', 0.5))
+      .toEqual({ engineCreationTime: 7, peakMemory: 42, answers, warmup: measure, runs: [ measure, measure ] });
+    expect(await run('slow-run', 0.5)).toEqual({
+      error: 'timeout after 0.5 s', timedOutExecution: 2, answers, warmup: measure, runs: [ measure ],
+    });
+  });
+
+  it('keeps the source selection and peak memory a failed run reported before failing', async() => {
+    const process_ = join(FIXTURES, 'process.cjs');
+    const run = (config: string, timeoutSeconds = 30): ReturnType<typeof runQuery> =>
+      runQuery({ name: 'sass', config }, 'q.sparql', { ...SETTINGS, process: process_, timeoutSeconds });
+    const selection = { assignments: 1296, patternSources: 25, s1Assignments: 1296 };
+    const peakMemory = 1_500_000_000;
+    expect(await run('selection-sleep', 0.5))
+      .toEqual({ error: 'timeout after 0.5 s', timedOutExecution: 'warmup', selection, peakMemory });
+    expect(await run('selection-silent')).toEqual({ error: 'no output (exit 3): crashed', selection, peakMemory });
   });
 
   it('defaults to the query process next to the module', () => {

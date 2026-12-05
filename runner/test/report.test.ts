@@ -14,10 +14,12 @@ const SELECT = 'SELECT * WHERE { ?x ?p ?o }';
 
 /** The output of a query process with two measured runs. */
 function output(answers: Answer[], statistics: Record<string, unknown> | null = null): Record<string, unknown> {
-  const run = (milliseconds: number, first: number | null, requests: Record<string, number>): unknown =>
-    ({ milliseconds, firstMilliseconds: first, results: answers.length, requests, statistics });
+  const run = (executionTime: number, first: number | null, requests: Record<string, number>): unknown =>
+    ({ executionTime, firstAnswerTime: first, answerTimes: first === null ? [] : [ first ], results: answers.length,
+      requests, statistics });
   return {
-    engineMilliseconds: 50,
+    engineCreationTime: 50,
+    peakMemory: 123_456_789,
     answers,
     warmup: run(9, 1, { e1: 9 }),
     runs: [ run(10, 2, { e1: 2, e2: 1 }), run(30, null, { e1: 4, e2: 1 }) ],
@@ -26,13 +28,21 @@ function output(answers: Answer[], statistics: Record<string, unknown> | null = 
 
 const NOTHING = {
   results: null, expected: null, reference: null, correct: null, missing: null, extra: null, sameBagAsStock: null,
-  soundSelection: null, missingSources: [], milliseconds: null, firstMilliseconds: null, requests: null,
-  requestsPerEndpoint: null, planningMilliseconds: null, engineMilliseconds: null, summaryLoadMilliseconds: null,
-  assignments: null, patternSources: null, askQueries: null, stages: {}, pruning: null,
+  soundSelection: null, missingSources: [], executionTime: null, firstAnswerTime: null, requests: null,
+  requestsPerEndpoint: null, planningTime: null, engineCreationTime: null, summaryLoadTime: null, warmupTime: null,
+  peakMemory: null, runs: [], assignments: null, patternSources: null, askQueries: null, stages: {}, pruning: null,
 };
-const MEASURES = {
-  milliseconds: 20, firstMilliseconds: 2, requests: 4, requestsPerEndpoint: { e1: 2, e2: 1 }, engineMilliseconds: 50,
-};
+/** The measures of `output`, whose runs have the planning time `planningTime`. */
+function measures(planningTime: number | null): Record<string, unknown> {
+  return {
+    executionTime: 20, firstAnswerTime: 2, requests: 4, requestsPerEndpoint: { e1: 2, e2: 1 }, planningTime,
+    engineCreationTime: 50, warmupTime: 9, peakMemory: 123_456_789,
+    runs: [
+      { executionTime: 10, firstAnswerTime: 2, requests: 3, planningTime },
+      { executionTime: 30, firstAnswerTime: null, requests: 5, planningTime },
+    ],
+  };
+}
 
 describe('statistics helpers', () => {
   it('takes medians and geometric means', () => {
@@ -71,11 +81,43 @@ describe('queryRow', () => {
       .toEqual({ query: 'S1', status: 'error', error: `Error: ${'x'.repeat(1993)}`, ...NOTHING });
   });
 
+  it('keeps the source selection and the peak memory of a run that timed out', () => {
+    const selection = { strategy: 'sass', planningTime: 957, assignments: 1296, patternSources: 25, s1Assignments: 1296 };
+    const failed = { error: 'timeout after 600 s', selection, peakMemory: 1_500_000_000 };
+    expect(queryRow('B6', SELECT, failed, undefined, undefined)).toEqual({
+      query: 'B6',
+      status: 'timeout',
+      error: 'timeout after 600 s',
+      ...NOTHING,
+      assignments: 1296,
+      patternSources: 25,
+      stages: { s1Assignments: 1296 },
+      peakMemory: 1_500_000_000,
+    });
+  });
+
+  it('keeps the warmup and the runs that ended before an execution timed out, without medians nor check', () => {
+    const ended = output([ A ], { planningTime: 6 });
+    const failed = {
+      error: 'timeout after 1200 s', timedOutExecution: 2, answers: [ A ], warmup: ended.warmup,
+      runs: [ (ended.runs as unknown[])[0] ], peakMemory: 2_000_000,
+    };
+    expect(queryRow('B6', SELECT, failed, undefined, [ A ])).toEqual({
+      query: 'B6',
+      status: 'timeout',
+      error: 'timeout after 1200 s',
+      ...NOTHING,
+      peakMemory: 2_000_000,
+      warmupTime: 9,
+      runs: [{ executionTime: 10, firstAnswerTime: 2, requests: 3, planningTime: 6 }],
+    });
+  });
+
   it('checks the answers against an official result, and reads the statistics of the warmup', () => {
     const expected: Expected = { kind: 'official', rows: [{ x: { type: 'uri', value: 'http://a' } }] };
     const statistics = {
-      strategy: 'sass', planningMilliseconds: 3, assignments: 2, patternSources: 5, askQueries: 4, s1Solutions: 7,
-      s2Assignments: 1, summaryQuads: 3, fallback: undefined, selectedSources: {}, summaryLoadMilliseconds: 120,
+      strategy: 'sass', planningTime: 3, assignments: 2, patternSources: 5, askQueries: 4, s1Solutions: 7,
+      s2Assignments: 1, summaryQuads: 3, fallback: undefined, selectedSources: {}, summaryLoadTime: 120,
     };
     expect(queryRow('S1', SELECT, output([ A, B ], statistics), expected, [ A, B ])).toEqual({
       query: 'S1',
@@ -90,9 +132,8 @@ describe('queryRow', () => {
       sameBagAsStock: true,
       soundSelection: null,
       missingSources: [],
-      ...MEASURES,
-      planningMilliseconds: 3,
-      summaryLoadMilliseconds: 120,
+      ...measures(3),
+      summaryLoadTime: 120,
       assignments: 2,
       patternSources: 5,
       askQueries: 4,
@@ -111,7 +152,7 @@ describe('queryRow', () => {
     expect(row).toEqual({
       query: 'E1', status: 'ok', error: null, results: 1, expected: 1, reference: 'ground-truth', correct: true,
       missing: 0, extra: 0, sameBagAsStock: null, soundSelection: false, missingSources: [ '?x ?p ?o -> e2' ],
-      ...MEASURES, planningMilliseconds: null, summaryLoadMilliseconds: null, assignments: null, patternSources: null,
+      ...measures(null), summaryLoadTime: null, assignments: null, patternSources: null,
       askQueries: null, stages: {},
       pruning,
     });
@@ -130,7 +171,7 @@ describe('queryRow', () => {
 
   it('has no per-endpoint requests without measured runs', () => {
     const row = queryRow('S1', SELECT, { ...output([ A ]), runs: [] }, undefined, undefined);
-    expect([ row.milliseconds, row.requests, row.requestsPerEndpoint ]).toEqual([ null, null, null ]);
+    expect([ row.executionTime, row.requests, row.requestsPerEndpoint, row.runs ]).toEqual([ null, null, null, []]);
   });
 });
 
@@ -140,7 +181,7 @@ function traced(query: string, pairs: number, status: QueryRow['status'] = 'ok')
     ({ stage: name, pairsIn: 9, pairsOut: pairs, removedPairs: removed, causes, removed: [], removedTotal: removed.length });
   return {
     ...queryRow(query, SELECT, status === 'ok' ?
-      output([ A ], { patternSources: pairs, planningMilliseconds: 4, summaryLoadMilliseconds: pairs * 10 }) :
+      output([ A ], { patternSources: pairs, planningTime: 4, summaryLoadTime: pairs * 10 }) :
       undefined,
       { kind: 'ground-truth', truth: { has_limit: false, answers: [ A ] }}, undefined),
     pruning: { patterns: [], exhaustivePairs: 9, stages: [
@@ -170,10 +211,10 @@ describe('summaries', () => {
       unsoundSelections: 0,
       commonQueries: 2,
       requestsTotal: 4,
-      timeGeometricMeanMs: expect.closeTo(20, 12) as number,
-      planningGeometricMeanMs: expect.closeTo(4, 12) as number,
+      executionTimeGeometricMean: expect.closeTo(20, 12) as number,
+      planningTimeGeometricMean: expect.closeTo(4, 12) as number,
       // Over every query that loaded a summary, S1 and S2, not only the common ones.
-      summaryLoadMedianMs: 40,
+      summaryLoadTimeMedian: 40,
       patternSourcesTotal: 3,
       pruning: {
         s1: { removedPairs: 4, causes: { summary: 4 }},

@@ -66,7 +66,7 @@ describe('fedbench run and report', () => {
       endpoints: [ 'data:' ],
       queries: QUERIES,
       repetitions: 1,
-      timeoutSeconds: 600,
+      timeoutSeconds: 1200,
       trace: true,
       engines: [ 'sass', 'sass-noask' ].map(name => ({
         name,

@@ -5,6 +5,12 @@
   hosts: client
   gather_facts: true
   tasks:
+    # The root partition of a wall node is 16 GB; the Comunica build and the raw outputs need more.
+    - name: Expand root disk to full physical disk (+reboot)
+      ansible.builtin.include_tasks: tasks/expand_disk.yml
+      when: expand_root_disk | bool
+
+    # After expand_disk: NAT is not reboot-persistent.
     - name: Enable outbound IPv4 internet (NAT)
       ansible.builtin.include_tasks: tasks/enable_internet.yml
       when: enable_nat | bool

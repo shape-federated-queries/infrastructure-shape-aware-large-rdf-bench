@@ -31,14 +31,25 @@ export interface QueryRow {
   /** Whether every source contributing to an answer through a pattern is selected for it (ground truth only). */
   readonly soundSelection: boolean | null;
   readonly missingSources: readonly string[];
-  readonly milliseconds: number | null;
-  readonly firstMilliseconds: number | null;
+  /** The median execution time of the measured runs, in milliseconds (as every time of the report). */
+  readonly executionTime: number | null;
+  /** The median time to the first answer of the measured runs. */
+  readonly firstAnswerTime: number | null;
+  /** The median number of HTTP requests of the measured runs. */
   readonly requests: number | null;
+  /** The HTTP requests per endpoint of the first measured run. */
   readonly requestsPerEndpoint: Readonly<Record<string, number>> | null;
-  readonly planningMilliseconds: number | null;
-  readonly engineMilliseconds: number | null;
+  /** The median planning time (the source selection) of the measured runs. */
+  readonly planningTime: number | null;
+  readonly engineCreationTime: number | null;
   /** The time of loading the summary, in the warmup (for a shape index, building the LCGs). */
-  readonly summaryLoadMilliseconds: number | null;
+  readonly summaryLoadTime: number | null;
+  /** The execution time of the warmup, which loads the summary and is not measured. */
+  readonly warmupTime: number | null;
+  /** The peak memory of the query process, in bytes; for a failed run, at the end of its source selection. */
+  readonly peakMemory: number | null;
+  /** Every measured run, in order. */
+  readonly runs: readonly RunMeasure[];
   readonly assignments: number | null;
   readonly patternSources: number | null;
   readonly askQueries: number | null;
@@ -46,6 +57,14 @@ export interface QueryRow {
   readonly stages: Readonly<Record<string, unknown>>;
   /** What each stage pruned, when the runs were traced. */
   readonly pruning: PruningTrace | null;
+}
+
+/** The measures of one measured run. */
+export interface RunMeasure {
+  readonly executionTime: number;
+  readonly firstAnswerTime: number | null;
+  readonly requests: number;
+  readonly planningTime: number | null;
 }
 
 interface PruningStage {
@@ -63,8 +82,8 @@ interface PruningTrace {
 }
 
 interface Statistics {
-  readonly planningMilliseconds?: number;
-  readonly summaryLoadMilliseconds?: number;
+  readonly planningTime?: number;
+  readonly summaryLoadTime?: number;
   readonly assignments?: number;
   readonly patternSources?: number;
   readonly askQueries?: number;
@@ -74,15 +93,17 @@ interface Statistics {
 }
 
 interface Measured {
-  readonly milliseconds: number;
-  readonly firstMilliseconds: number | null;
+  readonly executionTime: number;
+  readonly firstAnswerTime: number | null;
+  readonly answerTimes: readonly number[];
   readonly requests: Readonly<Record<string, number>>;
   readonly statistics: Statistics | null;
 }
 
 /** The output of a query process that succeeded. */
 interface Output {
-  readonly engineMilliseconds: number;
+  readonly engineCreationTime: number;
+  readonly peakMemory: number;
   readonly answers: readonly Answer[];
   readonly warmup: Measured;
   readonly runs: readonly Measured[];
@@ -139,7 +160,47 @@ function succeeded(output: Readonly<Record<string, unknown>> | undefined): outpu
 
 const STAGE_PREFIXES = [ 's1', 's2', 's3', 'summary', 'ask' ];
 
-/** The row of one query of one engine. */
+/**
+ * The fields of a row that come from the statistics of a source selection, with the soundness of the selection
+ * when the ground truth has the relevant sources.
+ */
+function selectionFields(statistics: Statistics, expected: Expected | undefined): Pick<QueryRow, 'soundSelection' |
+  'missingSources' | 'summaryLoadTime' | 'assignments' | 'patternSources' | 'askQueries' | 'stages' |
+  'pruning'> {
+  const relevant = expected?.kind === 'ground-truth' ? expected.truth.relevant_sources : undefined;
+  const selection = relevant === undefined ?
+      { sound: null, missing: [] } :
+    checkSelection(statistics.selectedSources, relevant);
+  return {
+    soundSelection: selection.sound,
+    missingSources: selection.missing,
+    summaryLoadTime: statistics.summaryLoadTime ?? null,
+    assignments: statistics.assignments ?? null,
+    patternSources: statistics.patternSources ?? null,
+    askQueries: statistics.askQueries ?? null,
+    stages: Object.fromEntries(Object.keys(statistics).sort()
+      .filter(key => key !== 'summaryLoadTime' && STAGE_PREFIXES.some(prefix => key.startsWith(prefix)))
+      .map(key => [ key, statistics[key] ])),
+    pruning: statistics.pruning ?? null,
+  };
+}
+
+/** The measures of measured runs. */
+function measuresOf(runs: readonly Measured[]): RunMeasure[] {
+  return runs.map(run => ({
+    executionTime: run.executionTime,
+    firstAnswerTime: run.firstAnswerTime,
+    requests: Object.values(run.requests).reduce((sum, count) => sum + count, 0),
+    planningTime: run.statistics?.planningTime ?? null,
+  }));
+}
+
+/**
+ * The row of one query of one engine. A query that failed (an execution exceeding the timeout, which skips the
+ * remaining ones, or a crash) keeps what its process reported before failing, as raw data: the fields of its
+ * source selection, its peak memory, the time of its warmup and its completed measured runs. It has no medians
+ * and no check.
+ */
 export function queryRow(
   query: string,
   queryText: string,
@@ -149,15 +210,26 @@ export function queryRow(
 ): QueryRow {
   const empty = {
     results: null, expected: null, reference: null, correct: null, missing: null, extra: null, sameBagAsStock: null,
-    soundSelection: null, missingSources: [], milliseconds: null, firstMilliseconds: null, requests: null,
-    requestsPerEndpoint: null, planningMilliseconds: null, engineMilliseconds: null, summaryLoadMilliseconds: null,
-    assignments: null,
+    soundSelection: null, missingSources: [], executionTime: null, firstAnswerTime: null, requests: null,
+    requestsPerEndpoint: null, planningTime: null, engineCreationTime: null, summaryLoadTime: null,
+    warmupTime: null, peakMemory: null, runs: [], assignments: null,
     patternSources: null, askQueries: null, stages: {}, pruning: null,
   };
   if (!succeeded(output)) {
     const message = output === undefined ? null : String(output.error);
     const status = output === undefined ? 'not run' : message!.startsWith('timeout') ? 'timeout' : 'error';
-    return { query, status, error: message === null ? null : message.slice(0, 2000), ...empty };
+    const selection = output?.selection as Statistics | undefined;
+    const warmup = output?.warmup as Measured | undefined;
+    return {
+      query,
+      status,
+      error: message === null ? null : message.slice(0, 2000),
+      ...empty,
+      ...selection === undefined ? {} : selectionFields(selection, expected),
+      peakMemory: typeof output?.peakMemory === 'number' ? output.peakMemory : null,
+      warmupTime: warmup?.executionTime ?? null,
+      runs: measuresOf((output?.runs ?? []) as Measured[]),
+    };
   }
   const { answers, runs, warmup } = output;
   const statistics = warmup.statistics ?? {};
@@ -171,11 +243,8 @@ export function queryRow(
         { expected: stock.length, reference: 'stock-count', correct: answers.length === stock.length, missing: null, extra: null } :
         { expected: stock.length, reference: 'stock', correct: sameBag(answers, stock), missing: null, extra: null };
   }
-  const relevant = expected?.kind === 'ground-truth' ? expected.truth.relevant_sources : undefined;
-  const selection = relevant === undefined ?
-      { sound: null, missing: [] } :
-    checkSelection(statistics.selectedSources, relevant);
   const limited = hasLimit(queryText);
+  const measures = measuresOf(runs);
   return {
     query,
     status: 'ok',
@@ -183,24 +252,16 @@ export function queryRow(
     results: answers.length,
     ...check,
     sameBagAsStock: stock === undefined || limited ? null : sameBag(answers, stock),
-    soundSelection: selection.sound,
-    missingSources: selection.missing,
-    milliseconds: median(runs.map(run => run.milliseconds)),
-    firstMilliseconds: median(runs.flatMap(run => run.firstMilliseconds === null ? [] : [ run.firstMilliseconds ])),
-    requests: median(runs.map(run => Object.values(run.requests).reduce((sum, count) => sum + count, 0))),
+    executionTime: median(measures.map(run => run.executionTime)),
+    firstAnswerTime: median(measures.flatMap(run => run.firstAnswerTime === null ? [] : [ run.firstAnswerTime ])),
+    requests: median(measures.map(run => run.requests)),
     requestsPerEndpoint: runs[0]?.requests ?? null,
-    planningMilliseconds: median(runs.flatMap(run => run.statistics?.planningMilliseconds === undefined ?
-      [] :
-        [ run.statistics.planningMilliseconds ])),
-    engineMilliseconds: output.engineMilliseconds,
-    summaryLoadMilliseconds: statistics.summaryLoadMilliseconds ?? null,
-    assignments: statistics.assignments ?? null,
-    patternSources: statistics.patternSources ?? null,
-    askQueries: statistics.askQueries ?? null,
-    stages: Object.fromEntries(Object.keys(statistics).sort()
-      .filter(key => key !== 'summaryLoadMilliseconds' && STAGE_PREFIXES.some(prefix => key.startsWith(prefix)))
-      .map(key => [ key, statistics[key] ])),
-    pruning: statistics.pruning ?? null,
+    planningTime: median(measures.flatMap(run => run.planningTime === null ? [] : [ run.planningTime ])),
+    engineCreationTime: output.engineCreationTime,
+    ...selectionFields(statistics, expected),
+    warmupTime: warmup.executionTime,
+    peakMemory: output.peakMemory,
+    runs: measures,
   };
 }
 
@@ -237,10 +298,10 @@ export interface EngineSummary {
   /** The queries every engine of the experiment completed, over which the totals and means are taken. */
   readonly commonQueries: number;
   readonly requestsTotal: number;
-  readonly timeGeometricMeanMs: number | null;
-  readonly planningGeometricMeanMs: number | null;
+  readonly executionTimeGeometricMean: number | null;
+  readonly planningTimeGeometricMean: number | null;
   /** The median time of loading the summary, over the queries (every query process loads it once). */
-  readonly summaryLoadMedianMs: number | null;
+  readonly summaryLoadTimeMedian: number | null;
   readonly patternSourcesTotal: number;
   /** The pairs each stage removed over all queries, in total and by cause. */
   readonly pruning: Readonly<Record<string, { removedPairs: number; causes: Record<string, number> }>>;
@@ -273,9 +334,9 @@ EngineSummary {
     unsoundSelections: rows.filter(row => row.soundSelection === false).length,
     commonQueries: shared.length,
     requestsTotal: shared.reduce((sum, row) => sum + (row.requests ?? 0), 0),
-    timeGeometricMeanMs: geometricMean(shared.map(row => row.milliseconds ?? 0)),
-    planningGeometricMeanMs: geometricMean(shared.map(row => row.planningMilliseconds ?? 0)),
-    summaryLoadMedianMs: median(rows.flatMap(row => row.summaryLoadMilliseconds === null ? [] : [ row.summaryLoadMilliseconds ])),
+    executionTimeGeometricMean: geometricMean(shared.map(row => row.executionTime ?? 0)),
+    planningTimeGeometricMean: geometricMean(shared.map(row => row.planningTime ?? 0)),
+    summaryLoadTimeMedian: median(rows.flatMap(row => row.summaryLoadTime === null ? [] : [ row.summaryLoadTime ])),
     patternSourcesTotal: shared.reduce((sum, row) => sum + (row.patternSources ?? 0), 0),
     pruning,
   };

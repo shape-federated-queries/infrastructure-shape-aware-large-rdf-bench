@@ -1,16 +1,28 @@
 #!/usr/bin/env node
 /*
- * Runs one query with one Comunica configuration over the endpoints of the federation, and prints one JSON
- * object: the answers of the first run, and per run its time, its number of HTTP requests per endpoint, and the
- * statistics of the source selection.
+ * Runs one query with one Comunica configuration over the endpoints of the federation: the answers of the first
+ * run, and per run its execution time, the time of every answer, its number of HTTP requests per endpoint, and the
+ * statistics of the source selection; and the peak memory of the process. Every time is in milliseconds, from the
+ * start of the run; the peak memory is in bytes (resident set size).
+ *
+ * It prints one JSON object per line, as soon as each is known and synchronously, so that the runner keeps what
+ * finished before it kills a run that exceeds its timeout:
+ *   {"selection": <statistics>, "peakMemory": n}  the first source selection, as soon as it ends;
+ *   {"start": "warmup" | k}                       an execution starts (the runner times each one);
+ *   {"warmup": <run, with its answers>}           the warmup ended;
+ *   {"run": <run>}                                the k-th measured run ended;
+ *   {"done": {"engineCreationTime", "peakMemory"}} or {"error", "peakMemory"}  the process ends.
  *
  * Usage: node run-query.cjs <comunica folder> <config file> <summary path or -> <query file> <endpoints json>
  *          <repetitions> [trace]
  *
  * A first run warms up the engine (loading the summary, compiling the plan of the parser) and is not measured.
- * With `trace`, the statistics hold what each stage of the source selection pruned. Given a summary, a run whose
+ * With `trace`, the statistics of the warmup hold what each stage of the source selection pruned; the measured
+ * runs are never traced, so that the tracing does not slow them down. Given a summary, a run whose
  * source selection fell back to the exhaustive assignment fails: it would measure the stock engine instead.
+ *
  */
+const { Buffer } = require('node:buffer');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -39,8 +51,46 @@ function term(value) {
   }
 }
 
-async function run(engine, query, endpoints) {
-  const statistics = [];
+/**
+ * Prints one line of output, synchronously, so that a later kill cannot lose it. A write to a full pipe can write
+ * only part of the line, or fail with EAGAIN until the runner reads: it is repeated until the whole line is written.
+ */
+function emit(object) {
+  const line = Buffer.from(`${JSON.stringify(object)}\n`);
+  let written = 0;
+  while (written < line.length) {
+    try {
+      written += fs.writeSync(1, line, written);
+    } catch (error) {
+      if (error.code !== 'EAGAIN') {
+        throw error;
+      }
+    }
+  }
+}
+
+let selectionReported = false;
+
+/** The peak resident set size of the process so far, in bytes. */
+function peakMemory() {
+  return process.resourceUsage().maxRSS * 1024;
+}
+
+/** Prints the first statistics pushed to an array at once, synchronously, so that a later kill cannot lose them. */
+function reportFirstSelection(statistics) {
+  const push = statistics.push.bind(statistics);
+  statistics.push = (...records) => {
+    if (!selectionReported && records.length > 0) {
+      selectionReported = true;
+      emit({ selection: records[0], peakMemory: peakMemory() });
+    }
+    return push(...records);
+  };
+  return statistics;
+}
+
+async function run(engine, query, endpoints, traced) {
+  const statistics = reportFirstSelection([]);
   const requests = {};
   const context = {
     sources: endpoints.map(value => ({ type: 'sparql', value })),
@@ -54,15 +104,15 @@ async function run(engine, query, endpoints) {
   };
   if (summary !== '-') {
     context[SUMMARY] = summary;
-    context[TRACE] = trace === 'trace';
+    context[TRACE] = traced;
   }
   await engine.invalidateHttpCache();
   const start = performance.now();
   const stream = await engine.queryBindings(query, context);
   const answers = [];
-  let first;
+  const answerTimes = [];
   for await (const bindings of stream) {
-    first ??= performance.now() - start;
+    answerTimes.push(performance.now() - start);
     const answer = {};
     for (const [ variable, value ] of bindings) {
       answer[variable.value] = term(value);
@@ -74,8 +124,9 @@ async function run(engine, query, endpoints) {
     throw new Error(`fallback to the exhaustive assignment: ${record.fallback}`);
   }
   return {
-    milliseconds: performance.now() - start,
-    firstMilliseconds: first ?? null,
+    executionTime: performance.now() - start,
+    firstAnswerTime: answerTimes[0] ?? null,
+    answerTimes,
     results: answers.length,
     requests,
     statistics: record,
@@ -89,17 +140,19 @@ async function run(engine, query, endpoints) {
     configPath,
     mainModulePath: path.join(comunica, 'engines/query-sparql'),
   });
-  const engineMilliseconds = performance.now() - created;
+  const engineCreationTime = performance.now() - created;
   const query = fs.readFileSync(queryFile, 'utf8');
   const endpoints = JSON.parse(fs.readFileSync(endpointsFile, 'utf8'));
-  const warmup = await run(engine, query, endpoints);
-  const runs = [];
-  for (let index = 0; index < Number(repetitions); index++) {
-    const { answers: _answers, ...measured } = await run(engine, query, endpoints);
-    runs.push(measured);
+  emit({ start: 'warmup' });
+  emit({ warmup: await run(engine, query, endpoints, trace === 'trace') });
+  for (let index = 1; index <= Number(repetitions); index++) {
+    emit({ start: index });
+    const { answers: _answers, ...measured } = await run(engine, query, endpoints, false);
+    emit({ run: measured });
   }
-  // Exit once the output is flushed: a pipe is written asynchronously, and exiting earlier truncates it.
-  process.stdout.write(`${JSON.stringify({ engineMilliseconds, answers: warmup.answers, warmup: { ...warmup, answers: undefined }, runs })}\n`, () => process.exit(0));
+  emit({ done: { engineCreationTime, peakMemory: peakMemory() } });
+  process.exit(0);
 })().catch((error) => {
-  process.stdout.write(`${JSON.stringify({ error: String(error?.stack ?? error) })}\n`, () => process.exit(1));
+  emit({ error: String(error?.stack ?? error), peakMemory: peakMemory() });
+  process.exit(1);
 });

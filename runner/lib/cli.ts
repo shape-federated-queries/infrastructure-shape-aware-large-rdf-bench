@@ -4,7 +4,7 @@
  *
  *   fedbench run --comunica <folder> --endpoints <endpoints.json> --queries <folder> --out <folder>
  *       [--engines stock,fedup,...] [--fedup-summary <nq>] [--shape-index <ttl>] [--shape-index-noask <ttl>]
- *       [--only S1,C2,...] [--repetitions 3] [--timeout 600] [--trace]
+ *       [--only S1,C2,...] [--repetitions 5] [--timeout 1200] [--trace]
  *     runs every query with every engine; writes <out>/<engine>/<query>.json and <out>/run.json
  *   fedbench report --results <folder> --queries <folder> --expected <folder> --out <report.json>
  *     checks the answers and writes the report
@@ -20,7 +20,7 @@ import { ENGINE_NAMES, engines, gitCommit, runQuery, summaryDigests } from './ru
 const USAGE = `usage:
   fedbench run --comunica <folder> --endpoints <endpoints.json> --queries <folder> --out <folder>
       [--engines ${ENGINE_NAMES.join(',')}] [--fedup-summary <nq>] [--shape-index <ttl>] [--shape-index-noask <ttl>]
-      [--only <query>,...] [--repetitions 3] [--timeout 600] [--trace]
+      [--only <query>,...] [--repetitions 5] [--timeout 1200] [--trace]
   fedbench report --results <folder> --queries <folder> --expected <folder> --out <report.json>
 `;
 
@@ -45,8 +45,8 @@ Promise<number> {
       'shape-index': { type: 'string' },
       'shape-index-noask': { type: 'string' },
       'only': { type: 'string' },
-      'repetitions': { type: 'string', default: '3' },
-      'timeout': { type: 'string', default: '600' },
+      'repetitions': { type: 'string', default: '5' },
+      'timeout': { type: 'string', default: '1200' },
       'trace': { type: 'boolean', default: false },
       'results': { type: 'string' },
       'expected': { type: 'string' },

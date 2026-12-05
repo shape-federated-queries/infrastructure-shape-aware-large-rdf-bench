@@ -14,6 +14,9 @@ const ROWS = [
 
 class QueryEngineFactory {
   async create() {
+    // As Comunica does (its logger): opening process.stdout makes the pipe of the query process non-blocking, so
+    // that a synchronous write to a full pipe writes only part of a line.
+    void process.stdout;
     return {
       invalidateHttpCache: async() => undefined,
       queryBindings: async(query, context) => {
@@ -25,13 +28,14 @@ class QueryEngineFactory {
           { strategy: 'sass', fallback: 'no summary' } :
           {
             strategy: 'sass',
-            planningMilliseconds: 2,
+            planningTime: 2,
             assignments: 1,
             patternSources: 2,
             summary: context[`${ACTOR}:summary`],
             trace: context[`${ACTOR}:trace`],
           });
-        const rows = query.includes('EMPTY') ? [] : ROWS;
+        // MANY: enough answers for lines of output larger than a pipe holds.
+        const rows = query.includes('EMPTY') ? [] : query.includes('MANY') ? Array.from({ length: 30_000 }, () => ROWS[0]) : ROWS;
         return (async function* () {
           for (const row of rows) {
             yield row.map(([ name, value ]) => [ { value: name }, value ]);

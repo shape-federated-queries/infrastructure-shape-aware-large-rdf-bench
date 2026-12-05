@@ -93,30 +93,84 @@ export function runQuery(engine: Engine, query: string, settings: RunSettings): 
   ];
   return new Promise((resolve) => {
     const child = spawn(process.execPath, command, { stdio: [ 'ignore', 'pipe', 'pipe' ] });
-    const stdout: Buffer[] = [];
     const stderr: Buffer[] = [];
+    // What the process reported so far (see run-query.cjs): kept when it fails or is killed.
+    let selection: Record<string, unknown> = {};
+    let warmup: Record<string, unknown> | undefined;
+    const runs: unknown[] = [];
+    let ending: Record<string, unknown> | undefined;
+    let invalid: string | undefined;
+    let execution: string | number = 'warmup';
     let timedOut = false;
-    const timer = setTimeout(() => {
-      timedOut = true;
-      child.kill('SIGKILL');
-    }, settings.timeoutSeconds * 1000);
-    child.stdout.on('data', (chunk: Buffer) => stdout.push(chunk));
+    let pending = '';
+    // Every execution has its own timeout; the warmup's also covers creating the engine.
+    let timer: NodeJS.Timeout | undefined;
+    const arm = (): void => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        timedOut = true;
+        child.kill('SIGKILL');
+      }, settings.timeoutSeconds * 1000);
+    };
+    arm();
+    const read = (line: string): void => {
+      let parsed: Record<string, unknown>;
+      try {
+        parsed = JSON.parse(line) as Record<string, unknown>;
+      } catch {
+        invalid ??= line;
+        return;
+      }
+      if ('selection' in parsed) {
+        selection = parsed;
+      } else if ('start' in parsed) {
+        execution = parsed.start as string | number;
+        if (execution !== 'warmup') {
+          arm();
+        }
+      } else if ('warmup' in parsed) {
+        warmup = parsed.warmup as Record<string, unknown>;
+      } else if ('run' in parsed) {
+        runs.push(parsed.run);
+      } else {
+        ending = parsed;
+      }
+    };
+    child.stdout.on('data', (chunk: Buffer) => {
+      const lines = (pending + chunk.toString('utf8')).split('\n');
+      pending = lines.pop()!;
+      for (const line of lines.filter(text => text.length > 0)) {
+        read(line);
+      }
+    });
     child.stderr.on('data', (chunk: Buffer) => stderr.push(chunk));
     child.on('close', (code) => {
       clearTimeout(timer);
+      if (pending.length > 0) {
+        read(pending);
+      }
+      const done = ending?.done as Record<string, unknown> | undefined;
+      if (done !== undefined && warmup !== undefined && !timedOut) {
+        const { answers, ...rest } = warmup;
+        resolve({ ...done, answers, warmup: rest, runs });
+        return;
+      }
+      const partial: Record<string, unknown> = { ...selection };
+      if (warmup !== undefined) {
+        const { answers, ...rest } = warmup;
+        Object.assign(partial, { answers, warmup: rest });
+      }
+      if (runs.length > 0) {
+        partial.runs = runs;
+      }
       if (timedOut) {
-        resolve({ error: `timeout after ${settings.timeoutSeconds} s` });
-        return;
-      }
-      const lines = Buffer.concat(stdout).toString('utf8').trim().split('\n').filter(line => line.length > 0);
-      if (lines.length === 0) {
-        resolve({ error: `no output (exit ${code}): ${Buffer.concat(stderr).toString('utf8').slice(-2000)}` });
-        return;
-      }
-      try {
-        resolve(JSON.parse(lines.at(-1)!) as QueryOutput);
-      } catch {
-        resolve({ error: `invalid output (exit ${code}): ${lines.at(-1)!.slice(0, 2000)}` });
+        resolve({ error: `timeout after ${settings.timeoutSeconds} s`, timedOutExecution: execution, ...partial });
+      } else if (ending?.error !== undefined) {
+        resolve({ ...partial, ...ending });
+      } else if (invalid !== undefined) {
+        resolve({ error: `invalid output (exit ${code}): ${invalid.slice(0, 2000)}`, ...partial });
+      } else {
+        resolve({ error: `no output (exit ${code}): ${Buffer.concat(stderr).toString('utf8').slice(-2000)}`, ...partial });
       }
     });
   });

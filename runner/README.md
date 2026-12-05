@@ -20,19 +20,30 @@ node lib/cli.ts                 # the usage
 node lib/cli.ts run --comunica <comunica> --endpoints endpoints.json --queries <folder> --out <experiment> \
   [--engines stock,fedup,sass-s1,sass-s12,sass,sass-noask] \
   [--fedup-summary fedup-h0.nq] [--shape-index shape-index-reach.ttl] [--shape-index-noask shape-index.ttl] \
-  [--only S1,C2] [--repetitions 3] [--timeout 600] [--trace]
+  [--only S1,C2] [--repetitions 5] [--timeout 1200] [--trace]
 ```
 
 `endpoints.json` is the list of the endpoint URLs. Every (engine, query) runs in its own Node process
 (`lib/run-query.cjs`), which loads Comunica from `<comunica>/engines/query-sparql`. The process:
-- builds the engine (`engineMilliseconds`);
-- runs the query once to warm up, which loads the summary, and keeps the answers of that run;
-- runs it `--repetitions` more times, measuring the time, the time to the first answer and the HTTP requests per
-  endpoint, after clearing the HTTP cache;
+- builds the engine (`engineCreationTime`);
+- runs the query once to warm up, which loads the summary, and keeps the answers of that run; with `--trace`,
+  only this run records what each stage of the source selection pruned, so that tracing never slows down a
+  measured run;
+- runs it `--repetitions` more times, measuring the execution time, the time of every answer (`answerTimes`,
+  from the start of the run), the time to the first answer and the HTTP requests per endpoint, after clearing the
+  HTTP cache;
+- prints the statistics of its first source selection as soon as it ends, so that a run killed by its timeout,
+  or that crashes, still reports its source selection;
+- reports its peak memory (`peakMemory`, the resident set size in bytes).
+
+Every time is in milliseconds.
 - fails when the source selection fell back to the exhaustive assignment while a summary was given, since such a
   run would measure the stock engine.
 
-A process that exceeds `--timeout` seconds is killed.
+Every execution (the warmup, which also creates the engine, and each measured run) has its own timeout of
+`--timeout` seconds. The first execution that exceeds it is killed with its process, and the remaining
+executions are skipped: the query is a timeout (`timedOutExecution` says which execution), and keeps what ended
+before as raw data.
 
 | Engine | Config of the actor | Summary |
 |--------|---------------------|---------|
@@ -79,10 +90,13 @@ queries have a LIMIT, so they are only checked by count.
 - `meta`: the time, the folders, and the `run.json` of every experiment;
 - `experiments`: one entry per (experiment, engine), with one row per query:
   - the status and the check;
-  - the medians of the time, of the time to the first answer and of the requests, and the requests per endpoint;
-  - the planning time, the assignments, the (pattern, source) pairs, the ASK queries and the stage counters;
-  - the time of loading the summary in the warmup (`summaryLoadMilliseconds`; for a shape index, building the
-    LCGs), which every query process does once;
+  - the medians of the execution time, of the time to the first answer, of the planning time and of the requests,
+    the requests per endpoint, and every measured run (`runs`);
+  - the time of the warmup, the peak memory of the process;
+  - the assignments, the (pattern, source) pairs, the ASK queries and the stage counters, also for a run that
+    failed after its source selection;
+  - the time of loading the summary in the warmup (`summaryLoadTime`; for a shape index, building the LCGs),
+    which every query process does once;
   - the pruning trace;
 - `summary`: per (experiment, engine), the counts of each outcome, the totals and geometric means over the
   queries every engine of the experiment completed, the median summary load time, and the pairs each stage

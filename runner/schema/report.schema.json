@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/shape-federated-queries/fedbench/report.schema.json",
   "title": "fedbench report",
-  "description": "The answers of every engine checked against the expected answers, and the measures and the source selection of the runs.",
+  "description": "The answers of every engine checked against the expected answers, and the measures and the source selection of the runs. Every time is in milliseconds; memory is in bytes.",
   "type": "object",
   "additionalProperties": false,
   "required": ["meta", "experiments", "summary", "askReach"],
@@ -35,6 +35,18 @@
         "removedTotal": { "type": "integer", "minimum": 0 }
       }
     },
+    "runMeasure": {
+      "description": "The measures of one measured run.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executionTime", "firstAnswerTime", "requests", "planningTime"],
+      "properties": {
+        "executionTime": { "type": "number" },
+        "firstAnswerTime": { "$ref": "#/definitions/nullableNumber" },
+        "requests": { "type": "integer", "minimum": 0 },
+        "planningTime": { "$ref": "#/definitions/nullableNumber" }
+      }
+    },
     "pruning": {
       "description": "What each stage of the source selection pruned, from the exhaustive assignment.",
       "type": ["object", "null"],
@@ -50,9 +62,9 @@
       "additionalProperties": false,
       "required": [
         "query", "status", "error", "results", "expected", "reference", "correct", "missing", "extra",
-        "sameBagAsStock", "soundSelection", "missingSources", "milliseconds", "firstMilliseconds", "requests",
-        "requestsPerEndpoint", "planningMilliseconds", "engineMilliseconds", "summaryLoadMilliseconds",
-        "assignments", "patternSources",
+        "sameBagAsStock", "soundSelection", "missingSources", "executionTime", "firstAnswerTime", "requests",
+        "requestsPerEndpoint", "planningTime", "engineCreationTime", "summaryLoadTime", "warmupTime", "peakMemory",
+        "runs", "assignments", "patternSources",
         "askQueries", "stages", "pruning"
       ],
       "properties": {
@@ -77,16 +89,28 @@
           "$ref": "#/definitions/nullableBoolean"
         },
         "missingSources": { "type": "array", "items": { "type": "string" } },
-        "milliseconds": { "$ref": "#/definitions/nullableNumber" },
-        "firstMilliseconds": { "$ref": "#/definitions/nullableNumber" },
-        "requests": { "$ref": "#/definitions/nullableNumber" },
-        "requestsPerEndpoint": { "oneOf": [{ "$ref": "#/definitions/counts" }, { "type": "null" }] },
-        "planningMilliseconds": { "$ref": "#/definitions/nullableNumber" },
-        "engineMilliseconds": { "$ref": "#/definitions/nullableNumber" },
-        "summaryLoadMilliseconds": {
+        "executionTime": { "description": "The median over the measured runs.", "$ref": "#/definitions/nullableNumber" },
+        "firstAnswerTime": { "description": "The median over the measured runs.", "$ref": "#/definitions/nullableNumber" },
+        "requests": { "description": "The median over the measured runs.", "$ref": "#/definitions/nullableNumber" },
+        "requestsPerEndpoint": {
+          "description": "The requests of the first measured run.",
+          "oneOf": [{ "$ref": "#/definitions/counts" }, { "type": "null" }]
+        },
+        "planningTime": { "description": "The median over the measured runs.", "$ref": "#/definitions/nullableNumber" },
+        "engineCreationTime": { "$ref": "#/definitions/nullableNumber" },
+        "summaryLoadTime": {
           "description": "The time of loading the summary in the warmup; for a shape index, building the LCGs.",
           "$ref": "#/definitions/nullableNumber"
         },
+        "warmupTime": {
+          "description": "The execution time of the warmup, which loads the summary and is not measured.",
+          "$ref": "#/definitions/nullableNumber"
+        },
+        "peakMemory": {
+          "description": "The peak resident memory of the query process; for a failed run, at the end of its source selection.",
+          "$ref": "#/definitions/nullableInteger"
+        },
+        "runs": { "type": "array", "items": { "$ref": "#/definitions/runMeasure" } },
         "assignments": { "$ref": "#/definitions/nullableInteger" },
         "patternSources": { "$ref": "#/definitions/nullableInteger" },
         "askQueries": { "$ref": "#/definitions/nullableInteger" },
@@ -100,7 +124,7 @@
       "required": [
         "experiment", "engine", "queries", "ok", "timeouts", "errors", "correct", "incorrect", "unchecked",
         "sameBagAsStock", "differentBagFromStock", "unsoundSelections", "commonQueries", "requestsTotal",
-        "timeGeometricMeanMs", "planningGeometricMeanMs", "summaryLoadMedianMs", "patternSourcesTotal", "pruning"
+        "executionTimeGeometricMean", "planningTimeGeometricMean", "summaryLoadTimeMedian", "patternSourcesTotal", "pruning"
       ],
       "properties": {
         "experiment": { "type": "string" },
@@ -117,9 +141,9 @@
         "unsoundSelections": { "type": "integer", "minimum": 0 },
         "commonQueries": { "type": "integer", "minimum": 0 },
         "requestsTotal": { "type": "number", "minimum": 0 },
-        "timeGeometricMeanMs": { "$ref": "#/definitions/nullableNumber" },
-        "planningGeometricMeanMs": { "$ref": "#/definitions/nullableNumber" },
-        "summaryLoadMedianMs": { "$ref": "#/definitions/nullableNumber" },
+        "executionTimeGeometricMean": { "$ref": "#/definitions/nullableNumber" },
+        "planningTimeGeometricMean": { "$ref": "#/definitions/nullableNumber" },
+        "summaryLoadTimeMedian": { "$ref": "#/definitions/nullableNumber" },
         "patternSourcesTotal": { "type": "integer", "minimum": 0 },
         "pruning": {
           "type": "object",

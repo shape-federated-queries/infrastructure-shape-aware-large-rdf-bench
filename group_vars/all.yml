@@ -104,9 +104,9 @@ bench_summaries_dir: results/summaries                # fedup/<Dataset>.nq and f
 bench_results_dir: results/bench                      # <stamp>/: fetched by bench-results
 bench_queries_dir: ../../coding/benchmark/queries     # the 32 LargeRDFBench queries, unchanged
 bench_expected_dir: ../../coding/benchmark/results    # the official results (.srj)
-# bench-results fetches the report, the run.json files, the timings and the shape indexes; the raw
-# outputs (every answer of every run) stay on the client unless this is true.
-bench_fetch_raw: false
+# bench-results fetches the report, the run.json files, the timings and the shape indexes, and with this the raw
+# outputs too: per (engine, query) every answer, every run with the time of every answer, and the peak memory.
+bench_fetch_raw: true
 
 # --- FedUP summary (make fedup-summary, on every endpoint node, detached) -----
 # Each node summarizes the data it serves (data_dir), with shex-to-summary at shex_to_summary_commit.
@@ -119,7 +119,7 @@ fedup_marker_dir: "{{ ansible_env.HOME }}/fedup-status"
 # its shex-to-summary submodule (both repositories are public). client.yml checks that the
 # submodule is at shex_to_summary_commit.
 comunica_repo: https://github.com/constraintAutomaton/comunica.git
-comunica_commit: ef2349d301e17cbe293e7ba47ee458fb0f57dd43
+comunica_commit: 35efe3a8533f2165aa4c8af805ddd1a634a15770
 shex_to_summary_commit: c645335c99f0eae07803f60f747460dd75084ee3
 node_version: 24.17.0
 bun_version: 1.3.14
@@ -128,12 +128,16 @@ client_dir: "{{ ansible_env.HOME }}/bench"            # comunica/, runner/, inpu
 client_results_dir: "{{ ansible_env.HOME }}/bench-results"  # <stamp>/{reference,<family>/<profile>}
 client_log: "{{ ansible_env.HOME }}/bench.log"
 client_marker_dir: "{{ ansible_env.HOME }}/bench-status"   # DONE or FAILED once the run ends
-# fedbench run: measured repetitions after the warmup, timeout per (engine, query) process, trace.
-bench_repetitions: 3
-bench_timeout_seconds: 600
+# fedbench run: measured repetitions after the warmup; timeout of each execution (the warmup, each run), the first
+# execution exceeding it skipping the remaining ones of its (engine, query); the pruning trace, of the warmup only.
+bench_repetitions: 5
+bench_timeout_seconds: 1200
 bench_trace: true
 # The engines that do not depend on the shapes run once (experiment `reference`); SASS per experiment.
 bench_reference_engines: [stock, fedup]
 bench_shape_engines: [sass-s1, sass-s12, sass, sass-noask]
 # ASK reach: timeout of each query in milliseconds (a query that fails keeps its regions).
 reach_timeout_ms: 600000
+# The heap limit of every Node.js process of the run (engine, fedbench), in MB: a margin over the default of about
+# 2 GB, on a 15 GB client where one query process runs at a time.
+bench_node_heap_mb: 8192

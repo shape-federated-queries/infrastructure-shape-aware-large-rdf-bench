@@ -115,6 +115,7 @@
           REFERENCE_ENGINES={{ bench_reference_engines | join(',') }}
           SHAPE_ENGINES={{ bench_shape_engines | join(',') }}
           REACH_TIMEOUT_MS={{ reach_timeout_ms }}
+          NODE_HEAP_MB={{ bench_node_heap_mb }}
         mode: "0644"
 
     - name: Copy the run wrapper

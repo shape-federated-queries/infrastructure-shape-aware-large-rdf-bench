@@ -6,14 +6,17 @@
 #        built once by make shape-index) against the endpoints: <out>/<e>/shape-index/shape-index-reach.ttl
 #      - the SASS engines, given the shape index with and without the reach: <out>/<e>/
 #   3. the report against the official results: <out>/report.json
-# Every step is timed in <out>/timings.jsonl. A failed step is recorded and the run goes on; the run
-# leaves DONE, or FAILED holding the number of failed steps, in the marker directory.
+# Every step is timed in <out>/timings.jsonl (start and time in milliseconds). A failed step is recorded and the
+# run goes on; the run leaves DONE, or FAILED holding the number of failed steps, in the marker directory.
 # Usage: run_bench.sh <bench.env>, which sets the variables below (written by bench.yml).
 set -uo pipefail
 # shellcheck source=/dev/null
 source "$1"
 : "${DIR:?}" "${RESULTS:?}" "${MARKERS:?}" "${STAMP:?}" "${EXPERIMENTS:?}"
 : "${REPETITIONS:?}" "${TIMEOUT:?}" "${TRACE:?}" "${REFERENCE_ENGINES:?}" "${SHAPE_ENGINES:?}" "${REACH_TIMEOUT_MS:?}"
+: "${NODE_HEAP_MB:?}"
+# Inherited by every Node.js process: the query processes of fedbench run with this heap limit.
+export NODE_OPTIONS="--max-old-space-size=$NODE_HEAP_MB"
 
 inputs=$DIR/inputs
 tool=$DIR/comunica/external/shex-to-summary
@@ -22,7 +25,7 @@ work=$DIR/work/$STAMP
 mkdir -p "$MARKERS" "$out" "$work"
 rm -f "$MARKERS/DONE" "$MARKERS/FAILED"
 echo "$STAMP" > "$RESULTS/latest"
-echo "start $(date -Is) stamp=$STAMP experiments=$EXPERIMENTS"
+echo "start $(date -Is) stamp=$STAMP experiments=$EXPERIMENTS node_options=$NODE_OPTIONS"
 
 failed=0
 # Runs a step, appending its time and exit code to timings.jsonl.
@@ -34,7 +37,7 @@ step() {
   echo "step $name: $(date -Is)"
   "$@"
   local status=$?
-  printf '{"step": "%s", "start": %s, "milliseconds": %s, "exit": %s}\n' \
+  printf '{"step": "%s", "start": %s, "time": %s, "exit": %s}\n' \
     "$name" "$((began / 1000000))" "$((($(date +%s%N) - began) / 1000000))" "$status" >> "$out/timings.jsonl"
   if [ "$status" -ne 0 ]; then
     echo "step $name failed: exit $status"
