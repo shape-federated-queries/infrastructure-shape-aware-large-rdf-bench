@@ -87,10 +87,10 @@ shapes_verify_only: ""
 shapes_families: ""
 
 # --- Benchmark (make shape-index, fedup-summary, client, bench) ---------------
-# The experiments: every shape family x profile of results/shapes-official. Restrict a run with
-# EXPERIMENTS=<family>/<profile>[,...], which the Makefile passes as `experiments`; an unknown
-# experiment fails the preflight check (bench-check.yml).
-bench_families: [authority, class_authority]
+# The experiments: the shape families x profiles of results/shapes-official that the run covers. Restrict or extend a
+# run with EXPERIMENTS=<family>/<profile>[,...], which the Makefile passes as `experiments`; an unknown experiment
+# fails the preflight check (bench-check.yml).
+bench_families: [authority]
 bench_profiles: [baseline, iri_regex, or_classes, iri_regex_or_classes]
 bench_all_experiments: "{{ bench_families | product(bench_profiles) | map('join', '/') | list }}"
 bench_experiments: "{{ experiments.split(',') if (experiments | default('')) else bench_all_experiments }}"

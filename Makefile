@@ -15,7 +15,7 @@ ONLY ?=
 ONLY_ARG := $(if $(ONLY),-e bench_only=$(ONLY))
 # The dry run (make dry-run): a few experiments, quick queries and one measured run, overridable with EXPERIMENTS=,
 # ONLY= and REPETITIONS=
-DRY_EXPERIMENTS := authority/baseline,class_authority/baseline
+DRY_EXPERIMENTS := authority/baseline,authority/iri_regex
 DRY_ONLY := S1,C4
 DRY_REPETITIONS := 1
 PLAYBOOKS := deploy.yml serve.yml shapes.yml shapes-progress.yml shapes-results.yml \
