@@ -1,0 +1,4 @@
+{"experiment": "authority/baseline", "start": 1796537935536, "time": 751439, "exit": 0, "errors": 0}
+{"experiment": "authority/iri_regex", "start": 1796538686993, "time": 750937, "exit": 0, "errors": 0}
+{"experiment": "authority/or_classes", "start": 1796539437950, "time": 777883, "exit": 0, "errors": 0}
+{"experiment": "authority/iri_regex_or_classes", "start": 1796540215856, "time": 765449, "exit": 0, "errors": 0}
