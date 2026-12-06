@@ -43,12 +43,14 @@ ping LIMIT=bench-client` checks it is reachable. `make bench` and `make dry-run`
 every endpoint serves in experiment mode (`make serve MODE=experiment`) and answers from the client
 (`make endpoints-check`), then restart every endpoint before the run starts.
 
-A query that exceeds its timeout is killed, and QLever may go on evaluating the requests of the killed
-process, slowing down the next queries. After every timed-out query, the run therefore restarts every
-endpoint and waits until each answers (`files/restart_endpoints.sh`, fedbench `--after-timeout`), and
-stops if it cannot. The client restarts them with its own key (`~/.ssh/bench_restart`, made by `make
-client`), which every endpoint node authorizes for one forced command only, the restart of its QLever
-container.
+A query may leave the endpoints evaluating its requests, or overloaded: QLever goes on evaluating the
+requests of a killed process, and a query such as C4 sends GeoNames tens of thousands of requests. The
+next query would then be slowed down or fail, whatever its engine. Before every (engine, query), the run
+therefore restarts every endpoint and waits until each answers an ASK query (`files/restart_endpoints.sh`,
+fedbench `--before-each`, about 13 s), so that every (engine, query) starts on the same idle endpoints; a
+query whose restart fails is recorded as failed and not run. The client restarts them with its own key
+(`~/.ssh/bench_restart`, made by `make client`), which every endpoint node authorizes for one forced
+command only, the restart of its QLever container.
 
 The endpoints are queried by their IPv4 address: the wall names also resolve to IPv6 addresses the
 client cannot reach, and Node.js tries IPv6 first, waiting 250 ms before each fallback to IPv4.

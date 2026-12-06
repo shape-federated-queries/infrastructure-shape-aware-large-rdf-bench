@@ -45,10 +45,11 @@ step() {
   return "$status"
 }
 fedbench() { node "$DIR/runner/lib/cli.ts" "$@"; }
-# After a timed-out query, the endpoints are restarted: its killed process may leave them evaluating its requests.
+# Before every (engine, query), the endpoints are restarted and checked to answer: the previous query may have left
+# them evaluating its requests, or overloaded.
 common=(--comunica "$DIR/comunica" --endpoints "$inputs/endpoints.json" --queries "$inputs/queries"
   --repetitions "$REPETITIONS" --timeout "$TIMEOUT"
-  --after-timeout "$DIR/restart_endpoints.sh $inputs/endpoints.json $RESTART_KEY")
+  --before-each "$DIR/restart_endpoints.sh $inputs/endpoints.json $RESTART_KEY")
 if [ "$TRACE" = true ]; then common+=(--trace); fi
 # A dry run restricts the queries; the report then lists the others as not run.
 if [ -n "$ONLY" ]; then common+=(--only "$ONLY"); fi

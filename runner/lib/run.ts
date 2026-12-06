@@ -176,19 +176,19 @@ export function runQuery(engine: Engine, query: string, settings: RunSettings): 
   });
 }
 
-/** What the command run after a timed-out query did: its exit code (null when killed by a signal) and its time. */
-export interface AfterTimeout {
+/** What the command run before a query did: its exit code (null when killed by a signal) and its time. */
+export interface BeforeEach {
   readonly command: string;
   readonly exit: number | null;
   readonly time: number;
 }
 
 /**
- * Runs `command` in a shell after a query timed out, and waits for it: a killed query process may leave the endpoints
- * evaluating its requests, so the command makes them ready again before the next query. Its output goes to the output
- * of fedbench. It never rejects.
+ * Runs `command` in a shell before a query with an engine, and waits for it: the previous query may have left the
+ * endpoints evaluating its requests, or overloaded, so the command makes them ready again (restarts them and checks
+ * that they answer). Its output goes to the output of fedbench. It never rejects.
  */
-export function afterTimeout(command: string): Promise<AfterTimeout> {
+export function beforeEach(command: string): Promise<BeforeEach> {
   const start = performance.now();
   return new Promise((resolve) => {
     spawn(command, { shell: true, stdio: [ 'ignore', 'inherit', 'inherit' ]})

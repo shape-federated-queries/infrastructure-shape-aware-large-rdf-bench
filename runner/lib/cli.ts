@@ -4,9 +4,9 @@
  *
  *   fedbench run --comunica <folder> --endpoints <endpoints.json> --queries <folder> --out <folder>
  *       [--engines stock,fedup,...] [--fedup-summary <nq>] [--shape-index <ttl>] [--shape-index-noask <ttl>]
- *       [--only S1,C2,...] [--repetitions 5] [--timeout 1200] [--trace] [--after-timeout <command>]
- *     runs every query with every engine; writes <out>/<engine>/<query>.json and <out>/run.json; after a query that
- *     timed out, runs <command> and stops when it fails
+ *       [--only S1,C2,...] [--repetitions 5] [--timeout 1200] [--trace] [--before-each <command>]
+ *     runs every query with every engine; writes <out>/<engine>/<query>.json and <out>/run.json; before each query with
+ *     an engine, runs <command>, and records the query as failed without running it when the command fails
  *   fedbench report --results <folder> --queries <folder> --expected <folder> --out <report.json>
  *     checks the answers and writes the report
  */
@@ -16,12 +16,12 @@ import { parseArgs } from 'node:util';
 import { isError } from 'result-interface';
 import { buildReport, compareQueries } from './report.ts';
 import type { EngineName, RunSettings } from './run.ts';
-import { afterTimeout, ENGINE_NAMES, engines, gitCommit, runQuery, summaryDigests } from './run.ts';
+import { beforeEach, ENGINE_NAMES, engines, gitCommit, runQuery, summaryDigests } from './run.ts';
 
 const USAGE = `usage:
   fedbench run --comunica <folder> --endpoints <endpoints.json> --queries <folder> --out <folder>
       [--engines ${ENGINE_NAMES.join(',')}] [--fedup-summary <nq>] [--shape-index <ttl>] [--shape-index-noask <ttl>]
-      [--only <query>,...] [--repetitions 5] [--timeout 1200] [--trace] [--after-timeout <command>]
+      [--only <query>,...] [--repetitions 5] [--timeout 1200] [--trace] [--before-each <command>]
   fedbench report --results <folder> --queries <folder> --expected <folder> --out <report.json>
 `;
 
@@ -30,7 +30,7 @@ function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-/** Runs the command; the exit code is 0 on success, 1 when the command after a timeout failed, 2 on a usage error. */
+/** Runs the command; the exit code is 0 on success, 2 on a usage error. */
 export async function main(argv: readonly string[], log: (line: string) => void = line => process.stdout.write(`${line}\n`)):
 Promise<number> {
   const [ command, ...rest ] = argv;
@@ -49,7 +49,7 @@ Promise<number> {
       'repetitions': { type: 'string', default: '5' },
       'timeout': { type: 'string', default: '1200' },
       'trace': { type: 'boolean', default: false },
-      'after-timeout': { type: 'string' },
+      'before-each': { type: 'string' },
       'results': { type: 'string' },
       'expected': { type: 'string' },
     },
@@ -95,7 +95,7 @@ Promise<number> {
       repetitions: settings.repetitions,
       timeoutSeconds: settings.timeoutSeconds,
       trace: settings.trace,
-      afterTimeout: values['after-timeout'] ?? null,
+      beforeEach: values['before-each'] ?? null,
       engines: selected.value.map(engine => ({
         name: engine.name,
         config: engine.config,
@@ -105,22 +105,20 @@ Promise<number> {
     });
     for (const engine of selected.value) {
       for (const query of queries) {
+        const path = join(values.out, engine.name, `${query}.json`);
+        const before = values['before-each'] === undefined ? undefined : await beforeEach(values['before-each']);
+        if (before !== undefined && before.exit !== 0) {
+          const error = `before each failed: exit ${before.exit}`;
+          writeJson(path, { error, beforeEach: before });
+          log(`${engine.name} ${query}: ${error}`);
+          continue;
+        }
         const output = await runQuery(engine, resolve(values.queries, `${query}.sparql`), settings);
         const status = output.error === undefined ?
           `${(output.answers as unknown[]).length} answers` :
           (output.error as string).slice(0, 200);
         log(`${engine.name} ${query}: ${status}`);
-        if (output.timedOutExecution === undefined || values['after-timeout'] === undefined) {
-          writeJson(join(values.out, engine.name, `${query}.json`), output);
-          continue;
-        }
-        const after = await afterTimeout(values['after-timeout']);
-        writeJson(join(values.out, engine.name, `${query}.json`), { ...output, afterTimeout: after });
-        log(`after timeout: exit ${after.exit} in ${(after.time / 1000).toFixed(1)} s`);
-        if (after.exit !== 0) {
-          log('the command after the timeout failed: the run stops');
-          return 1;
-        }
+        writeJson(path, before === undefined ? output : { ...output, beforeEach: before });
       }
     }
     return 0;

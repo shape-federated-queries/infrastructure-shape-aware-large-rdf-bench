@@ -56,5 +56,5 @@ with the pinned commits and versions, in [`group_vars/all.yml`](group_vars/all.y
 
 - [Endpoints](docs/endpoints.md): cache modes, deployment, layout on the nodes.
 - [Shapes](docs/shapes.md): generation and verification of the shapes.
-- [Benchmark](docs/benchmark.md): the steps in detail, the client, the restarts after a timeout, the timings.
+- [Benchmark](docs/benchmark.md): the steps in detail, the client, the restart before each query, the timings.
 - [fedbench](runner/README.md): the runner and the report.

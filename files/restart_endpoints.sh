@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Restart every endpoint of the benchmark, then wait until each answers ASK again. fedbench runs it after a timed-out
-# query (--after-timeout), whose killed process may leave the endpoints evaluating its requests; bench.yml runs it
-# before the run starts. Each endpoint node authorizes the key for the restart of its QLever container only
+# Restart every endpoint of the benchmark, then wait until each answers ASK again. fedbench runs it before every
+# (engine, query) (--before-each), since the previous query may have left the endpoints evaluating its requests, or
+# overloaded; bench.yml runs it before the run starts. Each endpoint node authorizes the key for the restart of its QLever container only
 # (client.yml), so the connection runs that restart whatever it asks.
 #   restart_endpoints.sh <endpoints.json> <key>
 set -uo pipefail
