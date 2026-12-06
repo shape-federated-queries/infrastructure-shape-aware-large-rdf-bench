@@ -127,7 +127,7 @@ fedup_marker_dir: "{{ ansible_env.HOME }}/fedup-status"
 # its shex-to-summary submodule (both repositories are public). client.yml checks that the
 # submodule is at shex_to_summary_commit.
 comunica_repo: https://github.com/constraintAutomaton/comunica.git
-comunica_commit: 3f23c62a7d82ba503b89c1be7769ef0a7b4a2db5
+comunica_commit: 95f4d64196bff96012c39c2b169d6c66a67ce6ce
 shex_to_summary_commit: 2f9251576d468cfa6bf118540456369f54da282d
 node_version: 24.17.0
 bun_version: 1.3.14
@@ -144,8 +144,8 @@ bench_repetitions: 10
 bench_timeout_seconds: 1200
 bench_trace: true
 # The engines that do not depend on the shapes run once (experiment `reference`); SASS per experiment.
-bench_reference_engines: [stock, fedup]
-bench_shape_engines: [sass-s1, sass-s12, sass, sass-noask]
+bench_reference_engines: [stock, fedup, fedup-fedx]
+bench_shape_engines: [sass-s1, sass-s12, sass, sass-noask, sass-fedx]
 # ASK reach (make ask-reach, on the client, detached): computed once per experiment against the endpoints, fetched and
 # committed next to its shape index, like the shapes. Timeout of each query in milliseconds (a query that fails keeps
 # its regions), and the number of queries sent at once.

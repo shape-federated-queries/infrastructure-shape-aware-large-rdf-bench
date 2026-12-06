@@ -14,10 +14,20 @@ const ACTOR = 'packages/actor-optimize-query-operation-result-aware-source-selec
 export const QUERY_PROCESS = join(dirname(fileURLToPath(import.meta.url)), 'run-query.cjs');
 
 /**
- * The compared engines: stock Comunica, FedUP, SASS with its stages, and SASS without the ASK reach of its shape index.
- * FedUP and every SASS engine send the query-time ASK queries of FedUP.
+ * The compared engines: stock Comunica, FedUP, SASS with its stages, and SASS without the ASK reach of its shape index,
+ * all with the plan of FedUP; FedUP and SASS with the plan of FedX (`-fedx`). Every engine but stock sends the
+ * query-time ASK queries of FedUP.
  */
-export const ENGINE_NAMES = [ 'stock', 'fedup', 'sass-s1', 'sass-s12', 'sass', 'sass-noask' ] as const;
+export const ENGINE_NAMES = [
+  'stock',
+  'fedup',
+  'fedup-fedx',
+  'sass-s1',
+  'sass-s12',
+  'sass',
+  'sass-noask',
+  'sass-fedx',
+] as const;
 export type EngineName = typeof ENGINE_NAMES[number];
 
 export interface Engine {
@@ -48,10 +58,12 @@ export function engines(comunica: string, summaries: Summaries, names: readonly 
   const all: { name: EngineName; config: string; summary?: keyof Summaries }[] = [
     { name: 'stock', config: join(comunica, 'engines/config-query-sparql/config/config-default.json') },
     { name: 'fedup', config: join(actor, 'config-fedup.json'), summary: 'fedup' },
+    { name: 'fedup-fedx', config: join(actor, 'config-fedup-fedx.json'), summary: 'fedup' },
     { name: 'sass-s1', config: join(actor, 'config-sass-s1.json'), summary: 'shapeIndex' },
     { name: 'sass-s12', config: join(actor, 'config-sass-s12.json'), summary: 'shapeIndex' },
     { name: 'sass', config: join(actor, 'config-sass.json'), summary: 'shapeIndex' },
     { name: 'sass-noask', config: join(actor, 'config-sass.json'), summary: 'shapeIndexNoAsk' },
+    { name: 'sass-fedx', config: join(actor, 'config-sass-fedx.json'), summary: 'shapeIndex' },
   ];
   const selected: Engine[] = [];
   for (const engine of all.filter(candidate => names.includes(candidate.name))) {

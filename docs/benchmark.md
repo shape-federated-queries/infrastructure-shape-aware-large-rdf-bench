@@ -9,7 +9,8 @@ starting a run and fetching it.
 The experiments are every shape family × profile of `results/shapes-official` (`bench_families`,
 `bench_profiles` in `group_vars/all.yml`): 1 × 4 = 4. `EXPERIMENTS=<family>/<profile>[,...]`
 restricts `bench-check` and `bench`. The engines that do not depend on the shapes (stock, FedUP) run
-once (`stock`, `fedup`); the SASS engines (`sass-s1`, `sass-s12`, `sass`, `sass-noask`) run per experiment. The engines are described in the [README of fedbench](../runner/README.md).
+once (`stock`, `fedup`, `fedup-fedx`); the SASS engines (`sass-s1`, `sass-s12`, `sass`, `sass-noask`,
+`sass-fedx`) run per experiment. The engines are described in the [README of fedbench](../runner/README.md).
 
 | Step | Where | Command |
 |------|-------|---------|

@@ -18,7 +18,7 @@ node lib/cli.ts                 # the usage
 
 ```sh
 node lib/cli.ts run --comunica <comunica> --endpoints endpoints.json --queries <folder> --out <experiment> \
-  [--engines stock,fedup,sass-s1,sass-s12,sass,sass-noask] \
+  [--engines stock,fedup,fedup-fedx,sass-s1,sass-s12,sass,sass-noask,sass-fedx] \
   [--fedup-summary fedup-h0.nq] [--shape-index lcg/] [--shape-index-noask lcg-noask/] \
   [--only S1,C2] [--repetitions 5] [--timeout 1200] [--trace] [--before-each <command>]
 ```
@@ -57,8 +57,10 @@ run and is recorded as failed (`before each failed: exit <code>`), and the run g
 |--------|---------------------|---------|
 | `stock` | Comunica's default | none |
 | `fedup` | `config-fedup.json` | `--fedup-summary` |
+| `fedup-fedx` | `config-fedup-fedx.json`, FedUP with the plan of FedX | `--fedup-summary` |
 | `sass-s1`, `sass-s12`, `sass` | `config-sass-s1.json`, `config-sass-s12.json`, `config-sass.json` | `--shape-index`, the shape index with its ASK reach |
 | `sass-noask` | `config-sass.json` | `--shape-index-noask`, the shape index without ASK reach |
+| `sass-fedx` | `config-sass-fedx.json`, SASS with the plan of FedX | `--shape-index` |
 
 A shape index is given either as its `.ttl` file, whose LCGs the actor then builds when it loads it, or as the
 folder of LCGs that `shex-to-summary lcg` writes from it, which it only reads. The benchmark gives the folders, built
@@ -68,6 +70,13 @@ Two different ASKs are involved. The ASK reach (`sass` against `sass-noask`) is 
 once against the endpoints before any query. The query-time ASK is FedUP's, which every engine but stock sends: before
 the selection, every pattern with one IRI and one variable as subject and object is sent as an ASK query to every
 endpoint, which checks the constants of the query against the data.
+
+The plan is a dimension of the comparison too. FedUP's plan (`plan: assignments` in the actor) is the union over the
+source assignments of their plans, which evaluates only the combinations of sources that the selection allows. FedX's
+plan (`plan: sources`, the `-fedx` engines) sends every pattern to the union of its sources and lets Comunica plan
+the query as a whole, as stock does: it evaluates every combination of these sources, but adapts the join order and
+stops at a LIMIT. `fedup`, `fedup-fedx`, `sass` and `sass-fedx` form a 2 x 2: the summary of FedUP against the shape
+index, each with both plans.
 
 `--trace` records what each stage of the source selection pruned (the `pruning` of the statistics, described in the
 README of the actor).
