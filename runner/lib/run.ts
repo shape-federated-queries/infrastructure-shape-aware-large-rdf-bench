@@ -13,8 +13,20 @@ import { error, result } from 'result-interface';
 const ACTOR = 'packages/actor-optimize-query-operation-result-aware-source-selection';
 export const QUERY_PROCESS = join(dirname(fileURLToPath(import.meta.url)), 'run-query.cjs');
 
-/** The compared engines: stock Comunica, FedUP, SASS with its stages, and SASS without the ASK reach. */
-export const ENGINE_NAMES = [ 'stock', 'fedup', 'sass-s1', 'sass-s12', 'sass', 'sass-noask' ] as const;
+/**
+ * The compared engines: stock Comunica, FedUP with and without its query-time ASK queries ("qask"), SASS with its
+ * stages, SASS without the ASK reach of its shape index, and SASS with the query-time ASK queries of FedUP.
+ */
+export const ENGINE_NAMES = [
+  'stock',
+  'fedup',
+  'fedup-noqask',
+  'sass-s1',
+  'sass-s12',
+  'sass',
+  'sass-noask',
+  'sass-qask',
+] as const;
 export type EngineName = typeof ENGINE_NAMES[number];
 
 export interface Engine {
@@ -45,10 +57,12 @@ export function engines(comunica: string, summaries: Summaries, names: readonly 
   const all: { name: EngineName; config: string; summary?: keyof Summaries }[] = [
     { name: 'stock', config: join(comunica, 'engines/config-query-sparql/config/config-default.json') },
     { name: 'fedup', config: join(actor, 'config-fedup.json'), summary: 'fedup' },
+    { name: 'fedup-noqask', config: join(actor, 'config-fedup-noqask.json'), summary: 'fedup' },
     { name: 'sass-s1', config: join(actor, 'config-sass-s1.json'), summary: 'shapeIndex' },
     { name: 'sass-s12', config: join(actor, 'config-sass-s12.json'), summary: 'shapeIndex' },
     { name: 'sass', config: join(actor, 'config-sass.json'), summary: 'shapeIndex' },
     { name: 'sass-noask', config: join(actor, 'config-sass.json'), summary: 'shapeIndexNoAsk' },
+    { name: 'sass-qask', config: join(actor, 'config-sass-qask.json'), summary: 'shapeIndex' },
   ];
   const selected: Engine[] = [];
   for (const engine of all.filter(candidate => names.includes(candidate.name))) {

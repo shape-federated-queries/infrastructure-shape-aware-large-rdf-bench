@@ -18,7 +18,7 @@ node lib/cli.ts                 # the usage
 
 ```sh
 node lib/cli.ts run --comunica <comunica> --endpoints endpoints.json --queries <folder> --out <experiment> \
-  [--engines stock,fedup,sass-s1,sass-s12,sass,sass-noask] \
+  [--engines stock,fedup,fedup-noqask,sass-s1,sass-s12,sass,sass-noask,sass-qask] \
   [--fedup-summary fedup-h0.nq] [--shape-index shape-index-reach.ttl] [--shape-index-noask shape-index.ttl] \
   [--only S1,C2] [--repetitions 5] [--timeout 1200] [--trace] [--before-each <command>]
 ```
@@ -57,8 +57,16 @@ run and is recorded as failed (`before each failed: exit <code>`), and the run g
 |--------|---------------------|---------|
 | `stock` | Comunica's default | none |
 | `fedup` | `config-fedup.json` | `--fedup-summary` |
+| `fedup-noqask` | `config-fedup-noqask.json`, FedUP without its query-time ASK queries | `--fedup-summary` |
 | `sass-s1`, `sass-s12`, `sass` | `config-sass-s1.json`, `config-sass-s12.json`, `config-sass.json` | `--shape-index`, the shape index with its ASK reach |
 | `sass-noask` | `config-sass.json` | `--shape-index-noask`, the shape index without ASK reach |
+| `sass-qask` | `config-sass-qask.json`, SASS with the query-time ASK queries of FedUP | `--shape-index` |
+
+Two different ASKs are compared. The ASK reach ("ask", `sass` against `sass-noask`) is part of the shape index,
+computed once against the endpoints before any query. The query-time ASK ("qask") is FedUP's: before the selection,
+every pattern with one IRI and one variable as subject and object is sent as an ASK query to every endpoint, which
+checks the constants of the query against the data. `fedup`, `fedup-noqask`, `sass-qask` and `sass` form a 2 × 2:
+the summary of FedUP against the shape index, each with and without the query-time ASK.
 
 `--trace` records what each stage of the source selection pruned (the `pruning` of the statistics, described in the
 README of the actor).

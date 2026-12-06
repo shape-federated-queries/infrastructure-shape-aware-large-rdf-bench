@@ -36,14 +36,16 @@ const measured = (statistics: unknown): unknown => ({
 describe('engines', () => {
   it('gives every engine its config and summary', () => {
     const selected = engines(COMUNICA, { fedup: 'f.nq', shapeIndex: 'reach.ttl', shapeIndexNoAsk: 'noask.ttl' },
-      [ 'stock', 'fedup', 'sass-s1', 'sass-s12', 'sass', 'sass-noask' ]);
+      [ 'stock', 'fedup', 'fedup-noqask', 'sass-s1', 'sass-s12', 'sass', 'sass-noask', 'sass-qask' ]);
     expect(selected).toEqual({ value: [
       { name: 'stock', config: join(COMUNICA, 'engines/config-query-sparql/config/config-default.json') },
       { name: 'fedup', config: join(ACTOR, 'config-fedup.json'), summary: 'f.nq' },
+      { name: 'fedup-noqask', config: join(ACTOR, 'config-fedup-noqask.json'), summary: 'f.nq' },
       { name: 'sass-s1', config: join(ACTOR, 'config-sass-s1.json'), summary: 'reach.ttl' },
       { name: 'sass-s12', config: join(ACTOR, 'config-sass-s12.json'), summary: 'reach.ttl' },
       { name: 'sass', config: join(ACTOR, 'config-sass.json'), summary: 'reach.ttl' },
       { name: 'sass-noask', config: join(ACTOR, 'config-sass.json'), summary: 'noask.ttl' },
+      { name: 'sass-qask', config: join(ACTOR, 'config-sass-qask.json'), summary: 'reach.ttl' },
     ]});
   });
 

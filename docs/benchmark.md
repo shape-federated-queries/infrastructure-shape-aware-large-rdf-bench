@@ -7,9 +7,10 @@ the wall, detached in `screen` with `DONE` / `FAILED` markers, so the laptop can
 starting a run and fetching it.
 
 The experiments are every shape family × profile of `results/shapes-official` (`bench_families`,
-`bench_profiles` in `group_vars/all.yml`): 2 × 4 = 8. `EXPERIMENTS=<family>/<profile>[,...]`
+`bench_profiles` in `group_vars/all.yml`): 1 × 4 = 4. `EXPERIMENTS=<family>/<profile>[,...]`
 restricts `bench-check` and `bench`. The engines that do not depend on the shapes (stock, FedUP) run
-once; the SASS engines (`sass-s1`, `sass-s12`, `sass`, `sass-noask`) run per experiment.
+once (`stock`, `fedup`, `fedup-noqask`); the SASS engines (`sass-s1`, `sass-s12`, `sass`, `sass-noask`,
+`sass-qask`) run per experiment. The engines are described in the [README of fedbench](../runner/README.md).
 
 | Step | Where | Command |
 |------|-------|---------|
