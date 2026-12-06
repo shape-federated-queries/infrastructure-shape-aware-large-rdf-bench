@@ -19,7 +19,7 @@ node lib/cli.ts                 # the usage
 ```sh
 node lib/cli.ts run --comunica <comunica> --endpoints endpoints.json --queries <folder> --out <experiment> \
   [--engines stock,fedup,fedup-noqask,sass-s1,sass-s12,sass,sass-noask,sass-qask] \
-  [--fedup-summary fedup-h0.nq] [--shape-index shape-index-reach.ttl] [--shape-index-noask shape-index.ttl] \
+  [--fedup-summary fedup-h0.nq] [--shape-index lcg/] [--shape-index-noask lcg-noask/] \
   [--only S1,C2] [--repetitions 5] [--timeout 1200] [--trace] [--before-each <command>]
 ```
 
@@ -61,6 +61,10 @@ run and is recorded as failed (`before each failed: exit <code>`), and the run g
 | `sass-s1`, `sass-s12`, `sass` | `config-sass-s1.json`, `config-sass-s12.json`, `config-sass.json` | `--shape-index`, the shape index with its ASK reach |
 | `sass-noask` | `config-sass.json` | `--shape-index-noask`, the shape index without ASK reach |
 | `sass-qask` | `config-sass-qask.json`, SASS with the query-time ASK queries of FedUP | `--shape-index` |
+
+A shape index is given either as its `.ttl` file, whose LCGs the actor then builds when it loads it, or as the
+folder of LCGs that `shex-to-summary lcg` writes from it, which it only reads. The benchmark gives the folders, built
+before the queries as the FedUP summary is.
 
 Two different ASKs are compared. The ASK reach ("ask", `sass` against `sass-noask`) is part of the shape index,
 computed once against the endpoints before any query. The query-time ASK ("qask") is FedUP's: before the selection,

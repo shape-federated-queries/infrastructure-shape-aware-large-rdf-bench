@@ -2,9 +2,9 @@
 # Run the benchmark on the client, detached from Ansible (started in screen by bench.yml):
 #   1. the engines that do not depend on the shapes (stock, FedUP), once: <out>/reference/
 #   2. per experiment <family>/<profile>:
-#      - the ASK reach of the regions of its committed shape index (inputs/shape-index-official/<e>/,
-#        built once by make shape-index) against the endpoints: <out>/<e>/shape-index/shape-index-reach.ttl
-#      - the SASS engines, given the shape index with and without the reach: <out>/<e>/
+#      - the LCGs of its committed shape index (inputs/shape-index-official/<e>/, made by make shape-index and make
+#        ask-reach), with and without the ASK reach, built before the queries as the FedUP summary is: <work>/<e>/lcg*
+#      - the SASS engines, given these LCGs: <out>/<e>/
 #   3. the report against the official results: <out>/report.json
 # Every step is timed in <out>/timings.jsonl (start and time in milliseconds). A failed step is recorded and the
 # run goes on; the run leaves DONE, or FAILED holding the number of failed steps, in the marker directory.
@@ -45,6 +45,8 @@ step() {
   return "$status"
 }
 fedbench() { node "$DIR/runner/lib/cli.ts" "$@"; }
+# The LCGs of a shape index, written into a folder by shex-to-summary, at the commit the actor uses.
+lcgs() { (cd "$DIR/comunica/external/shex-to-summary" && bun lib/cli.ts lcg --shape-index "$1" --out "$2"); }
 # Before every (engine, query), the endpoints are restarted and checked to answer: the previous query may have left
 # them evaluating its requests, or overloaded.
 common=(--comunica "$DIR/comunica" --endpoints "$inputs/endpoints.json" --queries "$inputs/queries"
@@ -73,8 +75,13 @@ for experiment in $EXPERIMENTS; do
     continue
   fi
   sed -i -f "$inputs/bind.sed" "$bound/shape-index.ttl" "$bound/shape-index-reach.ttl"
+  # The LCGs are built before the queries, as the FedUP summary is, and the build is timed as a step of its own: the
+  # preparation cost of SASS, besides the shape index and its ASK reach.
+  rm -rf "$work/$experiment/lcg" "$work/$experiment/lcg-noask"
+  step "$experiment lcg" lcgs "$bound/shape-index-reach.ttl" "$work/$experiment/lcg" || continue
+  step "$experiment lcg-noask" lcgs "$bound/shape-index.ttl" "$work/$experiment/lcg-noask" || continue
   step "$experiment sass" fedbench run "${common[@]}" --engines "$SHAPE_ENGINES" \
-    --shape-index "$bound/shape-index-reach.ttl" --shape-index-noask "$bound/shape-index.ttl" --out "$out/$experiment"
+    --shape-index "$work/$experiment/lcg" --shape-index-noask "$work/$experiment/lcg-noask" --out "$out/$experiment"
 done
 
 # 3. The report.

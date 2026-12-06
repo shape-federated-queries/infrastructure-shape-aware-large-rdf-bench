@@ -3,7 +3,7 @@
  * Command line of fedbench.
  *
  *   fedbench run --comunica <folder> --endpoints <endpoints.json> --queries <folder> --out <folder>
- *       [--engines stock,fedup,...] [--fedup-summary <nq>] [--shape-index <ttl>] [--shape-index-noask <ttl>]
+ *       [--engines stock,fedup,...] [--fedup-summary <nq>] [--shape-index <ttl|lcg>] [--shape-index-noask <ttl|lcg>]
  *       [--only S1,C2,...] [--repetitions 5] [--timeout 1200] [--trace] [--before-each <command>]
  *     runs every query with every engine; writes <out>/<engine>/<query>.json and <out>/run.json; before each query with
  *     an engine, runs <command>, and records the query as failed without running it when the command fails
@@ -20,7 +20,7 @@ import { beforeEach, ENGINE_NAMES, engines, gitCommit, runQuery, summaryDigests 
 
 const USAGE = `usage:
   fedbench run --comunica <folder> --endpoints <endpoints.json> --queries <folder> --out <folder>
-      [--engines ${ENGINE_NAMES.join(',')}] [--fedup-summary <nq>] [--shape-index <ttl>] [--shape-index-noask <ttl>]
+      [--engines ${ENGINE_NAMES.join(',')}] [--fedup-summary <nq>] [--shape-index <ttl|lcg>] [--shape-index-noask <ttl|lcg>]
       [--only <query>,...] [--repetitions 5] [--timeout 1200] [--trace] [--before-each <command>]
   fedbench report --results <folder> --queries <folder> --expected <folder> --out <report.json>
 `;

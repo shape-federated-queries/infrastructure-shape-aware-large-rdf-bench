@@ -22,7 +22,7 @@ once (`stock`, `fedup`, `fedup-noqask`); the SASS engines (`sass-s1`, `sass-s12`
 | Restart every endpoint and check each answers from the client | the endpoint nodes | `make endpoints-restart` (`make endpoints-check` only checks) |
 | ASK reach of every experiment's shape index against the endpoints, then fetch it into `results/shape-index-official/`. Committed; rerun only when the shapes or the data change | the client, detached (once) | `make ask-reach`, `make ask-reach-progress`, `make ask-reach-results` |
 | Dry run: 2 experiments, S1 and C4, 1 measured run | the client, detached | `make dry-run` |
-| Run: the engines, with the committed shape indexes and their ASK reach, and the report | the client, detached | `make bench` |
+| Run: the LCGs of the committed shape indexes, the engines, and the report | the client, detached | `make bench` |
 | Follow it: the pairs done, the timeouts, the errors and a rough end time; fetch what it has produced so far, with a report of it | laptop | `make bench-progress`, `make bench-partial` |
 | Fetch the report, the `run.json` files, the timings and the log | laptop | `make bench-results` |
 
@@ -38,6 +38,12 @@ ask-reach-results` fetches `<family>/<profile>/shape-index-reach.ttl` next to ea
 `ask-reach/timings.jsonl` (the time, exit code and failed queries of each experiment, a cost of building the summary
 to report next to the shape generation and the FedUP summary), `ask-reach/run.json` (the shex-to-summary commit, the
 endpoints and the settings) and `ask-reach/run.log`. The run refuses to start without the reach of every experiment.
+
+The run builds the LCGs of each shape index, with and without its reach, before the queries (`shex-to-summary lcg`,
+at the commit the actor uses), as the FedUP summary is computed before them: the engines read the LCGs instead of
+building them when they load the shape index, which would add their build to the first execution of every query
+process. The build of each experiment is a step of `timings.jsonl` (`<experiment> lcg`, `<experiment> lcg-noask`),
+the last cost of preparing SASS, next to the shapes, the shape index and its ASK reach.
 
 The client is the 14th node of the slice (`n084-11`), the `client` group of `inventory.yml`. `make
 ping LIMIT=bench-client` checks it is reachable. `make bench` and `make dry-run` first check that
