@@ -27,7 +27,7 @@ The shapes, the shape indexes with their ASK reach, and the FedUP summary are co
 | Provision the client: Comunica and fedbench, at their pinned commits | `make client` | 30 min, once |
 | Restart the endpoints and check each answers from the client | `make endpoints-restart` | minutes |
 | Dry run: 2 experiments, S1 and C4, one measured run | `make dry-run` | under an hour |
-| The run: 4 experiments (the `authority` shapes), 24 queries, 8 engines, 10 measured runs | `make bench` | days |
+| The run: 4 experiments (the `authority` shapes), 24 queries, 6 engines, 10 measured runs | `make bench` | days |
 | Follow it; fetch what it has produced so far | `make bench-progress`, `make bench-partial` | |
 | Fetch the results into `results/bench/<stamp>/` | `make bench-results` | |
 
