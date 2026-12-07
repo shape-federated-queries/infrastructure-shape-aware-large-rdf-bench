@@ -18,7 +18,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "result-interface": "^2.5.0"
+    "result-interface": "^2.5.0",
+    "undici": "7.28.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -29,6 +29,14 @@ const { Buffer } = require('node:buffer');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { Agent, setGlobalDispatcher } = require('undici');
+
+// The fetch of Node gives up on a request whose response headers take more than 300 s to come, or whose body is silent
+// for more than 300 s (undici's headersTimeout and bodyTimeout): a query whose execution passes 300 s could then fail
+// with "fetch failed" well before the timeout of the runner. Both limits are removed, so that the timeout of the
+// runner is the only one; every other setting of the dispatcher keeps its default. undici is pinned to the version
+// that the fetch of Node 24.17 bundles (process.versions.undici), so that only these two limits differ.
+setGlobalDispatcher(new Agent({ headersTimeout: 0, bodyTimeout: 0 }));
 
 const [ comunica, configPath, summary, queryFile, endpointsFile, repetitions, trace ] = process.argv.slice(2);
 const { QueryEngineFactory } = require(path.join(comunica, 'engines/query-sparql'));
@@ -162,6 +170,25 @@ async function run(engine, query, endpoints, traced) {
   emit({ done: { peakMemory: peakMemory() } });
   process.exit(0);
 })().catch((error) => {
-  emit({ error: String(error?.stack ?? error), peakMemory: peakMemory() });
+  emit({ error: describe(error), peakMemory: peakMemory() });
   process.exit(1);
 });
+
+/**
+ * An error, then the chain of its causes, one per line ("caused by: <code> <message>"), then its stack: the message
+ * of a failed fetch ("fetch failed") says nothing of why; its cause does (UND_ERR_HEADERS_TIMEOUT, ECONNRESET, ...).
+ * The causes come before the stack, which the report cuts after 2000 characters. At most 10 causes are followed, so
+ * that a cyclic chain ends.
+ */
+function describe(error) {
+  const lines = [ String(error) ];
+  let cause = error?.cause;
+  for (let depth = 0; depth < 10 && cause !== undefined && cause !== null; depth++) {
+    lines.push(`caused by: ${cause.code === undefined ? '' : `${cause.code} `}${cause.message ?? String(cause)}`);
+    cause = cause.cause;
+  }
+  if (error?.stack !== undefined) {
+    lines.push(error.stack);
+  }
+  return lines.join('\n');
+}
