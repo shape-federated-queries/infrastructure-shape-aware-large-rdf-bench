@@ -103,14 +103,16 @@ The answers of a query are checked against the first available of these:
 
 | Reference | When | Comparison |
 |-----------|------|------------|
-| `official` | `<expected>/<query>.srj` | as `result_analysis_large_rdf_bench`: multisets of rows over the variables bound in some row, whitespace flattened in literals, numeric literals by value at 6 significant digits whatever their numeric datatype |
-| `ground-truth` | `<expected>/<query>.json` (mini benchmark) | sets of answers, integer-derived literals by value; with a LIMIT, a subset of the complete answers of the expected size; the selection is also checked against the sources contributing to the answers |
+| `official` | `<expected>/<query>_complete.srj`, or else `<expected>/<query>.srj` | as `result_analysis_large_rdf_bench`: multisets of rows over the variables bound in some row, whitespace flattened in literals, numeric literals by value at 6 significant digits whatever their numeric datatype |
+| `ground-truth` | `<expected>/<query>.json` (mini benchmark) | sets of answers, numeric literals by value whatever their numeric datatype; with a LIMIT, a subset of the complete answers of the expected size; the selection is also checked against the sources contributing to the answers |
 | `stock` | no expected answers, no LIMIT | the same multiset as the stock answers |
 | `stock-count` | no expected answers, a LIMIT | the same number of answers as stock, since a LIMIT may keep other answers |
 
 At the scale of LargeRDFBench there is no ground truth of the contributing sources, so a missing source shows as
 missing answers against the official result. The official results of C1, C4, C5 and C9 do not exist, and these
-queries have a LIMIT, so they are only checked by count.
+queries have a LIMIT, so they are only checked by count. The official results of S7 and C8 are incomplete, and
+their `_complete.srj` files replace them: S7's counts once an answer that a federation finds twice, because a triple
+it uses is held by two sources (NYT holds copies of GeoNames triples), and C8's lacks 6 of its 3,073 answers.
 
 `report.json` (schema in [`schema/report.schema.json`](schema/report.schema.json), validated by the tests) holds:
 - `meta`: the time, the folders, and the `run.json` of every experiment;

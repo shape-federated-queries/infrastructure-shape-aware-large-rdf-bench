@@ -11,16 +11,25 @@ import {
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 
 describe('terms', () => {
-  it('canonicalizes integer-derived literals by value, and nothing else', () => {
-    expect(canonicalTerm(`"028"^^<${XSD}int>`)).toBe(`"28"^^<${XSD}integer>`);
-    expect(canonicalTerm(`"-0"^^<${XSD}unsignedByte>`)).toBe(`"0"^^<${XSD}integer>`);
-    expect(canonicalTerm(`"2.5"^^<${XSD}decimal>`)).toBe(`"2.5"^^<${XSD}decimal>`);
+  it('canonicalizes numeric literals by value whatever their numeric datatype, and nothing else', () => {
+    expect(canonicalTerm(`"028"^^<${XSD}int>`)).toBe('NUM|28');
+    expect(canonicalTerm(`"-0"^^<${XSD}unsignedByte>`)).toBe('NUM|0');
+    expect(canonicalTerm(`"12345678901234567890"^^<${XSD}integer>`)).toBe('NUM|12345678901234567890');
+    expect(canonicalTerm(`"10000"^^<${XSD}double>`)).toBe('NUM|10000');
+    expect(canonicalTerm(`"10000.0"^^<${XSD}decimal>`)).toBe('NUM|10000');
+    expect(canonicalTerm(`"2.5"^^<${XSD}decimal>`)).toBe('NUM|2.5');
+    expect(canonicalTerm(`"-2.5354e-05"^^<${XSD}float>`)).toBe('NUM|-0.000025354');
+    expect(canonicalTerm(`"1e400"^^<${XSD}double>`)).toBe(`"1e400"^^<${XSD}double>`);
+    expect(canonicalTerm(`"NaN"^^<${XSD}double>`)).toBe(`"NaN"^^<${XSD}double>`);
+    expect(canonicalTerm(`"2008-04-11T00:00:00"^^<${XSD}dateTime>`)).toBe(`"2008-04-11T00:00:00"^^<${XSD}dateTime>`);
     expect(canonicalTerm('"28"')).toBe('"28"');
+    expect(canonicalTerm('"28"@en')).toBe('"28"@en');
+    expect(canonicalTerm('<http://a/28>')).toBe('<http://a/28>');
     expect(canonicalTerm(`"28"^^<${XSD.replace('.', 'x')}int>`)).toBe(`"28"^^<${XSD.replace('.', 'x')}int>`);
   });
 
   it('keys an answer by its sorted variables', () => {
-    expect(answerKey({ y: `"1"^^<${XSD}int>`, x: '<http://a>' })).toBe(`x=<http://a>\ty="1"^^<${XSD}integer>`);
+    expect(answerKey({ y: `"1"^^<${XSD}int>`, x: '<http://a>' })).toBe('x=<http://a>\ty=NUM|1');
   });
 
   it('unescapes the N-Triples escapes', () => {
@@ -109,5 +118,19 @@ describe('loadExpected', () => {
     expect(expectedCount(groundTruth)).toBe(1);
     expect(compare([], groundTruth)).toEqual({ correct: false, missing: 1, extra: 0 });
     expect(loadExpected(folder, 'C1')).toBeUndefined();
+  });
+
+  it('prefers the complete result of a query to its official one', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'expected-'));
+    const row = { location: { type: 'uri', value: 'http://g/5369907' } };
+    writeFileSync(join(folder, 'S7.srj'), JSON.stringify({ head: { vars: [ 'location' ] }, results: { bindings: [ row ] } }));
+    writeFileSync(join(folder, 'S7_complete.srj'),
+      JSON.stringify({ head: { vars: [ 'location' ] }, results: { bindings: [ row, row ] } }));
+    const expected = loadExpected(folder, 'S7')!;
+    expect(expected).toEqual({ kind: 'official', rows: [ row, row ] });
+    expect(expectedCount(expected)).toBe(2);
+    expect(compare([{ location: '<http://g/5369907>' }, { location: '<http://g/5369907>' }], expected))
+      .toEqual({ correct: true, missing: 0, extra: 0 });
+    expect(compare([{ location: '<http://g/5369907>' }], expected)).toEqual({ correct: false, missing: 1, extra: 0 });
   });
 });

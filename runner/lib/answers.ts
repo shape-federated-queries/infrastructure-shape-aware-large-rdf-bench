@@ -2,11 +2,14 @@
  * The answers of the engines, the expected answers, and their comparison.
  *
  * The query process writes a term in N-Triples syntax, with blank nodes renamed to `_:b`. Two expected forms exist:
- * - a ground truth (`<query>.json`) computed over the same data, compared as sets, with integer-derived literals by
- *   value (Oxigraph, which computes it, stores them as `xsd:integer`, while QLever keeps the generated datatype);
+ * - a ground truth (`<query>.json`) computed over the same data, compared as sets, with numeric literals by value
+ *   whatever their numeric datatype (Oxigraph, which computes it, stores integer-derived literals as `xsd:integer`,
+ *   while QLever keeps the generated datatype, and writes an `xsd:double` as an `xsd:decimal`);
  * - the official LargeRDFBench results (`<query>.srj`), compared as `result_analysis_large_rdf_bench` does: as
  *   multisets of rows over the variables bound in some row on either side, with whitespace flattened in literals,
- *   and numeric literals compared by value at 6 significant digits whatever their numeric datatype.
+ *   and numeric literals compared by value at 6 significant digits whatever their numeric datatype. When the
+ *   official result of a query is incomplete, `<query>_complete.srj` replaces it: the multiset of the answers over the
+ *   union of the sources, where a triple held by two sources matches twice (S7, C8).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -36,10 +39,24 @@ export interface Term {
 
 export type Row = Readonly<Record<string, Term>>;
 
-/** An N-Triples term with integer-derived literals as `xsd:integer` in canonical form. */
+/**
+ * An N-Triples term with numeric literals as their value, whatever their numeric datatype: integer-derived literals
+ * exactly, the others as a double, so that `"10000"^^xsd:double` (the data), `"10000.0"^^xsd:decimal` (QLever writes
+ * a double so) and `"10000"^^xsd:integer` are one term.
+ */
 export function canonicalTerm(term: string): string {
-  const match = INTEGER_LITERAL.exec(term);
-  return match === null ? term : `"${BigInt(match[1]!).toString()}"^^<${XSD}integer>`;
+  const integer = INTEGER_LITERAL.exec(term);
+  if (integer !== null) {
+    return `NUM|${BigInt(integer[1]!).toString()}`;
+  }
+  const parsed = term.startsWith('"') ? parseTerm(term) : undefined;
+  if (parsed?.datatype?.startsWith(XSD) === true && NUMERIC.has(parsed.datatype.slice(XSD.length))) {
+    const number = Number(parsed.value);
+    if (Number.isFinite(number)) {
+      return `NUM|${Number.isSafeInteger(number) ? BigInt(number).toString() : String(number)}`;
+    }
+  }
+  return term;
 }
 
 /** The key of an answer for the exact comparison. */
@@ -169,9 +186,13 @@ export function compare(answers: readonly Answer[], expected: Expected): Compari
   return expected.kind === 'official' ? compareOfficial(answers, expected.rows) : compareGroundTruth(answers, expected.truth);
 }
 
-/** The expected answers of a query in `folder`: `<query>.srj` (official) or `<query>.json` (ground truth). */
+/**
+ * The expected answers of a query in `folder`: `<query>_complete.srj` or else `<query>.srj` (official), or
+ * `<query>.json` (ground truth).
+ */
 export function loadExpected(folder: string, query: string): Expected | undefined {
-  const official = join(folder, `${query}.srj`);
+  const complete = join(folder, `${query}_complete.srj`);
+  const official = existsSync(complete) ? complete : join(folder, `${query}.srj`);
   if (existsSync(official)) {
     const results = JSON.parse(readFileSync(official, 'utf8')) as { results: { bindings: Row[] } };
     return { kind: 'official', rows: results.results.bindings };
