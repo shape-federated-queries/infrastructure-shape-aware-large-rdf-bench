@@ -12,7 +12,7 @@
             "values": [
               {
                 "type": "IriStem",
-                "stem": "file:///home/bryan-elliott-tam/Documents/phd/shape-federated/coding/benchmark/datasets/.tmp/SWDFood/"
+                "stem": "http://benchmark.invalid/SWDFood/"
               }
             ]
           },

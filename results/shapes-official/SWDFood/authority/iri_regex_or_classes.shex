@@ -1,7 +1,7 @@
 prefix : <http://example.org/shapes/SWDFood/>
 base <http://example.org/shapes/SWDFood/>
 :Authority  [
-        <file:///home/bryan-elliott-tam/Documents/phd/shape-federated/coding/benchmark/datasets/.tmp/SWDFood/>~
+        <http://benchmark.invalid/SWDFood/>~
     ] AND {
         <http://purl.org/dc/elements/1.1/creator> <http://www.w3.org/2001/XMLSchema#string>;
         <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  [
