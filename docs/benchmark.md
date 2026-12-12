@@ -12,6 +12,12 @@ restricts `bench-check` and `bench`. The engines that do not depend on the shape
 once (`stock`, `fedup`, `fedup-fedx`); the SASS engines (`sass-s1`, `sass-s12`, `sass`, `sass-noask`,
 `sass-fedx`) run per experiment. The engines are described in the [README of fedbench](../runner/README.md).
 
+The run goes query by query: every engine of every experiment answers a query before the next query starts (the
+reference engines, then the SASS engines of each experiment, one fedbench call each, with `--only <query>`), in the
+order S1–S14, C1–C10 (other query names, such as FedShop's `q01-0`, come after, in natural order). The partial results thus compare the engines from the first query on, instead of holding one
+engine for a day. The order does not change the measurements, since the endpoints are restarted before every
+(engine, query).
+
 | Step | Where | Command |
 |------|-------|---------|
 | Preflight: every experiment has the official shapes and targets of every dataset, none NOT exact (a run *not verified yet* is reported, not blocking) | laptop, seconds | `make bench-check` |
@@ -74,8 +80,10 @@ On the client:
   - `reference/` (stock, FedUP);
   - `<family>/<profile>/` (the SASS engines);
   - `report.json`;
-  - `timings.jsonl`: one JSON line per step, with its time and exit code (each set of runs, the
-    report);
+  - `timings.jsonl`: one JSON line per step, with its time and exit code (the LCGs of each experiment,
+    `reference <query>` and `<experiment> sass <query>` for each query, the report);
+  - `run.json` in `reference/` and in each experiment's folder: the provenance (commits, settings,
+    summary digests), rewritten by each fedbench call with the same content but its `started` time;
 - `~/bench.log` and the `DONE` / `FAILED` marker (the number of failed steps) in `~/bench-status/`.
 
 `make bench-partial` fetches what the running run has produced so far into

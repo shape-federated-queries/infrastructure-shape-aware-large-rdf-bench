@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Run the benchmark on the client, detached from Ansible (started in screen by bench.yml):
-#   1. the engines that do not depend on the shapes (stock, FedUP), once: <out>/reference/
-#   2. per experiment <family>/<profile>:
-#      - the LCGs of its committed shape index (inputs/shape-index-official/<e>/, made by make shape-index and make
-#        ask-reach), with and without the ASK reach, built before the queries as the FedUP summary is: <work>/<e>/lcg*
-#      - the SASS engines, given these LCGs: <out>/<e>/
+#   1. per experiment <family>/<profile>, the LCGs of its committed shape index (inputs/shape-index-official/<e>/, made
+#      by make shape-index and make ask-reach), with and without the ASK reach, built before the queries as the FedUP
+#      summary is: <work>/<e>/lcg*
+#   2. query by query, every engine: the engines that do not depend on the shapes (stock, FedUP) into
+#      <out>/reference/, then the SASS engines of each experiment, given its LCGs, into <out>/<e>/. A query is thus
+#      done for every engine before the next starts, and the partial results compare the engines from the start.
 #   3. the report against the official results: <out>/report.json
 # Every step is timed in <out>/timings.jsonl (start and time in milliseconds). A failed step is recorded and the
 # run goes on; the run leaves DONE, or FAILED holding the number of failed steps, in the marker directory.
@@ -53,15 +54,22 @@ common=(--comunica "$DIR/comunica" --endpoints "$inputs/endpoints.json" --querie
   --repetitions "$REPETITIONS" --timeout "$TIMEOUT"
   --before-each "$DIR/restart_endpoints.sh $inputs/endpoints.json $RESTART_KEY")
 if [ "$TRACE" = true ]; then common+=(--trace); fi
-# A dry run restricts the queries; the report then lists the others as not run.
-if [ -n "$ONLY" ]; then common+=(--only "$ONLY"); fi
+# The queries in the order of fedbench (simple, then complex, by number), then any other name in natural order
+# (FedShop's q01-0 ... q12-9); a dry run restricts them, and the report then
+# lists the others as not run.
+mapfile -t queries < <(for file in "$inputs"/queries/*.sparql; do basename "$file" .sparql; done |
+  sed -E 's/^S([0-9]+)$/0 \1 &/; s/^C([0-9]+)$/1 \1 &/; s/^B([0-9]+)$/2 \1 &/; t; s/^/3 0 /' |
+  sort -k1,1n -k2,2n -k3,3V | cut -d' ' -f3)
+if [ -n "$ONLY" ]; then
+  mapfile -t queries < <(printf '%s\n' "${queries[@]}" | grep -xF -f <(tr ',' '\n' <<< "$ONLY"))
+fi
+echo "queries: ${queries[*]}"
 
-# 1. The reference engines, with the FedUP summary bound to the endpoints.
+# The FedUP summary of the reference engines, bound to the endpoints.
 sed -f "$inputs/bind.sed" "$inputs/summaries/fedup-h0.nq" > "$work/fedup-h0.nq"
-step reference fedbench run "${common[@]}" --engines "$REFERENCE_ENGINES" --fedup-summary "$work/fedup-h0.nq" \
-  --out "$out/reference"
 
-# 2. The experiments.
+# 1. The LCGs of every experiment; an experiment whose LCGs fail is left out of the queries.
+ready=()
 for experiment in $EXPERIMENTS; do
   bound=$work/$experiment/shape-index
   mkdir -p "$work/$experiment"
@@ -80,8 +88,17 @@ for experiment in $EXPERIMENTS; do
   rm -rf "$work/$experiment/lcg" "$work/$experiment/lcg-noask"
   step "$experiment lcg" lcgs "$bound/shape-index-reach.ttl" "$work/$experiment/lcg" || continue
   step "$experiment lcg-noask" lcgs "$bound/shape-index.ttl" "$work/$experiment/lcg-noask" || continue
-  step "$experiment sass" fedbench run "${common[@]}" --engines "$SHAPE_ENGINES" \
-    --shape-index "$work/$experiment/lcg" --shape-index-noask "$work/$experiment/lcg-noask" --out "$out/$experiment"
+  ready+=("$experiment")
+done
+
+# 2. Query by query, the reference engines, then the SASS engines of each experiment.
+for query in "${queries[@]}"; do
+  step "reference $query" fedbench run "${common[@]}" --only "$query" --engines "$REFERENCE_ENGINES" \
+    --fedup-summary "$work/fedup-h0.nq" --out "$out/reference"
+  for experiment in "${ready[@]}"; do
+    step "$experiment sass $query" fedbench run "${common[@]}" --only "$query" --engines "$SHAPE_ENGINES" \
+      --shape-index "$work/$experiment/lcg" --shape-index-noask "$work/$experiment/lcg-noask" --out "$out/$experiment"
+  done
 done
 
 # 3. The report.
