@@ -28,3 +28,4 @@ runner/coverage/
 # Never commit private keys
 *.pem
 __pycache__
+logs/
