@@ -2,12 +2,13 @@
 does not grow with the dataset. They do not depend on the profile, so one computation serves every profile."""
 
 import json
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Final
 
 from sparql import select_values
-from targets import Target
+from targets import AUTHORITY_OF_SUBJECT, Target
 
 RDF_TYPE: Final = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
 RDF_LANG_STRING: Final = "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
@@ -88,6 +89,144 @@ def target_facts(endpoint: str, targets: Sequence[Target], per_predicate: bool) 
             )
         )
     return tuple(result)
+
+
+# The selector `targets` writes for one authority target, with the authority captured.
+AUTHORITY_SELECTOR: Final = re.compile(
+    re.escape(
+        "SELECT ?s WHERE { { SELECT DISTINCT ?s WHERE { ?s ?p ?o FILTER(isIRI(?s)) } } "
+        f'FILTER({AUTHORITY_OF_SUBJECT} = "'
+    )
+    + r'([^"\\]*)'
+    + re.escape('") }')
+)
+# Every IRI subject of the dataset, with its authority as ?a.
+SUBJECT_AUTHORITY: Final = (
+    f"{{ SELECT ?s ?a WHERE {{ {{ SELECT DISTINCT ?s WHERE {{ ?s ?p ?o FILTER(isIRI(?s)) }} }} "
+    f"BIND({AUTHORITY_OF_SUBJECT} AS ?a) }} }}"
+)
+
+
+def authority_target_facts(
+    endpoint: str, targets: Sequence[Target], per_predicate: bool
+) -> tuple[TargetFacts, ...] | None:
+    """The facts `target_facts` computes, for authority targets only, with each query grouped by the authority of
+    the subject (and of the object) instead of run once per target or per pair of targets: the focus nodes of an
+    authority target are the IRI subjects with that authority, so one grouped query gives every target's counts.
+    None, for `target_facts` to compute, unless every target is an authority target as `targets` writes it and
+    the targets hold every IRI subject of the dataset."""
+    order: list[str] = []
+    for target in targets:
+        match = AUTHORITY_SELECTOR.fullmatch(target.selector)
+        if target.origin is not None or match is None:
+            return None
+        order.append(match.group(1))
+    labels = {authority: target.label for authority, target in zip(order, targets)}
+    focus = {
+        authority: (int(count), low, high)
+        for authority, count, low, high in select_values(
+            endpoint,
+            f"SELECT ?a (COUNT(DISTINCT ?s) AS ?n) (MIN(STR(?s)) AS ?low) (MAX(STR(?s)) AS ?high) "
+            f"WHERE {{ {SUBJECT_AUTHORITY} }} GROUP BY ?a",
+            ("a", "n", "low", "high"),
+        )
+    }
+    if set(focus) != set(labels):
+        return None
+    predicates = _predicates(endpoint) if per_predicate else None
+    each: Sequence[str | None] = [None] if predicates is None else predicates
+    keys: dict[str, dict[str, dict[str, KeyCount]]] = {authority: {} for authority in labels}
+    for one in each:
+        for authority, predicate, key, nodes, triples in select_values(
+            endpoint,
+            "SELECT ?a ?p ?key (COUNT(DISTINCT ?s) AS ?nodes) (COUNT(*) AS ?triples) "
+            f"WHERE {{ {SUBJECT_AUTHORITY} {_pattern(one)} BIND({OBJECT_KEY} AS ?key) }} GROUP BY ?a ?p ?key",
+            ("a", "p", "key", "nodes", "triples"),
+        ):
+            datatype = key if predicate == RDF_TYPE else JSON_DATATYPES.get(key, key)
+            keys[authority].setdefault(predicate, {})[datatype] = KeyCount(int(nodes), int(triples))
+    with_iri = sorted({p for counts in keys.values() for p, k in counts.items() if p != RDF_TYPE and IRI_KEY in k})
+    shapes: dict[str, dict[str, dict[str, ShapeCount]]] = {authority: {} for authority in labels}
+    outside: dict[str, set[str]] = {authority: set() for authority in labels}
+    for clause in _predicate_clauses(with_iri, per_predicate) if with_iri else []:
+        for authority, other, predicate, nodes, triples in select_values(
+            endpoint,
+            "SELECT ?a ?b ?p (COUNT(DISTINCT ?s) AS ?nodes) (COUNT(*) AS ?triples) "
+            f"WHERE {{ {SUBJECT_AUTHORITY} {clause} FILTER(isIRI(?o)) "
+            f"{{ SELECT (?s AS ?o) (?a AS ?b) WHERE {{ {SUBJECT_AUTHORITY} }} }} }} GROUP BY ?a ?b ?p",
+            ("a", "b", "p", "nodes", "triples"),
+        ):
+            shapes[authority].setdefault(predicate, {})[labels[other]] = ShapeCount(int(nodes), int(triples))
+        for authority, predicate in select_values(
+            endpoint,
+            f"SELECT DISTINCT ?a ?p WHERE {{ {SUBJECT_AUTHORITY} {clause} FILTER(isIRI(?o)) "
+            f"MINUS {{ SELECT (?s AS ?o) WHERE {{ {SUBJECT_AUTHORITY} }} }} }}",
+            ("a", "p"),
+        ):
+            outside[authority].add(predicate)
+    with_both = sorted({p for counts in keys.values() for p, k in counts.items() if {IRI_KEY, BNODE_KEY} <= set(k)})
+    nonliteral: dict[str, dict[str, KeyCount]] = {authority: {} for authority in labels}
+    for clause in _predicate_clauses(with_both, per_predicate) if with_both else []:
+        for authority, predicate, nodes, triples in select_values(
+            endpoint,
+            "SELECT ?a ?p (COUNT(DISTINCT ?s) AS ?nodes) (COUNT(*) AS ?triples) "
+            f"WHERE {{ {SUBJECT_AUTHORITY} {clause} FILTER(!isLiteral(?o)) }} GROUP BY ?a ?p",
+            ("a", "p", "nodes", "triples"),
+        ):
+            if {IRI_KEY, BNODE_KEY} <= set(keys[authority].get(predicate, {})):
+                nonliteral[authority][predicate] = KeyCount(int(nodes), int(triples))
+    stems = _grouped_stems(endpoint, {authority: (low, high) for authority, (_, low, high) in focus.items()})
+    return tuple(
+        TargetFacts(
+            label=labels[authority],
+            focus_nodes=focus[authority][0],
+            stem=stems[authority],
+            keys=keys[authority],
+            shapes=shapes[authority],
+            nonliteral=nonliteral[authority],
+            unshaped=frozenset(
+                predicate
+                for predicate, counts in keys[authority].items()
+                if predicate != RDF_TYPE
+                and {IRI_KEY, BNODE_KEY} & set(counts)
+                and (BNODE_KEY in counts or not shapes[authority].get(predicate) or predicate in outside[authority])
+            ),
+        )
+        for authority in order
+    )
+
+
+def _grouped_stems(endpoint: str, bounds: Mapping[str, tuple[str, str]]) -> dict[str, str | None]:
+    """`_stem` of every authority target at once: the candidates of each, longest first, are checked together, one
+    query per round, a target whose candidate some focus node does not start with moving to its next one."""
+    candidates: dict[str, list[str]] = {}
+    for authority, (low, high) in bounds.items():
+        length = 0
+        while length < min(len(low), len(high)) and low[length] == high[length]:
+            length += 1
+        candidates[authority] = [low[: index + 1] for index in reversed(range(length)) if low[index] in STEM_SEPARATORS]
+    stems: dict[str, str | None] = {authority: None for authority in bounds}
+    pending = {authority for authority, cuts in candidates.items() if cuts}
+    while pending:
+        rows = " ".join(f"({json.dumps(a)} {json.dumps(candidates[a][0])})" for a in sorted(pending))
+        failing = {
+            row[0]
+            for row in select_values(
+                endpoint,
+                f"SELECT DISTINCT ?a WHERE {{ VALUES (?a ?c) {{ {rows} }} {SUBJECT_AUTHORITY} "
+                "FILTER(!STRSTARTS(STR(?s), ?c)) }",
+                ("a",),
+            )
+        }
+        for authority in sorted(pending):
+            candidate = candidates[authority].pop(0)
+            if authority not in failing:
+                too_short = len(candidate) < 3 or (candidate.startswith("http") and len(candidate) < 8)
+                stems[authority] = None if too_short else candidate
+                pending.discard(authority)
+            elif not candidates[authority]:
+                pending.discard(authority)
+    return stems
 
 
 def blank_target_facts(endpoint: str, target: Target, per_predicate: bool) -> TargetFacts:

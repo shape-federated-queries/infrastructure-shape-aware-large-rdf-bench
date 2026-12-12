@@ -15,7 +15,7 @@ from shexer.shaper import Shaper
 from blank_shapes import blank_shape, with_blank_shapes
 from config import GENERATORS, RunConfig, load_config
 from merge import MergeGroup, merged
-from shexer_lite.facts import TargetFacts, blank_target_facts, target_facts
+from shexer_lite.facts import TargetFacts, authority_target_facts, blank_target_facts, target_facts
 from shexer_lite.schema import blank_declaration
 from shexer_lite.schema import shexc as lite_shexc
 from shexer_params import shaper_params
@@ -60,6 +60,7 @@ class Arguments:
     per_predicate: bool
     verify_only: Path | None
     families: tuple[TargetFamily, ...] | None
+    no_verify: bool = False
 
 
 def _arguments(argv: Sequence[str]) -> Arguments:
@@ -99,6 +100,11 @@ def _arguments(argv: Sequence[str]) -> Arguments:
         choices=[family.value for family in TargetFamily],
         help="run only these families of the run config (default: all of them)",
     )
+    parser.add_argument(
+        "--no-verify",
+        action="store_true",
+        help="write the schemas without verifying them: the manifest records each profile with exact null",
+    )
     parsed = parser.parse_args(argv)
     return Arguments(
         dataset=str(parsed.dataset),
@@ -110,6 +116,7 @@ def _arguments(argv: Sequence[str]) -> Arguments:
         per_predicate=bool(parsed.per_predicate),
         verify_only=None if parsed.verify_only is None else Path(parsed.verify_only),
         families=None if parsed.families is None else tuple(TargetFamily(name) for name in parsed.families),
+        no_verify=bool(parsed.no_verify),
     )
 
 
@@ -197,8 +204,15 @@ def _generate_family(
         started = time.monotonic()
         if generator == "shexer_lite":
             if lite is None:
+                grouped = (
+                    authority_target_facts(arguments.endpoint, iri_targets, arguments.per_predicate)
+                    if family == TargetFamily.AUTHORITY
+                    else None
+                )
                 lite = (
-                    target_facts(arguments.endpoint, iri_targets, arguments.per_predicate),
+                    grouped
+                    if grouped is not None
+                    else target_facts(arguments.endpoint, iri_targets, arguments.per_predicate),
                     [
                         blank_target_facts(arguments.endpoint, target, arguments.per_predicate)
                         for target in blank_targets
@@ -273,6 +287,20 @@ def _verify(arguments: Arguments, generated: Generated, reuse: Reuse, runs: list
     _write_manifest(arguments, runs)
 
 
+def _unverified(arguments: Arguments, generated: Generated) -> dict[str, object]:
+    """The manifest entry of one profile written without verification."""
+    return {
+        "family": generated.family.value,
+        "profile": generated.profile,
+        "generator": generated.generator,
+        "per_predicate": arguments.per_predicate,
+        "targets": len(generated.targets),
+        "exact": None,
+        "generation_seconds": None if generated.seconds is None else round(generated.seconds, 3),
+        "verification_seconds": None,
+    }
+
+
 def main(argv: Sequence[str]) -> None:
     """Generates the schemas of every family and profile of the run config on one dataset, then verifies them,
     recording each profile in the manifest once verified."""
@@ -293,6 +321,9 @@ def main(argv: Sequence[str]) -> None:
             else _read_family(arguments, config, family)
         )
     ]
+    if arguments.no_verify:
+        _write_manifest(arguments, [_unverified(arguments, one) for one in generated])
+        return
     reuse = Reuse()
     runs: list[dict[str, object]] = []
     for one in generated:
